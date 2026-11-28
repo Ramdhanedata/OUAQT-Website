@@ -80,7 +80,7 @@ export default async function ProductsPage(props: Props) {
             />
             <ProductCard
               mark={<MizanMark className="h-16 w-16" />}
-              name="Mizan"
+              name={dict.nav.mizan}
               tagline={p.mizan.tagline}
               body={p.mizan.body}
               price={mizan ? fill(p.mizan.price, mizan) : null}

@@ -24,7 +24,7 @@ export const en = {
     productsTitle: "Diwan and Mizan, OUAQT's software | OUAQT",
     productsDescription: "Diwan sets up the till and management software of your trade in minutes. Mizan keeps a company's books, from the quote to the balance sheet. Both work offline.",
     mizanTitle: "Mizan, management and accounting software for companies in Mauritania | OUAQT",
-    mizanDescription: "Quotes, invoices, purchases, stock, cash and accounting in one offline program. Built like Sage 100, lighter, with Bankily, Masrvi and the Mauritanian chart of accounts.",
+    mizanDescription: "Quotes, invoices, purchases, stock, cash and accounting in one offline program. Simple enough for every day, with Bankily, Masrvi and the Mauritanian chart of accounts.",
     shareAlt: "OUAQT: management software for small and medium businesses, built in minutes with Diwan.",
   },
 
@@ -45,6 +45,7 @@ export const en = {
 
   nav: {
     products: "Products",
+    mizan: "Mizan",
     builder: "Diwan",
     custom: "Custom work",
     projects: "Our work",
@@ -997,7 +998,7 @@ export const en = {
     },
     mizan: {
       tagline: "For companies: management and accounting",
-      body: "Quotes, delivery notes, invoices, purchases, stock, cash and bank, with the accounting entries written for you. Organised like Sage 100, lighter, and with Bankily, Masrvi and the other payment apps already in it.",
+      body: "Quotes, delivery notes, invoices, purchases, stock, cash and bank, with the accounting entries written for you. Simple to use every day, with Bankily, Masrvi and the other payment apps already in it.",
       cta: "Discover Mizan",
       price: "{activation} to activate, then {monthly} a month",
     },
@@ -1005,8 +1006,8 @@ export const en = {
 
   mizanPage: {
     eyebrow: "Mizan by OUAQT",
-    heading: "Management and accounting for companies, without the weight of Sage.",
-    intro: "Mizan keeps the everyday work of a company in one program: what you sell, what you buy, your stock, your cash and your books. Someone who has used Sage 100 finds his way straight away. Everything stays on your computer.",
+    heading: "Management and accounting for companies, simple enough for every day.",
+    intro: "Mizan keeps the everyday work of a company in one program: what you sell, what you buy, your stock, your cash and your books. Your accountant finds the documents and reports he already knows. Everything stays on your computer.",
     download: "Download Mizan",
     featuresHeading: "What Mizan does",
     features: [

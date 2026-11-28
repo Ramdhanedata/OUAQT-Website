@@ -52,7 +52,7 @@ export default async function MizanPage(props: Props) {
       <JsonLd
         data={breadcrumbData(params.lang, dict, [
           { name: dict.nav.products, path: localeHref(params.lang, "/products") },
-          { name: "Mizan", path: localeHref(params.lang, "/mizan") },
+          { name: dict.nav.mizan, path: localeHref(params.lang, "/mizan") },
         ])}
       />
       <Section className="pb-12 pt-32 sm:pb-16 sm:pt-40">

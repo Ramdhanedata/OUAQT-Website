@@ -22,7 +22,7 @@ export const fr: Dictionary = {
     productsTitle: "Diwan et Mizan, les logiciels d'OUAQT | OUAQT",
     productsDescription: "Diwan installe le logiciel de caisse et de gestion de votre métier en quelques minutes. Mizan tient la comptabilité d'une entreprise, du devis au bilan. Les deux marchent sans internet.",
     mizanTitle: "Mizan, logiciel de gestion commerciale et de comptabilité en Mauritanie | OUAQT",
-    mizanDescription: "Devis, factures, achats, stock, trésorerie et comptabilité dans un seul logiciel hors ligne. Organisé comme Sage 100, plus léger, avec Bankily, Masrvi et le plan comptable mauritanien.",
+    mizanDescription: "Devis, factures, achats, stock, trésorerie et comptabilité dans un seul logiciel hors ligne. Simple à utiliser chaque jour, avec Bankily, Masrvi et le plan comptable mauritanien.",
     shareAlt: "OUAQT : le logiciel de gestion des PME, créé en quelques minutes avec Diwan.",
   },
 
@@ -39,6 +39,7 @@ export const fr: Dictionary = {
 
   nav: {
     products: "Produits",
+    mizan: "Mizan",
     builder: "Diwan",
     custom: "Sur mesure",
     projects: "Réalisations",
@@ -988,7 +989,7 @@ export const fr: Dictionary = {
     },
     mizan: {
       tagline: "Pour les entreprises : gestion commerciale et comptabilité",
-      body: "Devis, bons de livraison, factures, achats, stock, caisse et banque, avec les écritures comptables passées pour vous. Organisé comme Sage 100, plus léger, avec Bankily, Masrvi et les autres applications de paiement déjà dedans.",
+      body: "Devis, bons de livraison, factures, achats, stock, caisse et banque, avec les écritures comptables passées pour vous. Simple à utiliser chaque jour, avec Bankily, Masrvi et les autres applications de paiement déjà dedans.",
       cta: "Découvrir Mizan",
       price: "{activation} à l'activation, puis {monthly} par mois",
     },
@@ -996,8 +997,8 @@ export const fr: Dictionary = {
 
   mizanPage: {
     eyebrow: "Mizan, par OUAQT",
-    heading: "La gestion commerciale et la comptabilité des entreprises, sans la lourdeur de Sage.",
-    intro: "Mizan réunit le travail de tous les jours d'une entreprise dans un seul logiciel : ce que vous vendez, ce que vous achetez, votre stock, votre trésorerie et votre comptabilité. Quelqu'un qui a travaillé sur Sage 100 s'y retrouve tout de suite. Tout reste sur votre ordinateur.",
+    heading: "La gestion commerciale et la comptabilité des entreprises, simples au quotidien.",
+    intro: "Mizan réunit le travail de tous les jours d'une entreprise dans un seul logiciel : ce que vous vendez, ce que vous achetez, votre stock, votre trésorerie et votre comptabilité. Votre comptable y retrouve les documents et les états qu'il connaît déjà. Tout reste sur votre ordinateur.",
     download: "Télécharger Mizan",
     featuresHeading: "Ce que fait Mizan",
     features: [
