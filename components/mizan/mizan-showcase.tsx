@@ -1,4 +1,5 @@
 import { Laptop } from "@/components/home/devices";
+import { MizanMark } from "@/components/product-logo";
 import type { Locale } from "@/lib/i18n/config";
 import { BookOpenCheck } from "lucide-react";
 import type { CSSProperties } from "react";
@@ -141,7 +142,7 @@ function Screen({ w }: { w: Words }) {
         {/* Sidebar */}
         <div style={{ width: cq(17), background: "#fff", borderInlineEnd: `1px solid ${LINE}`, padding: `${cq(1.6)} 0` }}>
           <div style={{ display: "flex", alignItems: "center", gap: cq(0.8), padding: `0 ${cq(1.4)}`, fontWeight: 700, fontSize: cq(1.3) }}>
-            <span style={{ width: cq(2.2), height: cq(2.2), borderRadius: cq(0.6), background: BLUE, display: "inline-block" }} />
+            <span style={{ width: cq(2.2), height: cq(2.2), display: "inline-flex" }}><MizanMark className="h-full w-full" /></span>
             {w.company}
           </div>
           <div style={{ marginTop: cq(2) }}>
@@ -235,7 +236,7 @@ function Paper({ w }: { w: Words }) {
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <span style={{ fontWeight: 700, fontSize: "4.6cqw" }}>{w.company}</span>
-        <span style={{ width: "7cqw", height: "7cqw", borderRadius: "2cqw", background: BLUE, display: "inline-block" }} />
+        <span style={{ width: "7cqw", height: "7cqw", display: "inline-flex" }}><MizanMark className="h-full w-full" /></span>
       </div>
       <div style={{ marginTop: "8cqw", fontWeight: 800, letterSpacing: "0.08em", fontSize: "6cqw" }}>{w.paperTitle}</div>
       <bdi dir="ltr" style={{ color: MUTED }}>FA2026-0012</bdi>
