@@ -58,7 +58,18 @@ export async function signIn(
   admin: SupabaseClient,
   input: { phone: string; password: string; create?: boolean; deviceId: string; businessId?: string; deviceToken?: string }
 ): Promise<SignedIn> {
-  const phone = mizanPhone(input.phone);
+  /* A phone number, or a name: a name is only known within one company, so it needs the computer's company. */
+  let phone = mizanPhone(input.phone);
+  const looksLikePhone = /^[\d\s+().-]+$/.test(input.phone.trim()) && phone.length >= 8;
+  if (!looksLikePhone) {
+    if (!input.businessId) return fail("use_phone", 400);
+    const named = (await membersOf(admin, input.businessId)).filter(
+      (one) => one.status === "active" && one.name.trim().toLocaleLowerCase() === input.phone.trim().toLocaleLowerCase()
+    );
+    if (named.length === 0) return fail("wrong_password", 401);
+    if (named.length > 1) return fail("name_ambiguous", 409);
+    phone = named[0].phone;
+  }
   const email = loginForMizan(phone);
 
   if (input.create) {
@@ -104,7 +115,32 @@ export async function signIn(
   return { ok: true, companies, member: shown(here), memberToken, members: (await membersOf(admin, input.businessId)).map(shown) };
 }
 
-export type MembersAnswer = { ok: true; members: ReturnType<typeof shown>[] } | Fail;
+export type MembersAnswer = { ok: true; members: ReturnType<typeof shown>[]; passwordKept?: boolean } | Fail;
+
+/*
+ * The password an administrateur gives someone he adds, or a new one later.
+ * Only for an account this company alone uses: someone who also belongs to
+ * another company, or owns one, keeps the password he chose, so an
+ * administrateur here can never take over his account elsewhere.
+ */
+async function givePassword(admin: SupabaseClient, member: Member, password: string): Promise<"set" | "kept" | Fail> {
+  if (member.user_id) {
+    const { data: elsewhere } = await admin.from("mizan_members").select("business_id").eq("user_id", member.user_id).eq("status", "active");
+    const { data: owns } = await admin.from("businesses").select("id").eq("owner_id", member.user_id);
+    const others = (elsewhere ?? []).filter((row) => row.business_id !== member.business_id);
+    if (others.length > 0 || (owns ?? []).length > 0) return "kept";
+    const changed = await admin.auth.admin.updateUserById(member.user_id, { password });
+    return changed.error ? fail("not_saved", 502) : "set";
+  }
+  const made = await admin.auth.admin.createUser({ email: loginForMizan(member.phone), password, email_confirm: true });
+  if (made.error) {
+    /* He already has a Mizan account: it stays his, with his password, and he is linked at his next sign-in. */
+    if (/already|registered|exists/i.test(made.error.message)) return "kept";
+    return fail("not_saved", 502);
+  }
+  if (made.data?.user?.id) await admin.from("mizan_members").update({ user_id: made.data.user.id }).eq("id", member.id);
+  return "set";
+}
 
 export async function members(admin: SupabaseClient, input: MembersBody): Promise<MembersAnswer> {
   const { data: session } = await admin
@@ -134,6 +170,17 @@ export async function members(admin: SupabaseClient, input: MembersBody): Promis
   }
   /* Someone removed is signed out of every computer at its next call. */
   if (input.action === "remove" && id) await admin.from("mizan_sessions").delete().eq("member_id", id);
+
+  let passwordKept = false;
+  if (input.member?.password && input.action !== "remove") {
+    const now = await membersOf(admin, input.businessId);
+    const target = id ? now.find((one) => one.id === id) : now.find((one) => one.phone === values.phone);
+    if (target) {
+      const given = await givePassword(admin, target, input.member.password);
+      if (typeof given === "object") return given;
+      passwordKept = given === "kept";
+    }
+  }
   await audit({ actorId: actor.user_id, subject: "business", subjectId: input.businessId, action: `mizan_member_${input.action}`, detail: { member: id ?? values.phone, role: values.role } });
-  return { ok: true, members: (await membersOf(admin, input.businessId)).map(shown) };
+  return { ok: true, members: (await membersOf(admin, input.businessId)).map(shown), ...(passwordKept ? { passwordKept } : {}) };
 }

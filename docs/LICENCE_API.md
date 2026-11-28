@@ -600,9 +600,17 @@ Mizan and gives each a role: `admin`, `comptable`, `commercial` or
 409 { "error": "account_exists" }
 ```
 
+On one of the company's computers, `phone` may also be the person's name as
+the company knows him. Two people with the same name get `409 name_ambiguous`,
+and a name on a computer that isn't activated yet gets `400 use_phone`.
+
 `POST /api/mizan/members` takes `{ businessId, deviceId, memberToken,
 action: "list" | "invite" | "update" | "remove", member? }`. Any member can
-list, and only an administrateur can change anything. A company always keeps
+list, and only an administrateur can change anything. `member.password` (8
+characters or more) sets the password for someone being added or changed. It
+is only set for an account this company alone uses. Someone who belongs to,
+or owns, another company keeps his own password, and the answer then carries
+`passwordKept: true`. A company always keeps
 one administrateur (`last_admin`). The answer is the whole list. Someone who
 is removed gets `401 signed_out` on his next call.
 

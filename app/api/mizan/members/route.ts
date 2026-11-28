@@ -22,5 +22,5 @@ export async function POST(request: Request) {
 
   const answer = await members(admin, input.data);
   if (!answer.ok) return NextResponse.json({ error: answer.error }, { status: answer.status });
-  return NextResponse.json({ members: answer.members }, { headers: { "cache-control": "no-store" } });
+  return NextResponse.json({ members: answer.members, ...(answer.passwordKept ? { passwordKept: true } : {}) }, { headers: { "cache-control": "no-store" } });
 }

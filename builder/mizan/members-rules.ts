@@ -40,7 +40,8 @@ export const SHORTEST_PASSWORD = 8; // not-a-rule: the same floor as the Mizan p
 
 export const signInBody = z
   .object({
-    phone: z.string().trim().min(8).max(30),
+    /* His phone number, or, on one of the company's computers, his name as the company knows him. */
+    phone: z.string().trim().min(1).max(60),
     password: z.string().min(1).max(200),
     /* First sign-in of someone invited: his password is set now. */
     create: z.boolean().optional(),
@@ -57,6 +58,8 @@ const memberInput = z
     name: z.string().trim().min(1).max(60).optional(),
     phone: z.string().trim().min(8).max(30).optional(),
     role: z.enum(MIZAN_ROLES).optional(),
+    /* Set by the administrateur when he adds someone, or changed later: the person signs in with it. */
+    password: z.string().min(SHORTEST_PASSWORD).max(200).optional(),
   })
   .strict();
 

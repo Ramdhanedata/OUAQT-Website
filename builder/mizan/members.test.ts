@@ -89,8 +89,14 @@ const fakeDb = {
     admin: {
       createUser: async ({ email, password }: { email: string; password: string }) => {
         if (accounts.some((one) => one.email === email)) return { data: null, error: { message: "A user with this email address has already been registered", status: 422 } };
-        accounts.push({ id: crypto.randomUUID(), email, password });
-        return { data: {}, error: null };
+        const id = crypto.randomUUID();
+        accounts.push({ id, email, password });
+        return { data: { user: { id } }, error: null };
+      },
+      updateUserById: async (id: string, { password }: { password: string }) => {
+        const found = accounts.find((one) => one.id === id);
+        if (found) found.password = password;
+        return { data: {}, error: found ? null : { message: "not found" } };
       },
     },
   },
@@ -207,5 +213,51 @@ describe("the company's people", () => {
   it("never lets the last administrator go", async () => {
     const owner = await ownerToken();
     expect((await call(membersRoute, { businessId: COMPANY, deviceId: "mizan-owner-pc", memberToken: owner, action: "update", member: { id: "33333333-3333-4333-8333-333333333333", role: "comptable" } })).body).toEqual({ error: "last_admin" });
+  });
+});
+
+describe("a password the administrateur gives, and signing in by name", () => {
+  async function ownerToken() {
+    const answer = await call(signInRoute, { phone: "38087272", password: "owner-password", deviceId: "mizan-owner-pc", businessId: COMPANY, deviceToken: DEVICE_TOKEN });
+    return answer.body.memberToken as string;
+  }
+  const shopPc = { deviceId: "mizan-shop-pc", businessId: COMPANY, deviceToken: "shop-pc-token-0000000" };
+
+  it("lets the person sign in at once with the password he was given, by phone or by name", async () => {
+    const owner = await ownerToken();
+    const added = await call(membersRoute, { businessId: COMPANY, deviceId: "mizan-owner-pc", memberToken: owner, action: "invite", member: { name: "Sarra", phone: "12345678", role: "comptable", password: "sarra-2026" } });
+    expect(added.status).toBe(200);
+    expect(added.body.members).toContainEqual(expect.objectContaining({ name: "Sarra", role: "comptable", joined: true }));
+
+    expect((await call(signInRoute, { phone: "12 34 56 78", password: "sarra-2026", ...shopPc })).body.member).toMatchObject({ name: "Sarra" });
+    expect((await call(signInRoute, { phone: "  sarra ", password: "sarra-2026", ...shopPc })).body.member).toMatchObject({ name: "Sarra" });
+    expect((await call(signInRoute, { phone: "Sarra", password: "wrong-one", ...shopPc })).body).toEqual({ error: "wrong_password" });
+    expect((await call(signInRoute, { phone: "Personne", password: "sarra-2026", ...shopPc })).body).toEqual({ error: "wrong_password" });
+    /* A name means nothing on a computer that belongs to no company yet. */
+    expect((await call(signInRoute, { phone: "Sarra", password: "sarra-2026", deviceId: "mizan-new-pc" })).body).toEqual({ error: "use_phone" });
+
+    /* The administrateur gives her a new one; the old one stops working. */
+    const sarra = (added.body.members as Row[]).find((one) => one.name === "Sarra")!;
+    await call(membersRoute, { businessId: COMPANY, deviceId: "mizan-owner-pc", memberToken: owner, action: "update", member: { id: sarra.id, password: "nouveau-2026" } });
+    expect((await call(signInRoute, { phone: "Sarra", password: "sarra-2026", ...shopPc })).body).toEqual({ error: "wrong_password" });
+    expect((await call(signInRoute, { phone: "Sarra", password: "nouveau-2026", ...shopPc })).status).toBe(200);
+  });
+
+  it("asks for the phone when two people have the same name", async () => {
+    const owner = await ownerToken();
+    await call(membersRoute, { businessId: COMPANY, deviceId: "mizan-owner-pc", memberToken: owner, action: "invite", member: { name: "Mohamed", phone: "22000001", role: "caissier", password: "first-2026" } });
+    await call(membersRoute, { businessId: COMPANY, deviceId: "mizan-owner-pc", memberToken: owner, action: "invite", member: { name: "Mohamed", phone: "22000002", role: "caissier", password: "second-2026" } });
+    expect((await call(signInRoute, { phone: "Mohamed", password: "first-2026", ...shopPc })).body).toEqual({ error: "name_ambiguous" });
+    expect((await call(signInRoute, { phone: "22000002", password: "second-2026", ...shopPc })).status).toBe(200);
+  });
+
+  it("never changes the password of someone who owns another company", async () => {
+    const owner = await ownerToken();
+    tables.businesses.push({ id: "44444444-4444-4444-8444-444444444444", name_latin: "Other", pack: "mizan", owner_id: "other-owner" });
+    accounts.push({ id: "other-owner", email: loginForMizan("33445566"), password: "his-own-password" });
+    const added = await call(membersRoute, { businessId: COMPANY, deviceId: "mizan-owner-pc", memberToken: owner, action: "invite", member: { name: "Brahim", phone: "33445566", role: "commercial", password: "imposed-2026" } });
+    expect(added.body.passwordKept).toBe(true);
+    expect((await call(signInRoute, { phone: "33445566", password: "his-own-password", ...shopPc })).status).toBe(200);
+    expect((await call(signInRoute, { phone: "33445566", password: "imposed-2026", ...shopPc })).body).toEqual({ error: "wrong_password" });
   });
 });
