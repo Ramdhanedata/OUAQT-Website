@@ -91,19 +91,18 @@ export function CompanyProducts({ dict, lang }: { dict: Dictionary; lang: Locale
   );
 }
 
-/* The last word, in the dark panel the site already uses: see the products, or write to us. */
+/* The last word, on the page's own background: see the products, or write to us. */
 export function CompanyCta({ dict, lang }: { dict: Dictionary; lang: Locale }) {
   const c = dict.companyHome;
 
   return (
-    <section className="py-16 sm:py-24">
-      <Container>
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-foreground px-6 py-16 text-center text-background sm:px-12 sm:py-20">
-          <div aria-hidden className="glow-gold absolute left-1/2 top-full -z-10 h-[34rem] w-[60rem] -translate-x-1/2 -translate-y-1/2 opacity-70" />
-          <h2 className="mx-auto max-w-3xl text-balance text-3xl font-semibold tracking-tight sm:text-5xl">{c.ctaHeading}</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-background/70">{c.ctaBody}</p>
+    <section className="border-t border-border py-20 sm:py-28">
+      <Container className="text-center">
+        <FadeIn>
+          <h2 className="mx-auto max-w-3xl text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">{c.ctaHeading}</h2>
+          <p className="mx-auto mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">{c.ctaBody}</p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button href={localeHref(lang, "/products")} variant="accent" className="min-h-[52px] px-7 text-base">
+            <Button href={localeHref(lang, "/products")} variant="primary" className="min-h-[52px] px-7 text-base">
               {c.ctaPrimary}
               <ArrowRight className="h-4 w-4 rtl:rotate-180" />
             </Button>
@@ -111,13 +110,13 @@ export function CompanyCta({ dict, lang }: { dict: Dictionary; lang: Locale }) {
               href={organization.whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-white/20 px-7 text-base font-medium text-background transition-colors hover:border-white/50"
+              className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-border px-7 text-base font-medium text-foreground transition-colors hover:border-foreground"
             >
               <MessageCircle className="h-4 w-4" />
               {c.ctaWhatsapp}
             </a>
           </div>
-        </div>
+        </FadeIn>
       </Container>
     </section>
   );
