@@ -206,7 +206,14 @@ export default async function RootLayout(props: Props) {
           }}
         />
         <JsonLd data={websiteData} />
-        <Navbar dict={{ nav: dict.nav, common: dict.common }} lang={lang} />
+        <Navbar
+          dict={{ nav: dict.nav, common: dict.common }}
+          lang={lang}
+          products={{
+            diwan: { tagline: dict.productsPage.diwan.tagline, discover: dict.productsPage.diwan.discover, download: dict.productsPage.diwan.download },
+            mizan: { tagline: dict.productsPage.mizan.tagline, discover: dict.productsPage.mizan.discover, download: dict.productsPage.mizan.download },
+          }}
+        />
         <main className="min-h-screen pt-16 sm:pt-20">
           <PageTransition>{children}</PageTransition>
         </main>
