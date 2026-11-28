@@ -3,6 +3,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getPublicSettings } from "@/builder/db/settings";
 import { isLicencePlan, licenceChoices } from "@/builder/payment/pricing";
+import { shopFrom } from "@/builder/payment/shop";
 import type { PaymentRow } from "./payments";
 
 /*
@@ -44,6 +45,12 @@ export async function confirmRowsFor(supabase: SupabaseClient, payments: Raw[]):
     ? await supabase.from("businesses").select("id, name_latin, pack, launch_client").in("id", businessIds)
     : { data: [] };
   const byId = new Map((businesses ?? []).map((one) => [one.id, one]));
+  /* Each business's latest licence, for whether a Mizan company is paying for the first time. */
+  const { data: licences } = businessIds.length
+    ? await supabase.from("licences").select("business_id, plan, created_at").in("business_id", businessIds).order("created_at", { ascending: false })
+    : { data: [] };
+  const latestPlan = new Map<string, string>();
+  for (const one of licences ?? []) if (!latestPlan.has(one.business_id)) latestPlan.set(one.business_id, one.plan);
   const settings = await getPublicSettings();
 
   return Promise.all(
@@ -61,7 +68,7 @@ export async function confirmRowsFor(supabase: SupabaseClient, payments: Raw[]):
          */
         choices:
           settings && isLicencePlan(payment.plan)
-            ? licenceChoices(settings, Boolean(business?.launch_client)).map((one) => ({ plan: one.plan, amount: one.amount as number }))
+            ? licenceChoices(settings, Boolean(business?.launch_client), shopFrom(business?.pack, latestPlan.get(payment.business_id))).map((one) => ({ plan: one.plan, amount: one.amount as number }))
             : [],
         app: payment.app,
         expected: Number(payment.expected_amount),

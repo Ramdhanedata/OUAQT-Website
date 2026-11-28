@@ -8,8 +8,10 @@ import { hashToken, newDeviceToken } from "@/builder/licence/devices";
 import { issueLicence } from "@/builder/licence/issue";
 import { signingKeyIsSet } from "@/builder/licence/sign";
 import { payHelpFor } from "@/builder/payment/pay-help";
+import { shopFrom } from "@/builder/payment/shop";
 import { previewTestShop } from "@/builder/licence/preview-test-shop";
 import { serialFor, setupFor } from "@/builder/licence/setup";
+import { MIZAN_PACK } from "@/builder/payment/pricing";
 import { claimTrial, testerDevices, tradesOfShopRow } from "@/builder/licence/trial-claim";
 import { isTesterDevice, sameTrade } from "@/builder/licence/trial";
 import { holderOf, passOf, rememberInstall } from "@/builder/licence/tester-pass";
@@ -72,6 +74,13 @@ const body = z
     expectBusinessId: z.string().uuid().optional(),
     /* The software's own version number (0041), so the admin area sees who runs an old build. */
     appVersion: appVersionField,
+    /*
+     * Which software is asking: Diwan, the shop software (absent, as from
+     * every build before Mizan), or Mizan, the accounting one. A serial for
+     * one never opens the other, so a Mizan company cannot be started as a
+     * shop and the other way round.
+     */
+    product: z.enum(["diwan", "mizan"]).optional(),
   })
   .strict()
   .refine((value) => [value.serial, value.token, value.nearby].filter(Boolean).length === 1, {
@@ -239,7 +248,16 @@ export async function POST(request: Request) {
    * The shop activates no computer, and a computer that ran a banned shop
    * starts no other shop. Its own computers keep their suspended licence.
    */
+  if ((business.pack === MIZAN_PACK) !== (input.data.product === "mizan")) {
+    return NextResponse.json(
+      { error: "other_product", product: business.pack === MIZAN_PACK ? "mizan" : "diwan" },
+      { status: 409 }
+    );
+  }
+
   if (business.banned_at) return NextResponse.json({ error: "banned" }, { status: 403 });
+  /* A Mizan company's people each have a computer (0045): its own limit, apart from a shop's. */
+  const maxDevices = business.pack === MIZAN_PACK ? settings.mizan_max_devices : settings.max_devices;
   const machine: MachineMark | null = input.data.fingerprint
     ? { board: input.data.fingerprint.board ?? null, disk: input.data.fingerprint.disk ?? null, machine: input.data.fingerprint.machine ?? null }
     : null;
@@ -303,9 +321,9 @@ export async function POST(request: Request) {
         parts
       )
   );
-  if (!already && !tester && counted.length >= settings.max_devices) {
+  if (!already && !tester && counted.length >= maxDevices) {
     return NextResponse.json(
-      { error: "device_limit", maxDevices: settings.max_devices },
+      { error: "device_limit", maxDevices },
       { status: 409 }
     );
   }
@@ -477,7 +495,7 @@ export async function POST(request: Request) {
     },
     devices: fresh ?? [],
     rules: {
-      maxDevices: settings.max_devices,
+      maxDevices,
       /* A licence staff cancelled carries no grace (0031): read-only at once. */
       renewalGraceDays: current?.grace_days ?? settings.renewal_grace_days,
       clockGraceDays: secrets.clock_grace_days,
@@ -515,7 +533,7 @@ export async function POST(request: Request) {
     /* Where the app sends the owner who needs us: its "contact OUAQT" button. */
     supportWhatsapp: settings.support_whatsapp,
     /* Where to send the money and how much, for its end-of-licence window. */
-    ...payHelpFor(settings, secrets, Boolean(business.launch_client)),
+    ...payHelpFor(settings, secrets, Boolean(business.launch_client), shopFrom(business.pack, current?.plan)),
   });
   } finally {
     /*

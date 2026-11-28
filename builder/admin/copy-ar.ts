@@ -27,7 +27,7 @@ export const ar: AdminCopy = {
     reps: "المندوبون",
   },
 
-  packs: { pharmacy: "صيدلية", bakery: "مخبزة", restaurant: "مطعم", warehouse: "مستودع", shop: "متجر", hotel: "فندق", transport: "نقل", wash: "غسيل", general: "نشاط آخر" },
+  packs: { pharmacy: "صيدلية", bakery: "مخبزة", restaurant: "مطعم", warehouse: "مستودع", shop: "متجر", hotel: "فندق", transport: "نقل", wash: "غسيل", general: "نشاط آخر", mizan: "ميزان (شركة)" },
   plans: {
     trial: "تجربة",
     annual: "سنوية",

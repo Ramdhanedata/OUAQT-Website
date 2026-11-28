@@ -6,7 +6,8 @@ import { adminClient } from "@/builder/db/server";
 import { getPublicSettings } from "@/builder/db/settings";
 import { daysLeft, graceDaysLeft, statusOf, type LicencePlan } from "@/builder/licence/status";
 import { payToFrom } from "@/builder/payment/apps";
-import { licenceChoices } from "@/builder/payment/pricing";
+import { licenceChoices, type Shop } from "@/builder/payment/pricing";
+import { shopFrom } from "@/builder/payment/shop";
 
 /*
  * Before paying with a numéro de série: which shop it is, where its licence
@@ -40,13 +41,15 @@ export async function POST(request: Request) {
   let licence = null;
   let pending = false;
   let launchClient = false;
+  let shop: Shop | null = null;
   if (found.kind === "shop") {
     const [{ data: row }, { data: lastPayment }, { data: business }] = await Promise.all([
       admin.from("licences").select("plan, status, starts_at, ends_at, grace_days").eq("business_id", found.businessId).order("created_at", { ascending: false }).limit(1).maybeSingle(),
       admin.from("payments").select("status").eq("business_id", found.businessId).order("created_at", { ascending: false }).limit(1).maybeSingle(),
-      admin.from("businesses").select("launch_client").eq("id", found.businessId).single(),
+      admin.from("businesses").select("launch_client, pack").eq("id", found.businessId).single(),
     ]);
     launchClient = Boolean(business?.launch_client);
+    shop = shopFrom(business?.pack, row?.plan);
     pending = lastPayment?.status === "pending_confirmation";
     if (row) {
       const shape = {
@@ -75,7 +78,7 @@ export async function POST(request: Request) {
       nameArabic: shown.nameArabic,
       licence,
       pending,
-      prices: settings ? licenceChoices(settings, launchClient) : [],
+      prices: settings ? licenceChoices(settings, launchClient, shop) : [],
       payTo: secrets ? payToFrom(secrets) : [],
     },
     { headers: { "cache-control": "no-store" } }

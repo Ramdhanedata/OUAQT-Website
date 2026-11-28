@@ -9,7 +9,7 @@ import { payToFrom, type PaymentApp } from "./apps";
 import { confirmsAlone, type CheckFailure, type Extracted, type ReadBack } from "./checks";
 import { decidePayment } from "./decide";
 import { grantLicence } from "./grant";
-import { licenceChoices, priceFor, type Plan } from "./pricing";
+import { licenceChoices, priceFor, type Plan, type Shop } from "./pricing";
 import { readReceipt } from "./read";
 
 /*
@@ -56,6 +56,8 @@ export async function filePayment(
   input: {
     businessId: string;
     launchClient: boolean;
+    /* A Mizan company pays Mizan's prices, its first payment with the activation (pricing.ts). */
+    shop?: Shop | null;
     /*
      * The plan he chose, or null when he chose none: the amount on the
      * screenshot then says how long, a month to a year.
@@ -81,7 +83,7 @@ export async function filePayment(
   if (numbers.length === 0) return { ok: false, error: "no_number", status: 503 };
 
   /* The plan he chose, or every one on offer when the amount is to say which. */
-  const offered = input.plan ? [priceFor(input.plan, settings, input.launchClient)] : licenceChoices(settings, input.launchClient);
+  const offered = input.plan ? [priceFor(input.plan, settings, input.launchClient, input.shop)] : licenceChoices(settings, input.launchClient, input.shop);
   // A price nobody has decided is how a refund conversation starts.
   if (offered.length === 0 || offered.some((one) => one.amount == null)) return { ok: false, error: "no_price", status: 503 };
 

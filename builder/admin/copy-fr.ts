@@ -40,6 +40,7 @@ export const fr = {
     transport: "Transport",
     wash: "Lavage",
     general: "Autre activité",
+    mizan: "Mizan (entreprise)",
   } as Record<string, string>,
   plans: {
     trial: "Essai",

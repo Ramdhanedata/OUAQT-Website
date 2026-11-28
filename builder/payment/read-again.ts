@@ -9,6 +9,7 @@ import { confirmsAlone } from "./checks";
 import { decidePayment } from "./decide";
 import { grantLicence } from "./grant";
 import { isLicencePlan, licenceChoices, type Price } from "./pricing";
+import { shopOf } from "./shop";
 import { readReceipt } from "./read";
 
 /*
@@ -109,7 +110,7 @@ export async function readAgain(admin: SupabaseClient, businessId: string, now =
   const offered: Price[] =
     chosenPlan && isLicencePlan(payment.plan)
       ? [{ plan: payment.plan, amount: payment.expected_amount, standard: payment.expected_amount, launch: false }]
-      : licenceChoices(settings, Boolean(business.launch_client));
+      : licenceChoices(settings, Boolean(business.launch_client), await shopOf(admin, businessId));
   const numbers = payToFrom(secrets);
   if (offered.length === 0 || numbers.length === 0) return "waiting";
 

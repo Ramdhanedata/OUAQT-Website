@@ -65,11 +65,19 @@ POST /api/licence/activate
 409 { "error": "device_limit", "maxDevices": 2 }
 409 { "error": "different_business",   // this PC's database belongs to another shop
       "shop": { "id", "name", "nameArabic", "pack" } }  // the shop the proof is for
+409 { "error": "other_product",        // a Mizan serial in Diwan, or a shop's serial in Mizan
+      "product": "diwan | mizan" }     // which software the serial is for
 403 { "error": "trial_not_available",  // only when a trial would start
       "because": "same_machine | same_phone | same_business | no_fingerprint",
       "supportWhatsapp": "2222..." }
 503 { "error": "no_signing_key" }      // never on a working deployment
 ```
+
+Mizan, the accounting software, calls the same endpoint with
+`"product": "mizan"` in the body. Diwan sends nothing there, and nothing
+means Diwan. A serial only opens the software it was made for: a business
+whose pack is `mizan` activates Mizan and nothing else. Its prices are
+Mizan's own, and the first payment after the trial carries the activation.
 
 **Prices are integers in minor units.** 1 MRU is 100, so `12050` is 120,50 MRU.
 Never a float, never a formatted string, anywhere in this API.
@@ -568,3 +576,43 @@ last message the device has written down: anything every other device has read i
 deleted, and nothing stays past 45 days. `gap` tells a device away longer than
 that to ask the others to send everything again. The rules are in
 `builder/sync/relay.ts`, with their tests beside them.
+
+## Mizan: people and their accounts (0045)
+
+Everyone who works in a Mizan company signs in with his own phone number and
+password. The owner is the first administrateur. He invites the others from
+Mizan and gives each a role: `admin`, `comptable`, `commercial` or
+`caissier`. Mizan enforces the roles itself.
+
+`POST /api/mizan/sign-in`
+
+```jsonc
+{ "phone": "38087272", "password": "…", "deviceId": "mizan-…",
+  "create": true,                        // optional: an invited person's first sign-in sets his password
+  "businessId": "<uuid>", "deviceToken": "…" }   // optional: on an activated computer
+200 { "companies": [ { "businessId", "name", "role", "serial" } ],
+      // with businessId and a matching device token:
+      "member": { "id", "name", "phone", "role", "active", "joined" },
+      "memberToken": "…", "members": [ … ] }
+401 { "error": "wrong_password" }
+404 { "error": "no_company" | "no_invitation" }
+403 { "error": "not_member" | "unknown_device" }
+409 { "error": "account_exists" }
+```
+
+On one of the company's computers, `phone` may also be the person's name as
+the company knows him. Two people with the same name get `409 name_ambiguous`,
+and a name on a computer that isn't activated yet gets `400 use_phone`.
+
+`POST /api/mizan/members` takes `{ businessId, deviceId, memberToken,
+action: "list" | "invite" | "update" | "remove", member? }`. Any member can
+list, and only an administrateur can change anything. `member.password` (8
+characters or more) sets the password for someone being added or changed. It
+is only set for an account this company alone uses. Someone who belongs to,
+or owns, another company keeps his own password, and the answer then carries
+`passwordKept: true`. A company always keeps
+one administrateur (`last_admin`). The answer is the whole list. Someone who
+is removed gets `401 signed_out` on his next call.
+
+A Mizan company may run on `mizan_max_devices` computers (5 to start),
+counting all its members together.
