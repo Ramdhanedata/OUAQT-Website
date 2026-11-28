@@ -599,7 +599,7 @@ export const en = {
     heroReassuranceNoTrial: "Phone or computer · Works without internet · Your data stays with you",
     heroShotAlt: "A cafe's till screen in OUAQT software on a computer: an order in progress, its total and the payment.",
     heroPhoneAlt: "The same cafe on a phone: the menu as a list, the orders waiting, and the tabs at the bottom.",
-    heroChipReady: "Ready in under 5 minutes",
+    heroChipReady: "Takes sales even without internet",
 
     impactMinutes: "Under 5 minutes",
     impactMinutesLabel: "to build your software",
@@ -1027,6 +1027,7 @@ export const en = {
   },
 
   mizanPage: {
+    chip: "Accounting entries written for you",
     eyebrow: "Mizan by OUAQT",
     heading: "Management and accounting for companies, simple enough for every day.",
     intro: "Mizan keeps the everyday work of a company in one program: what you sell, what you buy, your stock, your cash and your books. Your accountant finds the documents and reports he already knows. Everything stays on your computer.",

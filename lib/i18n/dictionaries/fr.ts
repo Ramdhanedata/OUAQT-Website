@@ -594,7 +594,7 @@ export const fr: Dictionary = {
     heroReassuranceNoTrial: "Téléphone ou ordinateur · Sans internet · Vos données restent chez vous",
     heroShotAlt: "L'écran de caisse d'un café dans un logiciel OUAQT, sur ordinateur : une commande en cours, son total et le paiement.",
     heroPhoneAlt: "Le même café sur un téléphone : la carte en liste, les commandes en attente et les onglets en bas.",
-    heroChipReady: "Prêt en moins de 5 minutes",
+    heroChipReady: "Encaissez même sans internet",
 
     impactMinutes: "Moins de 5 minutes",
     impactMinutesLabel: "pour créer votre logiciel",
@@ -1018,6 +1018,7 @@ export const fr: Dictionary = {
   },
 
   mizanPage: {
+    chip: "Écritures comptables automatiques",
     eyebrow: "Mizan, par OUAQT",
     heading: "La gestion commerciale et la comptabilité des entreprises, simples au quotidien.",
     intro: "Mizan réunit le travail de tous les jours d'une entreprise dans un seul logiciel : ce que vous vendez, ce que vous achetez, votre stock, votre trésorerie et votre comptabilité. Votre comptable y retrouve les documents et les états qu'il connaît déjà. Tout reste sur votre ordinateur.",

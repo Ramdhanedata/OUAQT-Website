@@ -6,7 +6,7 @@ import type { Dictionary } from "@/lib/i18n";
 import { type Locale } from "@/lib/i18n/config";
 import { localisedHref } from "@/lib/i18n/routes";
 import { fill } from "@/lib/utils";
-import { ArrowRight, Check, Play, Timer } from "lucide-react";
+import { ArrowRight, Check, Play, WifiOff } from "lucide-react";
 import { DiwanMark } from "@/components/product-logo";
 import type { CSSProperties } from "react";
 
@@ -118,9 +118,9 @@ export function BuilderHero({
             />
           </Phone>
 
-          {/* How long it takes, said once and plainly, on the window's top corner. */}
+          {/* What sets it apart, said once and plainly, on the window's top corner. */}
           <p className="absolute -top-4 end-[4%] inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground shadow-card ring-4 ring-background sm:-top-5 sm:text-base">
-            <Timer className="h-4 w-4" />
+            <WifiOff className="h-4 w-4" />
             {home.heroChipReady}
           </p>
         </div>

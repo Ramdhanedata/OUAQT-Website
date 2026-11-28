@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/container";
 import { FadeIn } from "@/components/motion/fade-in";
 import { Laptop } from "@/components/home/devices";
 import { MizanMark } from "@/components/product-logo";
+import { MizanShowcase } from "@/components/mizan/mizan-showcase";
 import { organization } from "@/lib/data/contact";
 import type { Dictionary } from "@/lib/i18n";
 import { localeHref, type Locale } from "@/lib/i18n/config";
@@ -27,7 +28,7 @@ export function MizanHero({ dict, lang, hasDemo }: { dict: Dictionary; lang: Loc
         <div className="grid-fade absolute inset-0" />
         <div className="glow-gold absolute left-1/2 top-[60%] h-[40rem] w-[min(72rem,160vw)] -translate-x-1/2 opacity-70" />
       </div>
-      <Container className="pb-16 pt-32 text-center sm:pb-24 sm:pt-40">
+      <Container className="pb-14 pt-32 text-center sm:pb-20 sm:pt-40">
         <p className="hero-enter inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/80 py-1.5 pe-4 ps-1.5 text-sm text-foreground shadow-card backdrop-blur">
           <MizanMark className="h-6 w-6" />
           {m.eyebrow}
@@ -64,6 +65,11 @@ export function MizanHero({ dict, lang, hasDemo }: { dict: Dictionary; lang: Loc
             </li>
           ))}
         </ul>
+      </Container>
+      <Container className="relative pb-16 sm:pb-24">
+        <div style={rise(0.18)} className="hero-enter">
+          <MizanShowcase lang={lang} chip={m.chip} />
+        </div>
       </Container>
     </section>
   );
