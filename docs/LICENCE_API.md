@@ -576,3 +576,35 @@ last message the device has written down: anything every other device has read i
 deleted, and nothing stays past 45 days. `gap` tells a device away longer than
 that to ask the others to send everything again. The rules are in
 `builder/sync/relay.ts`, with their tests beside them.
+
+## Mizan: people and their accounts (0045)
+
+Everyone who works in a Mizan company signs in with his own phone number and
+password. The owner is the first administrateur. He invites the others from
+Mizan and gives each a role: `admin`, `comptable`, `commercial` or
+`caissier`. Mizan enforces the roles itself.
+
+`POST /api/mizan/sign-in`
+
+```jsonc
+{ "phone": "38087272", "password": "…", "deviceId": "mizan-…",
+  "create": true,                        // optional: an invited person's first sign-in sets his password
+  "businessId": "<uuid>", "deviceToken": "…" }   // optional: on an activated computer
+200 { "companies": [ { "businessId", "name", "role", "serial" } ],
+      // with businessId and a matching device token:
+      "member": { "id", "name", "phone", "role", "active", "joined" },
+      "memberToken": "…", "members": [ … ] }
+401 { "error": "wrong_password" }
+404 { "error": "no_company" | "no_invitation" }
+403 { "error": "not_member" | "unknown_device" }
+409 { "error": "account_exists" }
+```
+
+`POST /api/mizan/members` takes `{ businessId, deviceId, memberToken,
+action: "list" | "invite" | "update" | "remove", member? }`. Any member can
+list, and only an administrateur can change anything. A company always keeps
+one administrateur (`last_admin`). The answer is the whole list. Someone who
+is removed gets `401 signed_out` on his next call.
+
+A Mizan company may run on `mizan_max_devices` computers (5 to start),
+counting all its members together.

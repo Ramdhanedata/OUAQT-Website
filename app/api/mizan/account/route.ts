@@ -26,7 +26,8 @@ export async function POST(request: Request) {
   if (!auth.user || auth.user.is_anonymous) return NextResponse.json({ error: "not_signed_in" }, { status: 401 });
   if (!serialSecretIsSet()) return NextResponse.json({ error: "no_serial_secret" }, { status: 501 });
 
-  const made = await createMizanCompany(admin, auth.user.id, input.data);
+  const ownerPhone = auth.user.email?.match(/^(\d{8,15})\.mizan@/)?.[1] ?? null;
+  const made = await createMizanCompany(admin, auth.user.id, input.data, ownerPhone);
   if (!made.ok) return NextResponse.json({ error: made.error }, { status: made.status });
   return NextResponse.json({ serial: made.serial, created: made.created }, { headers: { "cache-control": "no-store" } });
 }

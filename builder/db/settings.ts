@@ -109,6 +109,8 @@ const publicSettings = z.object({
   price_mizan_quarterly_mru: money.default(null),
   price_mizan_semiannual_mru: money.default(null),
   price_mizan_annual_mru: money.default(null),
+  /* How many computers one Mizan company may run on, all its members together (0045). */
+  mizan_max_devices: z.number().int().positive().default(5),
 });
 
 export type PublicSettings = z.infer<typeof publicSettings>;

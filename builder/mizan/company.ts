@@ -38,7 +38,26 @@ export type MadeCompany =
   | { ok: true; businessId: string; serial: string; created: boolean }
   | { ok: false; error: "not_saved" | "no_serial" | "not_mizan"; status: number };
 
-export async function createMizanCompany(admin: SupabaseClient, ownerId: string, data: MizanCompany): Promise<MadeCompany> {
+/*
+ * The owner is the company's first member, an administrateur (0045). Kept
+ * here so a company made before members existed gets him the next time he
+ * comes back to the page.
+ */
+async function ownerMember(admin: SupabaseClient, businessId: string, ownerId: string, phone: string | null, name: string) {
+  if (!phone) return;
+  const { error } = await admin
+    .from("mizan_members")
+    .upsert({ business_id: businessId, user_id: ownerId, phone, name, role: "admin", status: "active" }, { onConflict: "business_id,phone", ignoreDuplicates: true });
+  if (error) console.error("mizan: owner member not saved", error);
+}
+
+export async function createMizanCompany(
+  admin: SupabaseClient,
+  ownerId: string,
+  data: MizanCompany,
+  /* The digits his Mizan login was made from. */
+  ownerPhone: string | null = null
+): Promise<MadeCompany> {
   /* Pressing Create twice, or coming back later, finds the company he already has. */
   const { data: existing } = await admin.from("businesses").select("id, pack").eq("owner_id", ownerId).limit(1).maybeSingle();
   if (existing) {
@@ -50,6 +69,7 @@ export async function createMizanCompany(admin: SupabaseClient, ownerId: string,
         .from("businesses")
         .update({ name_latin: data.name, receipt_phone: data.phone ?? null, receipt_address: data.address ?? null })
         .eq("id", existing.id);
+      await ownerMember(admin, existing.id, ownerId, ownerPhone, data.name);
       return { ok: true, businessId: existing.id, serial, created: false };
     }
   }
@@ -96,6 +116,7 @@ export async function createMizanCompany(admin: SupabaseClient, ownerId: string,
     ends_at: null,
     renewal_secret: crypto.randomUUID(),
   });
+  await ownerMember(admin, business.id, ownerId, ownerPhone, data.name);
   await audit({ actorId: ownerId, subject: "business", subjectId: business.id, action: "mizan_company_created", detail: {} });
   return { ok: true, businessId: business.id, serial, created: true };
 }

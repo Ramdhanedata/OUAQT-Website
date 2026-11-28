@@ -256,6 +256,8 @@ export async function POST(request: Request) {
   }
 
   if (business.banned_at) return NextResponse.json({ error: "banned" }, { status: 403 });
+  /* A Mizan company's people each have a computer (0045): its own limit, apart from a shop's. */
+  const maxDevices = business.pack === MIZAN_PACK ? settings.mizan_max_devices : settings.max_devices;
   const machine: MachineMark | null = input.data.fingerprint
     ? { board: input.data.fingerprint.board ?? null, disk: input.data.fingerprint.disk ?? null, machine: input.data.fingerprint.machine ?? null }
     : null;
@@ -319,9 +321,9 @@ export async function POST(request: Request) {
         parts
       )
   );
-  if (!already && !tester && counted.length >= settings.max_devices) {
+  if (!already && !tester && counted.length >= maxDevices) {
     return NextResponse.json(
-      { error: "device_limit", maxDevices: settings.max_devices },
+      { error: "device_limit", maxDevices },
       { status: 409 }
     );
   }
@@ -493,7 +495,7 @@ export async function POST(request: Request) {
     },
     devices: fresh ?? [],
     rules: {
-      maxDevices: settings.max_devices,
+      maxDevices,
       /* A licence staff cancelled carries no grace (0031): read-only at once. */
       renewalGraceDays: current?.grace_days ?? settings.renewal_grace_days,
       clockGraceDays: secrets.clock_grace_days,

@@ -71,6 +71,7 @@ const settings = {
   price_mizan_quarterly_mru: 450000,
   price_mizan_semiannual_mru: null,
   price_mizan_annual_mru: 1800000,
+  mizan_max_devices: 5,
 } satisfies PublicSettings;
 
 describe("what an owner owes", () => {
