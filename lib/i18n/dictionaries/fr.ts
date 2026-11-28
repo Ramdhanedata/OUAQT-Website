@@ -1097,7 +1097,7 @@ export const fr: Dictionary = {
     ],
     activate: "Activer Mizan sur WhatsApp",
     askUs: "Une question ? Écrivez-nous sur WhatsApp",
-    startHeading: "Essayer Mizan gratuitement",
+    accountHeading: "Essayer Mizan gratuitement",
     startIntro: "Créez le compte de votre entreprise, puis téléchargez Mizan. Il s'ouvre tout seul sur votre ordinateur et l'essai gratuit commence.",
     companyName: "Nom de l'entreprise",
     phone: "Numéro de téléphone",

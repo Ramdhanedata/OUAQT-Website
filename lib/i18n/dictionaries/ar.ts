@@ -1096,7 +1096,7 @@ export const ar: Dictionary = {
     ],
     activate: "فعّل ميزان على واتساب",
     askUs: "سؤال؟ راسلنا على واتساب",
-    startHeading: "جرّب ميزان مجانا",
+    accountHeading: "جرّب ميزان مجانا",
     startIntro: "أنشئ حساب شركتك ثم نزّل ميزان. يفتح وحده على حاسوبك ويبدأ التجريب المجاني.",
     companyName: "اسم الشركة",
     phone: "رقم الهاتف",

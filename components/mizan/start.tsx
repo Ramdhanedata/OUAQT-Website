@@ -19,7 +19,7 @@ import { MizanDownloadButtons, type DownloadsCopy } from "./downloads";
  */
 
 export type StartCopy = DownloadsCopy & {
-  startHeading: string;
+  accountHeading: string;
   startIntro: string;
   companyName: string;
   phone: string;
@@ -125,7 +125,7 @@ export function MizanStart({ copy, files, termsHref, language }: { copy: StartCo
   const field = "mt-1.5 h-11 w-full rounded-xl border border-border bg-background px-3 text-foreground outline-none focus:border-foreground";
   return (
     <form onSubmit={(event) => (event.preventDefault(), void submit())}>
-      <h2 className="text-2xl font-semibold tracking-tight text-foreground">{copy.startHeading}</h2>
+      <h2 className="text-2xl font-semibold tracking-tight text-foreground">{copy.accountHeading}</h2>
       <p className="mt-3 leading-relaxed text-muted-foreground">{copy.startIntro}</p>
       <div className="mt-6 space-y-4">
         {mode === "new" ? (

@@ -1106,7 +1106,7 @@ export const en = {
     ],
     activate: "Activate Mizan on WhatsApp",
     askUs: "A question? Write to us on WhatsApp",
-    startHeading: "Try Mizan for free",
+    accountHeading: "Try Mizan for free",
     startIntro: "Create your company's account, then download Mizan. It opens by itself on your computer and the free trial starts.",
     companyName: "Company name",
     phone: "Phone number",
