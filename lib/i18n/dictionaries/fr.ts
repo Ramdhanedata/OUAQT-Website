@@ -2,12 +2,14 @@ import type { Dictionary } from "./en";
 
 export const fr: Dictionary = {
   meta: {
-    siteTitle: "Logiciel de caisse et de gestion en Mauritanie | OUAQT",
-    siteDescription: "Logiciel de caisse et de gestion de stock pour commerces et PME en Mauritanie : pharmacie, boutique, restaurant, hôtel. Créé en ligne en 5 minutes, sans internet.",
+    siteTitle: "Logiciels de gestion et de comptabilité en Mauritanie : Diwan et Mizan | OUAQT",
+    siteDescription: "OUAQT conçoit les logiciels de gestion des entreprises mauritaniennes : Diwan pour les commerces, Mizan pour la gestion commerciale et la comptabilité, et des systèmes sur mesure. Hors ligne, en français et en arabe.",
+    diwanTitle: "Logiciel de caisse et de gestion en Mauritanie | OUAQT",
+    diwanDescription: "Logiciel de caisse et de gestion de stock pour commerces et PME en Mauritanie : pharmacie, boutique, restaurant, hôtel. Créé en ligne en 5 minutes, sans internet.",
     projectsTitle: "Logiciels sur mesure en Mauritanie : 122 systèmes en service | OUAQT",
     projectsDescription: "Mines, pharmacies, hôtels, transport, restaurants et écoles : les systèmes que nous avons construits sur mesure, et ce que chacun a changé.",
     aboutTitle: "À propos d'OUAQT : logiciels de gestion conçus à Nouakchott, Mauritanie",
-    aboutDescription: "OUAQT conçoit des logiciels de gestion pour les PME en Mauritanie : Diwan en ligne et des systèmes sur mesure qui marchent hors ligne. Mission, valeurs, fondateur.",
+    aboutDescription: "OUAQT conçoit des logiciels de gestion pour les entreprises en Mauritanie : Diwan, Mizan et des systèmes sur mesure qui marchent hors ligne. Mission, valeurs, fondateur.",
     contactTitle: "Contact : logiciel de gestion à Nouakchott | OUAQT",
     contactDescription: "Une question sur Diwan, une démonstration ou un projet sur mesure : écrivez-nous. Réponse en général sous un jour ouvré, par e-mail ou sur WhatsApp.",
     termsTitle: "Licence et conditions d'utilisation | OUAQT",
@@ -38,6 +40,7 @@ export const fr: Dictionary = {
   },
 
   nav: {
+    productsButton: "Nos produits",
     products: "Produits",
     mizan: "Mizan",
     builder: "Diwan",
@@ -444,12 +447,16 @@ export const fr: Dictionary = {
     intro1:
       "OUAQT est une entreprise de logiciels basée à Nouakchott. Nous concevons des logiciels de gestion pour les petites et moyennes entreprises : ventes, stock, facturation, personnel, et les rapports que le patron consulte en fin de journée. Des pharmacies, des boutiques, des restaurants, des hôtels et des sociétés de transport s'en servent au quotidien.",
     intro2:
-      "Nous travaillons de deux façons. La plupart des patrons créent eux-mêmes leur logiciel sur notre site avec Diwan, en quelques minutes. Les entreprises dont l'activité demande quelque chose de plus particulier reçoivent un système construit et installé pour elles par notre équipe.",
+      "Nous proposons deux logiciels et un service. Avec Diwan, les commerçants créent eux-mêmes leur logiciel sur notre site, en quelques minutes. Mizan tient la gestion commerciale et la comptabilité des entreprises. Et celles dont l'activité demande quelque chose de plus particulier reçoivent un système construit et installé pour elles par notre équipe.",
     offerHeading: "Ce que nous proposons",
     offer: {
       builder: {
         title: "Diwan",
         detail: "Choisissez votre métier, saisissez le nom de votre commerce et ajoutez votre logo. Votre logiciel est prêt à installer le jour même, sur ordinateur ou sur téléphone, réglé pour vos produits, vos employés et vos langues.",
+      },
+      mizan: {
+        title: "Mizan",
+        detail: "Devis, factures, achats, stock, trésorerie et comptabilité dans un seul logiciel, pour les entreprises qui tiennent des comptes. Un mode Gestion pour le patron, un mode Comptable pour son comptable.",
       },
       custom: {
         title: "Systèmes sur mesure",
@@ -578,7 +585,7 @@ export const fr: Dictionary = {
   },
 
   builderHome: {
-    heroEyebrow: "Logiciels de gestion pour les PME",
+    heroEyebrow: "Diwan, le logiciel des commerces",
     heroHeading: "Gérez votre entreprise sur ordinateur et sur téléphone.",
     heroBody: "Avec Diwan, vous choisissez votre commerce et vous repartez en quelques minutes avec votre caisse, votre stock et vos rapports. Le même logiciel sur l'ordinateur de la boutique et sur votre téléphone, même sans internet.",
     heroPrimary: "Créer mon logiciel",
@@ -603,7 +610,7 @@ export const fr: Dictionary = {
 
     builderEyebrow: "Diwan",
     builderHeading: "Diwan construit le logiciel de votre métier, à votre nom.",
-    builderBody: "C'est le cœur d'OUAQT. Au lieu d'un logiciel générique qu'il faut apprendre, Diwan assemble le vôtre : vos produits, vos prix, votre façon d'encaisser, votre équipe et vos reçus.",
+    builderBody: "Le logiciel d'OUAQT pour les commerces. Au lieu d'un logiciel générique qu'il faut apprendre, Diwan assemble le vôtre : vos produits, vos prix, votre façon d'encaisser, votre équipe et vos reçus.",
     builderStep1: "Choisissez votre commerce",
     builderStep1Body: "Pharmacie, boutique, restaurant, hôtel… Puis son nom, son téléphone, son adresse et son logo, pour vos reçus. C'est tout.",
     builderStep2: "Voyez-le fonctionner",
@@ -742,7 +749,7 @@ export const fr: Dictionary = {
 
     customEyebrow: "Sur mesure",
     customHeading: "Un besoin qui sort du cadre ? Nous le construisons avec vous.",
-    customBody: "C'est notre deuxième métier, et celui d'où vient Diwan. Pour les entreprises dont le travail ne rentre dans aucun modèle, nous venons sur place, nous comprenons votre façon de travailler et nous construisons le système qui lui correspond.",
+    customBody: "C'est le métier où OUAQT a commencé, et celui d'où viennent nos logiciels. Pour les entreprises dont le travail ne rentre dans aucun modèle, nous venons sur place, nous comprenons votre façon de travailler et nous construisons le système qui lui correspond.",
     customStep1: "Une visite pour comprendre",
     customStep1Body: "Nous observons une journée ordinaire avec votre équipe. Cette première visite est gratuite.",
     customStep2: "Un système autour de votre routine",
@@ -801,7 +808,7 @@ export const fr: Dictionary = {
   },
 
   footer: {
-    tagline: "Le logiciel de gestion des PME, créé en quelques minutes avec Diwan, et construit sur mesure quand votre métier sort du cadre.",
+    tagline: "Les logiciels de gestion des entreprises mauritaniennes : Diwan pour les commerces, Mizan pour la comptabilité, et du sur-mesure quand votre activité sort du cadre.",
     product: "Produit",
     company: "Entreprise",
     connect: "Nous joindre",
@@ -976,6 +983,22 @@ export const fr: Dictionary = {
     },
   },
 
+
+  companyHome: {
+    eyebrow: "OUAQT, Nouakchott",
+    heading: "Les logiciels de gestion des entreprises mauritaniennes, du petit commerce à la grande société.",
+    body: "Nos logiciels tournent sur vos propres ordinateurs, même sans internet, en français et en arabe, avec les moyens de paiement d'ici. Diwan pour les commerces, Mizan pour la gestion commerciale et la comptabilité, et des systèmes sur mesure quand votre activité sort du cadre.",
+    primary: "Nos produits",
+    secondary: "Parler à notre équipe",
+    facts: ["122 systèmes en service", "Fonctionne sans internet", "Français, arabe et anglais"],
+    productsEyebrow: "Nos produits",
+    productsHeading: "Un logiciel pour chaque type d'entreprise.",
+    productsBody: "Un commerce a besoin d'une caisse et d'un stock. Une société a besoin de factures et d'une comptabilité. Chacun a son logiciel, conçu ici et soutenu par la même équipe.",
+    ctaHeading: "Parlons de votre entreprise.",
+    ctaBody: "Dites-nous comment vous travaillez aujourd'hui. Nous vous dirons quel logiciel vous convient, ou ce que nous pouvons construire pour vous.",
+    ctaPrimary: "Voir nos produits",
+    ctaWhatsapp: "Écrire sur WhatsApp",
+  },
   productsPage: {
     eyebrow: "Produits",
     heading: "Deux logiciels, un pour chaque type d'entreprise.",

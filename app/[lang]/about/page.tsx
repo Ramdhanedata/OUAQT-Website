@@ -9,7 +9,6 @@ import { getDictionary } from "@/lib/i18n";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbData } from "@/lib/seo/breadcrumbs";
 import { localeHref, type Locale } from "@/lib/i18n/config";
-import { localisedHref } from "@/lib/i18n/routes";
 import { ArrowRight, Mail, MapPin } from "lucide-react";
 import { alternatesFor, siteUrl } from "@/lib/i18n/metadata";
 import type { Metadata } from "next";
@@ -36,7 +35,7 @@ export default async function AboutPage(props: Props) {
   const base = siteUrl();
   const pageUrl = `${base}${localeHref(lang, "/about")}`;
 
-  const offer = [about.offer.builder, about.offer.custom, about.offer.offline, about.offer.support];
+  const offer = [about.offer.builder, about.offer.mizan, about.offer.custom, about.offer.offline, about.offer.support];
   const values = [about.values.owner, about.values.data, about.values.simple, about.values.honest, about.values.local];
   const why = [about.why.proven, about.why.offline, about.why.languages, about.why.nearby, about.why.price];
   const credentials = [
@@ -122,8 +121,8 @@ export default async function AboutPage(props: Props) {
           </div>
           <FadeIn delay={0.2}>
             <div className="mt-10">
-              <Button href={localisedHref(lang, "builder")} variant="accent">
-                {dict.builderHome.heroPrimary}
+              <Button href={localeHref(lang, "/products")} variant="accent">
+                {dict.nav.productsButton}
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </Button>
             </div>

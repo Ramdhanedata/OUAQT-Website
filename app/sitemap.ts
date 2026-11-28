@@ -47,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...packs.flatMap((pack) => localised(packRouteId(pack), 0.9)),
     ...localised("builder", 0.9),
     ...page("/products", 0.9),
+    ...page("/diwan", 0.9),
     ...page("/mizan", 0.9),
     ...page("/pricing", 0.8),
     ...page("/projects", 0.7),

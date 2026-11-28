@@ -4,12 +4,14 @@
  */
 export const en = {
   meta: {
-    siteTitle: "POS and business management software in Mauritania | OUAQT",
-    siteDescription: "Till, stock and business management software for shops and SMEs in Mauritania: pharmacy, shop, restaurant, hotel. Built online in 5 minutes, works offline.",
+    siteTitle: "Management and accounting software in Mauritania: Diwan and Mizan | OUAQT",
+    siteDescription: "OUAQT makes management software for Mauritanian businesses: Diwan for shops, Mizan for invoicing and accounting, and custom systems. Offline, in French and Arabic.",
+    diwanTitle: "POS and business management software in Mauritania | OUAQT",
+    diwanDescription: "Till, stock and business management software for shops and SMEs in Mauritania: pharmacy, shop, restaurant, hotel. Built online in 5 minutes, works offline.",
     projectsTitle: "Custom software in Mauritania: 122 systems in daily use | OUAQT",
     projectsDescription: "Mines, pharmacies, hotels, transport, restaurants and schools: the systems we built to order, and what each one changed.",
     aboutTitle: "About OUAQT: business management software made in Nouakchott, Mauritania",
-    aboutDescription: "OUAQT makes management software for SMEs in Mauritania: Diwan online and custom systems that work offline. Our mission, values and founder.",
+    aboutDescription: "OUAQT makes management software for businesses in Mauritania: Diwan, Mizan and custom systems that work offline. Our mission, values and founder.",
     contactTitle: "Contact: business software in Nouakchott | OUAQT",
     contactDescription: "A question about Diwan, a demo or a custom project: write to us. We usually reply within one business day, by email or on WhatsApp.",
     termsTitle: "Licence and terms of use | OUAQT",
@@ -44,6 +46,7 @@ export const en = {
   },
 
   nav: {
+    productsButton: "Our products",
     products: "Products",
     mizan: "Mizan",
     builder: "Diwan",
@@ -453,12 +456,16 @@ export const en = {
     intro1:
       "OUAQT is a software company based in Nouakchott. We make management software for small and medium-sized businesses: sales, stock, billing, staff, and the reports an owner reads at the end of the day. Pharmacies, shops, restaurants, hotels and transport companies rely on it for their daily work.",
     intro2:
-      "We work in two ways. Most owners build their own software on our website with Diwan, in a few minutes. Companies whose work needs something more specific get a system built and installed for them by our team.",
+      "We offer two programs and one service. With Diwan, shop owners build their own software on our website in a few minutes. Mizan keeps a company's invoicing and accounting. And companies whose work needs something more specific get a system built and installed for them by our team.",
     offerHeading: "What we provide",
     offer: {
       builder: {
         title: "Diwan",
         detail: "Pick your trade, type your business name and add your logo. Your software is ready to install the same day, on a computer or a phone, set up for your products, your staff and your languages.",
+      },
+      mizan: {
+        title: "Mizan",
+        detail: "Quotes, invoices, purchases, stock, cash and accounting in one program, for companies that keep books. A Gestion mode for the owner, a Comptable mode for his accountant.",
       },
       custom: {
         title: "Custom systems",
@@ -583,7 +590,7 @@ export const en = {
   },
 
   builderHome: {
-    heroEyebrow: "Management software for small and medium businesses",
+    heroEyebrow: "Diwan, software for shops",
     heroHeading: "Run your business from your computer and your phone.",
     heroBody: "With Diwan, you choose your business and leave a few minutes later with your till, your stock and your reports. The same software on the shop computer and on your phone, even without internet.",
     heroPrimary: "Build my software",
@@ -608,7 +615,7 @@ export const en = {
 
     builderEyebrow: "Diwan",
     builderHeading: "Diwan makes the software for your trade, in your name.",
-    builderBody: "It is the heart of OUAQT. Instead of generic software you have to learn, Diwan puts together yours: your products, your prices, how you take payment, your staff and your receipts.",
+    builderBody: "OUAQT's software for shops. Instead of generic software you have to learn, Diwan puts together yours: your products, your prices, how you take payment, your staff and your receipts.",
     builderStep1: "Choose your business",
     builderStep1Body: "Pharmacy, shop, restaurant, hotel… Then its name, phone, address and logo, for your receipts. That is all.",
     builderStep2: "Watch it work",
@@ -747,7 +754,7 @@ export const en = {
 
     customEyebrow: "Custom work",
     customHeading: "A need outside the usual? We build it with you.",
-    customBody: "It is our second line of work, and the one Diwan grew out of. For businesses whose work fits no template, we come on site, learn how you work and build the system that matches it.",
+    customBody: "It is where OUAQT started, and where our software comes from. For businesses whose work fits no template, we come on site, learn how you work and build the system that matches it.",
     customStep1: "A visit to understand",
     customStep1Body: "We watch an ordinary day with your team. This first visit is free.",
     customStep2: "A system around your routine",
@@ -806,7 +813,7 @@ export const en = {
   },
 
   footer: {
-    tagline: "Management software for small and medium-sized businesses, built in minutes with Diwan, and built to order when your trade is outside the usual.",
+    tagline: "Management software for Mauritanian businesses: Diwan for shops, Mizan for accounting, and custom work when your business is outside the usual.",
     product: "Product",
     company: "Company",
     connect: "Connect",
@@ -985,6 +992,22 @@ export const en = {
     },
   },
 
+
+  companyHome: {
+    eyebrow: "OUAQT, Nouakchott",
+    heading: "Management software for Mauritanian businesses, from the corner shop to the large company.",
+    body: "Our software runs on your own computers, even without internet, in French and Arabic, with the payment methods used here. Diwan for shops, Mizan for invoicing and accounting, and custom systems when your business is outside the usual.",
+    primary: "Our products",
+    secondary: "Talk to our team",
+    facts: ["122 systems in daily use", "Works without internet", "French, Arabic and English"],
+    productsEyebrow: "Our products",
+    productsHeading: "Software for each kind of business.",
+    productsBody: "A shop needs a till and a stock. A company needs invoices and accounts. Each has its own software, made here and backed by the same team.",
+    ctaHeading: "Let's talk about your business.",
+    ctaBody: "Tell us how you work today. We will tell you which software fits, or what we can build for you.",
+    ctaPrimary: "See our products",
+    ctaWhatsapp: "Write on WhatsApp",
+  },
   productsPage: {
     eyebrow: "Products",
     heading: "Two programs, one for each kind of business.",

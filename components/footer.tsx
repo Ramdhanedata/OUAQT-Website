@@ -13,11 +13,11 @@ import { getBuilderCopy } from "@/builder/copy";
 export function Footer({ dict, lang }: { dict: Dictionary; lang: Locale }) {
   /* The products and what they cost, then the company behind them. */
   const product = [
-    { href: localisedHref(lang, "builder"), label: getBuilderCopy(lang).nav },
     { href: localeHref(lang, "/products"), label: dict.nav.products },
-    { href: localeHref(lang, "/#builder"), label: dict.nav.builder },
+    { href: localeHref(lang, "/diwan"), label: dict.nav.builder },
+    { href: localisedHref(lang, "builder"), label: getBuilderCopy(lang).nav },
+    { href: localeHref(lang, "/diwan#metiers"), label: dict.builderHome.tradesEyebrow },
     { href: localeHref(lang, "/mizan"), label: dict.nav.mizan },
-    { href: localeHref(lang, "/#metiers"), label: dict.builderHome.tradesEyebrow },
     { href: localeHref(lang, "/pricing"), label: dict.nav.pricing },
   ];
   const company = [

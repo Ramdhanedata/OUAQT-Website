@@ -7,8 +7,6 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/lib/i18n";
 import { localeHref, type Locale } from "@/lib/i18n/config";
-import { localisedHref } from "@/lib/i18n/routes";
-import { getBuilderCopy } from "@/builder/copy";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -20,30 +18,25 @@ export function Navbar({ dict, lang }: { dict: Pick<Dictionary, "nav" | "common"
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  /* Building the software is the action button, beside the links. */
-  const builder = {
-    href: localisedHref(lang, "builder"),
-    label: getBuilderCopy(lang).nav,
-  };
+  /* The products page is the action button: the visitor chooses Diwan or Mizan there. */
+  const productsHref = localeHref(lang, "/products");
+  const action = { href: productsHref, label: dict.nav.productsButton };
 
   /*
-   * The product first, the custom work second, then the company.
-   *
-   * Pricing left the menu: it is a question an owner asks once he has seen
-   * the product, so it sits in the Builder's section, in its own block on
-   * the home page and in the footer. "Accueil" is not here either: the logo
-   * goes home. Products leads: Diwan and Mizan, side by side.
+   * The products first, each to its own page, then the custom work and the
+   * company. "Accueil" is not here: the logo goes home. Pricing sits on each
+   * product's page and in the footer.
    */
   const links = [
-    { href: "/products", label: dict.nav.products },
-    { href: "/#builder", label: dict.nav.builder },
+    { href: "/diwan", label: dict.nav.builder },
+    { href: "/mizan", label: dict.nav.mizan },
     { href: "/#sur-mesure", label: dict.nav.custom },
     { href: "/projects", label: dict.nav.projects },
     { href: "/about", label: dict.nav.about },
     { href: "/contact", label: dict.nav.contact },
   ];
 
-  const onBuilder = pathname === builder.href;
+  const onProducts = pathname === productsHref;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -96,14 +89,14 @@ export function Navbar({ dict, lang }: { dict: Pick<Dictionary, "nav" | "common"
 
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher locale={lang} label={dict.nav.language} />
-          {/* Not on the builder itself: its own button says the same words, and two of them is one too many. */}
-          {onBuilder ? null : (
+          {/* Not on the products page itself, where it would point to the page already open. */}
+          {onProducts ? null : (
             <Button
-              href={builder.href}
+              href={action.href}
               variant="primary"
               className="whitespace-nowrap text-sm"
             >
-              {builder.label}
+              {action.label}
             </Button>
           )}
         </div>
@@ -138,14 +131,14 @@ export function Navbar({ dict, lang }: { dict: Pick<Dictionary, "nav" | "common"
                   {link.label}
                 </Link>
               ))}
-              {onBuilder ? null : (
+              {onProducts ? null : (
                 <div className="mt-2 px-3">
                   <Button
-                    href={builder.href}
+                    href={action.href}
                     variant="primary"
                     className="w-full justify-center text-sm"
                   >
-                    {builder.label}
+                    {action.label}
                   </Button>
                 </div>
               )}
