@@ -205,13 +205,13 @@ function markTester(fingerprint: Row, deviceId: string | null = null) {
   tables.tester_devices.push({ id: crypto.randomUUID(), label: "test", device_id: deviceId, fingerprint_board: fingerprint.board ?? null, fingerprint_disk: fingerprint.disk ?? null, fingerprint_machine: fingerprint.machine ?? null, removed_at: null });
 }
 
-async function activate(serial: string, deviceId: string, fingerprint: Row, platform = "mac", pass: string | null = null, via: "cookie" | "address" = "cookie") {
+async function activate(serial: string, deviceId: string, fingerprint: Row, platform = "mac", pass: string | null = null, via: "cookie" | "address" = "cookie", product?: "diwan" | "mizan") {
   const carried: Record<string, string> = !pass ? {} : via === "cookie" ? { cookie: `theme=dark; ${TESTER_PASS_COOKIE}=${pass}` } : { referer: `http://localhost/app/index.html?tp=${pass}` };
   const response = await POST(
     new Request("http://localhost/api/licence/activate", {
       method: "POST",
       headers: { "content-type": "application/json", ...carried },
-      body: JSON.stringify({ serial, deviceId, platform, fingerprint }),
+      body: JSON.stringify({ serial, deviceId, platform, fingerprint, ...(product ? { product } : {}) }),
     })
   );
   return { status: response.status, body: (await response.json()) as Row };
@@ -393,5 +393,25 @@ describe("an iPhone made a test device by scanning a QR code", () => {
     const { pass } = (await claimEnrolment(fakeDb as never, made!.code))!;
     for (const row of tables.tester_devices) row.removed_at = new Date().toISOString();
     expect((await activate("TESTSERIALA", "home-icon-3", phone(6), "phone", pass)).status).toBe(409);
+  });
+});
+
+describe("Diwan and Mizan keep to their own serials", () => {
+  const PC = { board: "7".repeat(64), disk: "8".repeat(64), machine: "9".repeat(64) };
+
+  it("refuses a Mizan serial typed into Diwan, and a shop's serial typed into Mizan", async () => {
+    shop("M", "mizan", false);
+    const intoDiwan = await activate("TESTSERIALM", "diwan-pc", PC, "windows");
+    expect(intoDiwan).toMatchObject({ status: 409, body: { error: "other_product", product: "mizan" } });
+    const intoMizan = await activate("TESTSERIALB", "mizan-pc", PC, "windows", null, "cookie", "mizan");
+    expect(intoMizan).toMatchObject({ status: 409, body: { error: "other_product", product: "diwan" } });
+    expect(tables.devices.filter((one) => one.device_id === "diwan-pc" || one.device_id === "mizan-pc")).toEqual([]);
+  });
+
+  it("starts the Mizan trial for Mizan itself", async () => {
+    shop("M", "mizan", false);
+    const answer = await activate("TESTSERIALM", "mizan-pc", PC, "windows", null, "cookie", "mizan");
+    expect(answer.status).toBe(200);
+    expect(tables.licences.find((one) => one.business_id === "M")?.starts_at).toBeTruthy();
   });
 });

@@ -65,11 +65,19 @@ POST /api/licence/activate
 409 { "error": "device_limit", "maxDevices": 2 }
 409 { "error": "different_business",   // this PC's database belongs to another shop
       "shop": { "id", "name", "nameArabic", "pack" } }  // the shop the proof is for
+409 { "error": "other_product",        // a Mizan serial in Diwan, or a shop's serial in Mizan
+      "product": "diwan | mizan" }     // which software the serial is for
 403 { "error": "trial_not_available",  // only when a trial would start
       "because": "same_machine | same_phone | same_business | no_fingerprint",
       "supportWhatsapp": "2222..." }
 503 { "error": "no_signing_key" }      // never on a working deployment
 ```
+
+Mizan, the accounting software, calls the same endpoint with
+`"product": "mizan"` in the body. Diwan sends nothing there, and nothing
+means Diwan. A serial only opens the software it was made for: a business
+whose pack is `mizan` activates Mizan and nothing else. Its prices are
+Mizan's own, and the first payment after the trial carries the activation.
 
 **Prices are integers in minor units.** 1 MRU is 100, so `12050` is 120,50 MRU.
 Never a float, never a formatted string, anywhere in this API.

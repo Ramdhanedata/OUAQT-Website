@@ -11,6 +11,7 @@ import { payHelpFor } from "@/builder/payment/pay-help";
 import { shopFrom } from "@/builder/payment/shop";
 import { previewTestShop } from "@/builder/licence/preview-test-shop";
 import { serialFor, setupFor } from "@/builder/licence/setup";
+import { MIZAN_PACK } from "@/builder/payment/pricing";
 import { claimTrial, testerDevices, tradesOfShopRow } from "@/builder/licence/trial-claim";
 import { isTesterDevice, sameTrade } from "@/builder/licence/trial";
 import { holderOf, passOf, rememberInstall } from "@/builder/licence/tester-pass";
@@ -73,6 +74,13 @@ const body = z
     expectBusinessId: z.string().uuid().optional(),
     /* The software's own version number (0041), so the admin area sees who runs an old build. */
     appVersion: appVersionField,
+    /*
+     * Which software is asking: Diwan, the shop software (absent, as from
+     * every build before Mizan), or Mizan, the accounting one. A serial for
+     * one never opens the other, so a Mizan company cannot be started as a
+     * shop and the other way round.
+     */
+    product: z.enum(["diwan", "mizan"]).optional(),
   })
   .strict()
   .refine((value) => [value.serial, value.token, value.nearby].filter(Boolean).length === 1, {
@@ -240,6 +248,13 @@ export async function POST(request: Request) {
    * The shop activates no computer, and a computer that ran a banned shop
    * starts no other shop. Its own computers keep their suspended licence.
    */
+  if ((business.pack === MIZAN_PACK) !== (input.data.product === "mizan")) {
+    return NextResponse.json(
+      { error: "other_product", product: business.pack === MIZAN_PACK ? "mizan" : "diwan" },
+      { status: 409 }
+    );
+  }
+
   if (business.banned_at) return NextResponse.json({ error: "banned" }, { status: 403 });
   const machine: MachineMark | null = input.data.fingerprint
     ? { board: input.data.fingerprint.board ?? null, disk: input.data.fingerprint.disk ?? null, machine: input.data.fingerprint.machine ?? null }
