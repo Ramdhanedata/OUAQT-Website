@@ -67,6 +67,10 @@ const settings = {
   mizan_installer_windows_url: "",
   mizan_installer_mac_url: "",
   mizan_installer_mac_intel_url: "",
+  price_mizan_bimonthly_mru: 300000,
+  price_mizan_quarterly_mru: 450000,
+  price_mizan_semiannual_mru: null,
+  price_mizan_annual_mru: 1800000,
 } satisfies PublicSettings;
 
 describe("what an owner owes", () => {
@@ -239,5 +243,37 @@ describe("the length an amount paid for, between a year and six months", () => {
     expect(refundFor(1800000, planPaidFor(1800000, offered))).toBe(300000);
     expect(refundFor(1500000, planPaidFor(1500000, offered))).toBe(0);
     expect(refundFor(null, null)).toBe(0);
+  });
+});
+
+describe("what a Mizan company owes", () => {
+  const mizan = { ...settings, price_mizan_activation_mru: 240000, price_mizan_monthly_mru: 150000 };
+
+  it("offers Mizan's own lengths, without the launch offer", () => {
+    const choices = licenceChoices(mizan, true, { pack: "mizan" });
+    expect(choices.map((one) => [one.plan, one.amount])).toEqual([
+      ["annual", 1800000],
+      ["quarterly", 450000],
+      ["bimonthly", 300000],
+      ["monthly", 150000],
+    ]);
+    expect(choices.every((one) => !one.launch)).toBe(true);
+  });
+
+  it("charges the activation with the first payment, which includes the first month", () => {
+    expect(priceFor("monthly", mizan, false, { pack: "mizan", firstPayment: true }).amount).toBe(240000);
+    expect(priceFor("quarterly", mizan, false, { pack: "mizan", firstPayment: true }).amount).toBe(450000 + 90000);
+    expect(priceFor("monthly", mizan, false, { pack: "mizan", firstPayment: false }).amount).toBe(150000);
+  });
+
+  it("reads a first payment's length from its amount", () => {
+    const first = licenceChoices(mizan, false, { pack: "mizan", firstPayment: true });
+    expect(planPaidFor(240000, first)?.plan).toBe("monthly");
+    expect(planPaidFor(150000, first)).toBeNull();
+    expect(planPaidFor(390000, first)?.plan).toBe("bimonthly");
+  });
+
+  it("leaves a Diwan shop's prices as they were", () => {
+    expect(licenceChoices(settings, false)).toEqual(licenceChoices(settings, false, { pack: "pharmacy" }));
   });
 });

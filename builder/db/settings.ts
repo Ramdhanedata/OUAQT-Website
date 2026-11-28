@@ -100,6 +100,15 @@ const publicSettings = z.object({
   /* The Apple-chip Mac; the Intel Mac has its own since 0043. */
   mizan_installer_mac_url: z.string().default(""),
   mizan_installer_mac_intel_url: z.string().default(""),
+  /*
+   * Mizan's subscription lengths after its trial (0044), like Diwan's: the
+   * month is price_mizan_monthly_mru above, these the longer ones. Empty is
+   * "not offered", never free.
+   */
+  price_mizan_bimonthly_mru: money.default(null),
+  price_mizan_quarterly_mru: money.default(null),
+  price_mizan_semiannual_mru: money.default(null),
+  price_mizan_annual_mru: money.default(null),
 });
 
 export type PublicSettings = z.infer<typeof publicSettings>;

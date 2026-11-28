@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/motion/fade-in";
 import { JsonLd } from "@/components/seo/json-ld";
 import { MizanMark } from "@/components/product-logo";
-import { MizanDownloadButtons } from "@/components/mizan/downloads";
+import { MizanStart } from "@/components/mizan/start";
 import { getPublicSettings } from "@/builder/db/settings";
 import { organization } from "@/lib/data/contact";
 import { mizanDownloads, mizanPrices } from "@/lib/data/products";
@@ -30,10 +30,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 /*
  * Mizan's own page: what it does, what it costs, and where to download it.
  *
- * A company downloads Mizan, pays the activation and then the month (both
- * from settings, 0042). Until Mizan has its own payment flow, the activation
- * goes through WhatsApp: the button opens a chat with the message written.
- * An installer address that is still empty shows "coming soon" in place of
+ * A company makes its Mizan account here (phone, password, company name),
+ * downloads, and the software opens by itself and starts its free trial, as
+ * a Diwan shop does. When the trial ends the software asks for the
+ * subscription: the first payment is the activation, which includes the
+ * first month, then the month or a longer length (0042, 0044). Paid by
+ * Bankily or another app on /payer, like Diwan. The WhatsApp button is for
+ * questions. An installer address that is still empty shows "coming soon" in place of
  * its button, never a link that leads nowhere. There are three installers,
  * Windows, Mac with an Apple chip and Intel Mac, and the visitor's own
  * computer gets its one first (components/mizan/downloads.tsx).
@@ -138,11 +141,18 @@ export default async function MizanPage(props: Props) {
 
             <FadeIn>
               <div className="h-full rounded-2xl border border-border bg-card p-6 sm:p-8">
-                <h2 className="text-2xl font-semibold tracking-tight text-foreground">{m.downloadHeading}</h2>
                 {anyFile ? (
-                  <MizanDownloadButtons files={files} copy={m} />
+                  <MizanStart
+                    copy={{ ...m, trialNote: m.trialNote.replace("{days}", String(settings?.trial_days ?? 14)) }}
+                    files={files}
+                    termsHref={localeHref(params.lang, "/terms")}
+                    language={params.lang}
+                  />
                 ) : (
-                  <p className="mt-6 leading-relaxed text-muted-foreground">{m.soon}</p>
+                  <>
+                    <h2 className="text-2xl font-semibold tracking-tight text-foreground">{m.downloadHeading}</h2>
+                    <p className="mt-6 leading-relaxed text-muted-foreground">{m.soon}</p>
+                  </>
                 )}
                 <h3 className="mt-8 text-base font-semibold text-foreground">{m.stepsHeading}</h3>
                 <ol className="mt-3 list-decimal space-y-2 ps-5 leading-relaxed text-muted-foreground">
@@ -156,7 +166,7 @@ export default async function MizanPage(props: Props) {
                   rel="noopener noreferrer"
                   className="mt-6 inline-flex min-h-[44px] items-center rounded-full border border-border px-6 text-sm font-medium text-foreground hover:border-foreground"
                 >
-                  {m.activate}
+                  {m.askUs}
                 </a>
               </div>
             </FadeIn>

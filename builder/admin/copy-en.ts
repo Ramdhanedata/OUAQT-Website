@@ -27,7 +27,7 @@ export const en: AdminCopy = {
     reps: "Sales reps",
   },
 
-  packs: { pharmacy: "Pharmacy", bakery: "Bakery", restaurant: "Restaurant", warehouse: "Warehouse", shop: "Shop", hotel: "Hotel", transport: "Transport", wash: "Wash", general: "Other business" },
+  packs: { pharmacy: "Pharmacy", bakery: "Bakery", restaurant: "Restaurant", warehouse: "Warehouse", shop: "Shop", hotel: "Hotel", transport: "Transport", wash: "Wash", general: "Other business", mizan: "Mizan (company)" },
   plans: {
     trial: "Trial",
     annual: "Annual",

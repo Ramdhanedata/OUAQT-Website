@@ -1,7 +1,7 @@
 import type { PrivateSettings } from "@/builder/db/private-settings";
 import type { PublicSettings } from "@/builder/db/settings";
 import { appName, payToFrom, type PaymentApp } from "./apps";
-import { licenceChoices, type Plan } from "./pricing";
+import { licenceChoices, type Plan, type Shop } from "./pricing";
 
 /*
  * How to pay, as the desktop app's end-of-licence window shows it: which
@@ -19,7 +19,7 @@ export type PayHelp = {
   prices: { plan: Plan; amount: number }[];
 };
 
-export function payHelpFor(settings: PublicSettings, secrets: PrivateSettings, launchClient: boolean): PayHelp {
+export function payHelpFor(settings: PublicSettings, secrets: PrivateSettings, launchClient: boolean, shop?: Shop | null): PayHelp {
   return {
     payTo: payToFrom(secrets).map(({ app, number }) => ({
       app,
@@ -27,7 +27,7 @@ export function payHelpFor(settings: PublicSettings, secrets: PrivateSettings, l
       nameArabic: appName(app, "ar"),
       number,
     })),
-    prices: licenceChoices(settings, launchClient).flatMap((price) =>
+    prices: licenceChoices(settings, launchClient, shop).flatMap((price) =>
       price.amount == null ? [] : [{ plan: price.plan, amount: price.amount }]
     ),
   };

@@ -8,6 +8,7 @@ import { hashToken, newDeviceToken } from "@/builder/licence/devices";
 import { issueLicence } from "@/builder/licence/issue";
 import { signingKeyIsSet } from "@/builder/licence/sign";
 import { payHelpFor } from "@/builder/payment/pay-help";
+import { shopFrom } from "@/builder/payment/shop";
 import { previewTestShop } from "@/builder/licence/preview-test-shop";
 import { serialFor, setupFor } from "@/builder/licence/setup";
 import { claimTrial, testerDevices, tradesOfShopRow } from "@/builder/licence/trial-claim";
@@ -515,7 +516,7 @@ export async function POST(request: Request) {
     /* Where the app sends the owner who needs us: its "contact OUAQT" button. */
     supportWhatsapp: settings.support_whatsapp,
     /* Where to send the money and how much, for its end-of-licence window. */
-    ...payHelpFor(settings, secrets, Boolean(business.launch_client)),
+    ...payHelpFor(settings, secrets, Boolean(business.launch_client), shopFrom(business.pack, current?.plan)),
   });
   } finally {
     /*

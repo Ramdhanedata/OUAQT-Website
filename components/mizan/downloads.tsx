@@ -33,7 +33,16 @@ export type DownloadsCopy = {
   unsignedNote: string;
 };
 
-export function MizanDownloadButtons({ files, copy }: { files: MizanDownloads; copy: DownloadsCopy }) {
+export function MizanDownloadButtons({
+  files,
+  copy,
+  onDownload,
+}: {
+  files: MizanDownloads;
+  copy: DownloadsCopy;
+  /* Called as a download starts, for the company's account to mark it (the software then opens by itself). */
+  onDownload?: (platform: "windows" | "mac") => void;
+}) {
   const [best, setBest] = useState<Kind | null>(null);
   const [phone, setPhone] = useState(false);
 
@@ -65,6 +74,7 @@ export function MizanDownloadButtons({ files, copy }: { files: MizanDownloads; c
       {first ? (
         <a
           href={first.url!}
+          onClick={() => onDownload?.(first.kind === "windows" ? "windows" : "mac")}
           className="flex items-center gap-4 rounded-2xl bg-foreground px-6 py-4 text-background transition hover:opacity-90"
         >
           <Download className="h-5 w-5 shrink-0" />
@@ -84,6 +94,7 @@ export function MizanDownloadButtons({ files, copy }: { files: MizanDownloads; c
               <a
                 key={item.kind}
                 href={item.url!}
+                onClick={() => onDownload?.(item.kind === "windows" ? "windows" : "mac")}
                 className="flex items-start gap-3 rounded-xl border border-border px-4 py-3 text-foreground transition hover:border-foreground"
               >
                 <Download className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />

@@ -6,6 +6,7 @@ import { attemptKeys, openByNumber, recordFailure, shopFor, waitingFor } from "@
 import { adminClient } from "@/builder/db/server";
 import { PAYMENT_APPS } from "@/builder/payment/apps";
 import { filePayment } from "@/builder/payment/file";
+import { shopOf } from "@/builder/payment/shop";
 import { LICENCE_PLANS } from "@/builder/payment/pricing";
 import { limitPerCaller } from "@/lib/rate-limit";
 
@@ -94,6 +95,7 @@ export async function POST(request: Request) {
   const filed = await filePayment(admin, {
     businessId: business.id,
     launchClient: business.launch_client,
+    shop: await shopOf(admin, business.id),
     plan: input.data.plan ?? null,
     picked: input.data.picked ?? null,
     path,

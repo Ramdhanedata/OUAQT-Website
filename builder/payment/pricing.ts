@@ -66,15 +66,59 @@ const PRICE_KEYS: Record<Plan, { launch: keyof PublicSettings | null; standard: 
 };
 
 /*
+ * Mizan, OUAQT's second product (0042, 0044), is paid for in the same
+ * lengths as Diwan, each at its own price, with no launch offer. The first
+ * payment after the free trial also carries the activation: the activation
+ * price buys the first month (Elboumby, 2026-11-28: 2 400 MRU activates and
+ * covers the first month, then 1 500 MRU a month), so a first payment of any
+ * length costs that length plus the difference between activation and a
+ * month. A Mizan company is a business whose pack is "mizan".
+ */
+export const MIZAN_PACK = "mizan";
+
+/* Which product a business pays for, and whether this is its first payment. */
+export type Shop = { pack?: string | null; firstPayment?: boolean };
+
+export function isMizan(shop: Shop | null | undefined): boolean {
+  return shop?.pack === MIZAN_PACK;
+}
+
+const MIZAN_KEYS: Record<LicencePlan, keyof PublicSettings> = {
+  annual: "price_mizan_annual_mru",
+  semiannual: "price_mizan_semiannual_mru",
+  quarterly: "price_mizan_quarterly_mru",
+  bimonthly: "price_mizan_bimonthly_mru",
+  monthly: "price_mizan_monthly_mru",
+};
+
+/** What a first Mizan payment costs on top of the length bought: the activation, less the month it includes. */
+export function mizanActivationExtra(settings: PublicSettings): number {
+  const activation = settings.price_mizan_activation_mru ?? null;
+  const monthly = settings.price_mizan_monthly_mru ?? null;
+  if (activation == null || monthly == null) return 0;
+  return Math.max(0, activation - monthly);
+}
+
+function mizanPriceFor(plan: Plan, settings: PublicSettings, firstPayment: boolean): Price {
+  const key = isLicencePlan(plan) ? MIZAN_KEYS[plan] : null;
+  const base = key ? ((settings[key] as number | null | undefined) ?? null) : null;
+  const amount = base == null ? null : base + (firstPayment ? mizanActivationExtra(settings) : 0);
+  return { plan, amount, standard: amount, launch: false };
+}
+
+/*
  * A launch client pays the launch price when there is one, and the standard
  * price when there is not: an empty launch row is not a free licence. The
- * price is only called a launch price when it is one.
+ * price is only called a launch price when it is one. A Mizan company pays
+ * Mizan's prices (above).
  */
 export function priceFor(
   plan: Plan,
   settings: PublicSettings,
-  launchClient: boolean
+  launchClient: boolean,
+  shop?: Shop | null
 ): Price {
+  if (isMizan(shop)) return mizanPriceFor(plan, settings, Boolean(shop?.firstPayment));
   const keys = PRICE_KEYS[plan];
   const standard = (settings[keys.standard] as number | null | undefined) ?? null;
   const launch = keys.launch ? ((settings[keys.launch] as number | null | undefined) ?? null) : null;
@@ -101,8 +145,8 @@ export function perMonthOf(plan: Plan, amount: number): number | null {
  * first, each at its price. A length whose price is not set is not offered:
  * a price nobody has decided is how a refund conversation starts.
  */
-export function licenceChoices(settings: PublicSettings, launchClient: boolean): Price[] {
-  return LICENCE_PLANS.map((plan) => priceFor(plan, settings, launchClient)).filter(
+export function licenceChoices(settings: PublicSettings, launchClient: boolean, shop?: Shop | null): Price[] {
+  return LICENCE_PLANS.map((plan) => priceFor(plan, settings, launchClient, shop)).filter(
     (price) => price.amount != null
   );
 }
