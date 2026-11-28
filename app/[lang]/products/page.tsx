@@ -4,16 +4,12 @@ import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/motion/fade-in";
 import { JsonLd } from "@/components/seo/json-ld";
 import { DiwanMark, MizanMark } from "@/components/product-logo";
-import { getPublicSettings } from "@/builder/db/settings";
-import { getBuilderCopy } from "@/builder/copy";
-import { diwanMonthly, mizanPrices } from "@/lib/data/products";
 import { breadcrumbData } from "@/lib/seo/breadcrumbs";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { getDictionary } from "@/lib/i18n";
 import { localeHref, type Locale } from "@/lib/i18n/config";
 import { alternatesFor } from "@/lib/i18n/metadata";
 import { localisedHref } from "@/lib/i18n/routes";
-import { fill } from "@/lib/utils";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
@@ -30,20 +26,17 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 /*
- * OUAQT's two products side by side, so a visitor picks the one for his kind
- * of business and goes on: Diwan into the builder, where his software is set
- * up and downloaded, Mizan to its own page and its download.
+ * OUAQT's two products side by side. Each card introduces its product and
+ * carries two buttons: one to read more about it, one to download it.
+ * Prices are on the pricing page and on Mizan's own page, not here.
  *
- * Diwan's button never says "download": the download comes at the end of the
- * builder, and skipping it would skip what makes the software his.
+ * Diwan downloads at the end of the builder, after the owner has set up his
+ * business, so its download button opens the builder.
  */
 export default async function ProductsPage(props: Props) {
   const params = await props.params;
   const dict = getDictionary(params.lang);
   const p = dict.productsPage;
-  const settings = await getPublicSettings();
-  const diwanPrice = diwanMonthly(settings, params.lang);
-  const mizan = mizanPrices(settings, params.lang);
 
   return (
     <>
@@ -66,29 +59,16 @@ export default async function ProductsPage(props: Props) {
               name={dict.nav.builder}
               tagline={p.diwan.tagline}
               body={p.diwan.body}
-              price={diwanPrice ? fill(p.from, { price: diwanPrice }) : null}
-              actions={
-                <>
-                  <Button href={localisedHref(params.lang, "builder")} variant="primary">
-                    {getBuilderCopy(params.lang).nav}
-                  </Button>
-                  <Button href={localeHref(params.lang, "/pricing")} variant="outline">
-                    {p.diwan.more}
-                  </Button>
-                </>
-              }
+              discover={{ href: localeHref(params.lang, "/#builder"), label: p.diwan.discover }}
+              download={{ href: localisedHref(params.lang, "builder"), label: p.diwan.download }}
             />
             <ProductCard
               mark={<MizanMark className="h-16 w-16" />}
               name={dict.nav.mizan}
               tagline={p.mizan.tagline}
               body={p.mizan.body}
-              price={mizan ? fill(p.mizan.price, mizan) : null}
-              actions={
-                <Button href={localeHref(params.lang, "/mizan")} variant="primary">
-                  {p.mizan.cta}
-                </Button>
-              }
+              discover={{ href: localeHref(params.lang, "/mizan"), label: p.mizan.discover }}
+              download={{ href: `${localeHref(params.lang, "/mizan")}#telecharger`, label: p.mizan.download }}
             />
           </div>
         </Container>
@@ -102,15 +82,15 @@ function ProductCard({
   name,
   tagline,
   body,
-  price,
-  actions,
+  discover,
+  download,
 }: {
   mark: ReactNode;
   name: string;
   tagline: string;
   body: string;
-  price: string | null;
-  actions: ReactNode;
+  discover: { href: string; label: string };
+  download: { href: string; label: string };
 }) {
   return (
     <FadeIn>
@@ -123,8 +103,14 @@ function ProductCard({
           </div>
         </div>
         <p className="mt-6 flex-1 leading-relaxed text-muted-foreground">{body}</p>
-        {price ? <p className="mt-6 text-base font-medium text-foreground">{price}</p> : null}
-        <div className="mt-6 flex flex-wrap gap-3">{actions}</div>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button href={discover.href} variant="outline">
+            {discover.label}
+          </Button>
+          <Button href={download.href} variant="primary">
+            {download.label}
+          </Button>
+        </div>
       </article>
     </FadeIn>
   );

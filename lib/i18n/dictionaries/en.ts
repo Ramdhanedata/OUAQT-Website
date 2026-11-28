@@ -989,18 +989,17 @@ export const en = {
     eyebrow: "Products",
     heading: "Two programs, one for each kind of business.",
     intro: "Diwan sets up the software of your trade in a few minutes. Mizan keeps the books of a company, from the quote to the balance sheet. Both run on your own computers, even without internet.",
-    from: "From {price} a month",
     diwan: {
       tagline: "For shops and small businesses",
       body: "Pharmacy, restaurant, bakery, shop, hotel, transport or stock. Choose your trade, answer a few questions and download your software with your name and your products already in it.",
-      cta: "Set up my business",
-      more: "See the prices",
+      discover: "Discover Diwan",
+      download: "Download Diwan",
     },
     mizan: {
       tagline: "For companies: management and accounting",
       body: "Quotes, delivery notes, invoices, purchases, stock, cash and bank, with the accounting entries written for you. Simple to use every day, with Bankily, Masrvi and the other payment apps already in it.",
-      cta: "Discover Mizan",
-      price: "{activation} to activate, then {monthly} a month",
+      discover: "Discover Mizan",
+      download: "Download Mizan",
     },
   },
 

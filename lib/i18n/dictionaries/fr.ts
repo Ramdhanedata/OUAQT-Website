@@ -980,18 +980,17 @@ export const fr: Dictionary = {
     eyebrow: "Produits",
     heading: "Deux logiciels, un pour chaque type d'entreprise.",
     intro: "Diwan installe le logiciel de votre métier en quelques minutes. Mizan tient la comptabilité d'une entreprise, du devis au bilan. Les deux tournent sur vos propres ordinateurs, même sans internet.",
-    from: "À partir de {price} par mois",
     diwan: {
       tagline: "Pour les commerces et les petites entreprises",
       body: "Pharmacie, restaurant, boulangerie, boutique, hôtel, transport ou stock. Choisissez votre métier, répondez à quelques questions et téléchargez votre logiciel avec votre nom et vos produits déjà dedans.",
-      cta: "Créer mon logiciel",
-      more: "Voir les tarifs",
+      discover: "Découvrir Diwan",
+      download: "Télécharger Diwan",
     },
     mizan: {
       tagline: "Pour les entreprises : gestion commerciale et comptabilité",
       body: "Devis, bons de livraison, factures, achats, stock, caisse et banque, avec les écritures comptables passées pour vous. Simple à utiliser chaque jour, avec Bankily, Masrvi et les autres applications de paiement déjà dedans.",
-      cta: "Découvrir Mizan",
-      price: "{activation} à l'activation, puis {monthly} par mois",
+      discover: "Découvrir Mizan",
+      download: "Télécharger Mizan",
     },
   },
 
