@@ -97,7 +97,9 @@ const publicSettings = z.object({
   price_mizan_monthly_mru: money.default(null),
   price_mizan_activation_mru: money.default(null),
   mizan_installer_windows_url: z.string().default(""),
+  /* The Apple-chip Mac; the Intel Mac has its own since 0043. */
   mizan_installer_mac_url: z.string().default(""),
+  mizan_installer_mac_intel_url: z.string().default(""),
 });
 
 export type PublicSettings = z.infer<typeof publicSettings>;

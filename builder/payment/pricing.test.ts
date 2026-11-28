@@ -66,6 +66,7 @@ const settings = {
   price_mizan_activation_mru: 240000,
   mizan_installer_windows_url: "",
   mizan_installer_mac_url: "",
+  mizan_installer_mac_intel_url: "",
 } satisfies PublicSettings;
 
 describe("what an owner owes", () => {

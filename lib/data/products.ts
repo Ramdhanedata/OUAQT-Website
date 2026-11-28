@@ -24,8 +24,14 @@ export function mizanPrices(settings: PublicSettings | null, lang: Locale): { ac
   };
 }
 
-/** Mizan's download addresses. An empty one is "not yet", never a broken link. */
-export function mizanDownloads(settings: PublicSettings | null): { windows: string | null; mac: string | null } {
+export type MizanDownloads = { windows: string | null; macApple: string | null; macIntel: string | null };
+
+/** Mizan's download addresses, one per kind of computer. An empty one is "not yet", never a broken link. */
+export function mizanDownloads(settings: PublicSettings | null): MizanDownloads {
   const usable = (url: string | undefined) => (url && /^https:\/\//i.test(url.trim()) ? url.trim() : null);
-  return { windows: usable(settings?.mizan_installer_windows_url), mac: usable(settings?.mizan_installer_mac_url) };
+  return {
+    windows: usable(settings?.mizan_installer_windows_url),
+    macApple: usable(settings?.mizan_installer_mac_url),
+    macIntel: usable(settings?.mizan_installer_mac_intel_url),
+  };
 }

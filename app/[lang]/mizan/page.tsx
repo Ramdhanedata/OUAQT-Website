@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/motion/fade-in";
 import { JsonLd } from "@/components/seo/json-ld";
 import { MizanMark } from "@/components/product-logo";
+import { MizanDownloadButtons } from "@/components/mizan/downloads";
 import { getPublicSettings } from "@/builder/db/settings";
 import { organization } from "@/lib/data/contact";
 import { mizanDownloads, mizanPrices } from "@/lib/data/products";
@@ -33,7 +34,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
  * from settings, 0042). Until Mizan has its own payment flow, the activation
  * goes through WhatsApp: the button opens a chat with the message written.
  * An installer address that is still empty shows "coming soon" in place of
- * its button, never a link that leads nowhere.
+ * its button, never a link that leads nowhere. There are three installers,
+ * Windows, Mac with an Apple chip and Intel Mac, and the visitor's own
+ * computer gets its one first (components/mizan/downloads.tsx).
  */
 export default async function MizanPage(props: Props) {
   const params = await props.params;
@@ -42,7 +45,7 @@ export default async function MizanPage(props: Props) {
   const settings = await getPublicSettings();
   const prices = mizanPrices(settings, params.lang);
   const files = mizanDownloads(settings);
-  const anyFile = Boolean(files.windows || files.mac);
+  const anyFile = Boolean(files.windows || files.macApple || files.macIntel);
   const whatsappBase = settings?.support_whatsapp ? `https://wa.me/${settings.support_whatsapp.replace(/\D/g, "")}` : organization.whatsappUrl;
   const whatsapp = `${whatsappBase}?text=${encodeURIComponent(m.whatsappMessage)}`;
   const dir = isRtl(params.lang) ? "rtl" : "ltr";
@@ -137,18 +140,7 @@ export default async function MizanPage(props: Props) {
               <div className="h-full rounded-2xl border border-border bg-card p-6 sm:p-8">
                 <h2 className="text-2xl font-semibold tracking-tight text-foreground">{m.downloadHeading}</h2>
                 {anyFile ? (
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    {files.windows ? (
-                      <a href={files.windows} className="inline-flex min-h-[44px] items-center rounded-full bg-foreground px-6 text-sm font-medium text-background hover:opacity-85">
-                        {m.windows}
-                      </a>
-                    ) : null}
-                    {files.mac ? (
-                      <a href={files.mac} className="inline-flex min-h-[44px] items-center rounded-full border border-border px-6 text-sm font-medium text-foreground hover:border-foreground">
-                        {m.mac}
-                      </a>
-                    ) : null}
-                  </div>
+                  <MizanDownloadButtons files={files} copy={m} />
                 ) : (
                   <p className="mt-6 leading-relaxed text-muted-foreground">{m.soon}</p>
                 )}
