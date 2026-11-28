@@ -2,12 +2,14 @@ import type { Dictionary } from "./en";
 
 export const fr: Dictionary = {
   meta: {
-    siteTitle: "Logiciel de caisse et de gestion en Mauritanie | OUAQT",
-    siteDescription: "Logiciel de caisse et de gestion de stock pour commerces et PME en Mauritanie : pharmacie, boutique, restaurant, hôtel. Créé en ligne en 5 minutes, sans internet.",
+    siteTitle: "Logiciels de gestion et de comptabilité en Mauritanie : Diwan et Mizan | OUAQT",
+    siteDescription: "OUAQT conçoit les logiciels de gestion des entreprises mauritaniennes : Diwan pour les commerces, Mizan pour la gestion commerciale et la comptabilité, et des systèmes sur mesure. Hors ligne, en français et en arabe.",
+    diwanTitle: "Logiciel de caisse et de gestion en Mauritanie | OUAQT",
+    diwanDescription: "Logiciel de caisse et de gestion de stock pour commerces et PME en Mauritanie : pharmacie, boutique, restaurant, hôtel. Créé en ligne en 5 minutes, sans internet.",
     projectsTitle: "Logiciels sur mesure en Mauritanie : 122 systèmes en service | OUAQT",
     projectsDescription: "Mines, pharmacies, hôtels, transport, restaurants et écoles : les systèmes que nous avons construits sur mesure, et ce que chacun a changé.",
     aboutTitle: "À propos d'OUAQT : logiciels de gestion conçus à Nouakchott, Mauritanie",
-    aboutDescription: "OUAQT conçoit des logiciels de gestion pour les PME en Mauritanie : Diwan en ligne et des systèmes sur mesure qui marchent hors ligne. Mission, valeurs, fondateur.",
+    aboutDescription: "OUAQT conçoit des logiciels de gestion pour les entreprises en Mauritanie : Diwan, Mizan et des systèmes sur mesure qui marchent hors ligne. Mission, valeurs, fondateur.",
     contactTitle: "Contact : logiciel de gestion à Nouakchott | OUAQT",
     contactDescription: "Une question sur Diwan, une démonstration ou un projet sur mesure : écrivez-nous. Réponse en général sous un jour ouvré, par e-mail ou sur WhatsApp.",
     termsTitle: "Licence et conditions d'utilisation | OUAQT",
@@ -22,7 +24,7 @@ export const fr: Dictionary = {
     productsTitle: "Diwan et Mizan, les logiciels d'OUAQT | OUAQT",
     productsDescription: "Diwan installe le logiciel de caisse et de gestion de votre métier en quelques minutes. Mizan tient la comptabilité d'une entreprise, du devis au bilan. Les deux marchent sans internet.",
     mizanTitle: "Mizan, logiciel de gestion commerciale et de comptabilité en Mauritanie | OUAQT",
-    mizanDescription: "Devis, factures, achats, stock, trésorerie et comptabilité dans un seul logiciel hors ligne. Organisé comme Sage 100, plus léger, avec Bankily, Masrvi et le plan comptable mauritanien.",
+    mizanDescription: "Devis, factures, achats, stock, trésorerie et comptabilité dans un seul logiciel hors ligne. Simple à utiliser chaque jour, avec Bankily, Masrvi et le plan comptable mauritanien.",
     shareAlt: "OUAQT : le logiciel de gestion des PME, créé en quelques minutes avec Diwan.",
   },
 
@@ -38,7 +40,9 @@ export const fr: Dictionary = {
   },
 
   nav: {
+    productsButton: "Nos produits",
     products: "Produits",
+    mizan: "Mizan",
     builder: "Diwan",
     custom: "Sur mesure",
     projects: "Réalisations",
@@ -443,12 +447,16 @@ export const fr: Dictionary = {
     intro1:
       "OUAQT est une entreprise de logiciels basée à Nouakchott. Nous concevons des logiciels de gestion pour les petites et moyennes entreprises : ventes, stock, facturation, personnel, et les rapports que le patron consulte en fin de journée. Des pharmacies, des boutiques, des restaurants, des hôtels et des sociétés de transport s'en servent au quotidien.",
     intro2:
-      "Nous travaillons de deux façons. La plupart des patrons créent eux-mêmes leur logiciel sur notre site avec Diwan, en quelques minutes. Les entreprises dont l'activité demande quelque chose de plus particulier reçoivent un système construit et installé pour elles par notre équipe.",
+      "Nous proposons deux logiciels et un service. Avec Diwan, les commerçants créent eux-mêmes leur logiciel sur notre site, en quelques minutes. Mizan tient la gestion commerciale et la comptabilité des entreprises. Et celles dont l'activité demande quelque chose de plus particulier reçoivent un système construit et installé pour elles par notre équipe.",
     offerHeading: "Ce que nous proposons",
     offer: {
       builder: {
         title: "Diwan",
         detail: "Choisissez votre métier, saisissez le nom de votre commerce et ajoutez votre logo. Votre logiciel est prêt à installer le jour même, sur ordinateur ou sur téléphone, réglé pour vos produits, vos employés et vos langues.",
+      },
+      mizan: {
+        title: "Mizan",
+        detail: "Devis, factures, achats, stock, trésorerie et comptabilité dans un seul logiciel, pour les entreprises qui tiennent des comptes. Un mode Gestion pour le patron, un mode Comptable pour son comptable.",
       },
       custom: {
         title: "Systèmes sur mesure",
@@ -577,7 +585,7 @@ export const fr: Dictionary = {
   },
 
   builderHome: {
-    heroEyebrow: "Logiciels de gestion pour les PME",
+    heroEyebrow: "Diwan, le logiciel des commerces",
     heroHeading: "Gérez votre entreprise sur ordinateur et sur téléphone.",
     heroBody: "Avec Diwan, vous choisissez votre commerce et vous repartez en quelques minutes avec votre caisse, votre stock et vos rapports. Le même logiciel sur l'ordinateur de la boutique et sur votre téléphone, même sans internet.",
     heroPrimary: "Créer mon logiciel",
@@ -586,7 +594,7 @@ export const fr: Dictionary = {
     heroReassuranceNoTrial: "Téléphone ou ordinateur · Sans internet · Vos données restent chez vous",
     heroShotAlt: "L'écran de caisse d'un café dans un logiciel OUAQT, sur ordinateur : une commande en cours, son total et le paiement.",
     heroPhoneAlt: "Le même café sur un téléphone : la carte en liste, les commandes en attente et les onglets en bas.",
-    heroChipReady: "Prêt en moins de 5 minutes",
+    heroChipReady: "Encaissez même sans internet",
 
     impactMinutes: "Moins de 5 minutes",
     impactMinutesLabel: "pour créer votre logiciel",
@@ -602,7 +610,7 @@ export const fr: Dictionary = {
 
     builderEyebrow: "Diwan",
     builderHeading: "Diwan construit le logiciel de votre métier, à votre nom.",
-    builderBody: "C'est le cœur d'OUAQT. Au lieu d'un logiciel générique qu'il faut apprendre, Diwan assemble le vôtre : vos produits, vos prix, votre façon d'encaisser, votre équipe et vos reçus.",
+    builderBody: "Le logiciel d'OUAQT pour les commerces. Au lieu d'un logiciel générique qu'il faut apprendre, Diwan assemble le vôtre : vos produits, vos prix, votre façon d'encaisser, votre équipe et vos reçus.",
     builderStep1: "Choisissez votre commerce",
     builderStep1Body: "Pharmacie, boutique, restaurant, hôtel… Puis son nom, son téléphone, son adresse et son logo, pour vos reçus. C'est tout.",
     builderStep2: "Voyez-le fonctionner",
@@ -741,7 +749,7 @@ export const fr: Dictionary = {
 
     customEyebrow: "Sur mesure",
     customHeading: "Un besoin qui sort du cadre ? Nous le construisons avec vous.",
-    customBody: "C'est notre deuxième métier, et celui d'où vient Diwan. Pour les entreprises dont le travail ne rentre dans aucun modèle, nous venons sur place, nous comprenons votre façon de travailler et nous construisons le système qui lui correspond.",
+    customBody: "C'est le métier où OUAQT a commencé, et celui d'où viennent nos logiciels. Pour les entreprises dont le travail ne rentre dans aucun modèle, nous venons sur place, nous comprenons votre façon de travailler et nous construisons le système qui lui correspond.",
     customStep1: "Une visite pour comprendre",
     customStep1Body: "Nous observons une journée ordinaire avec votre équipe. Cette première visite est gratuite.",
     customStep2: "Un système autour de votre routine",
@@ -800,7 +808,7 @@ export const fr: Dictionary = {
   },
 
   footer: {
-    tagline: "Le logiciel de gestion des PME, créé en quelques minutes avec Diwan, et construit sur mesure quand votre métier sort du cadre.",
+    tagline: "Les logiciels de gestion des entreprises mauritaniennes : Diwan pour les commerces, Mizan pour la comptabilité, et du sur-mesure quand votre activité sort du cadre.",
     product: "Produit",
     company: "Entreprise",
     connect: "Nous joindre",
@@ -975,30 +983,80 @@ export const fr: Dictionary = {
     },
   },
 
+
+  companyHome: {
+    eyebrow: "Diwan · Mizan",
+    heading: "Les logiciels de gestion des entreprises mauritaniennes, du petit commerce à la grande société.",
+    body: "Nos logiciels tournent sur vos propres ordinateurs, même sans internet, en français et en arabe, avec les moyens de paiement d'ici. Diwan pour les commerces, Mizan pour la gestion commerciale et la comptabilité, et des systèmes sur mesure quand votre activité sort du cadre.",
+    primary: "Nos produits",
+    secondary: "Parler à notre équipe",
+    facts: ["Essai gratuit", "Téléphone ou ordinateur", "Fonctionne sans internet", "Vos données restent chez vous"],
+    productsEyebrow: "Nos produits",
+    productsHeading: "Un logiciel pour chaque type d'entreprise.",
+    productsBody: "Un commerce a besoin d'une caisse et d'un stock. Une société a besoin de factures et d'une comptabilité. Chacun a son logiciel, conçu ici et soutenu par la même équipe.",
+    ctaHeading: "Parlons de votre entreprise.",
+    ctaBody: "Dites-nous comment vous travaillez aujourd'hui. Nous vous dirons quel logiciel vous convient, ou ce que nous pouvons construire pour vous.",
+    ctaPrimary: "Voir nos produits",
+    ctaWhatsapp: "Écrire sur WhatsApp",
+  },
   productsPage: {
     eyebrow: "Produits",
     heading: "Deux logiciels, un pour chaque type d'entreprise.",
     intro: "Diwan installe le logiciel de votre métier en quelques minutes. Mizan tient la comptabilité d'une entreprise, du devis au bilan. Les deux tournent sur vos propres ordinateurs, même sans internet.",
-    from: "À partir de {price} par mois",
     diwan: {
       tagline: "Pour les commerces et les petites entreprises",
       body: "Pharmacie, restaurant, boulangerie, boutique, hôtel, transport ou stock. Choisissez votre métier, répondez à quelques questions et téléchargez votre logiciel avec votre nom et vos produits déjà dedans.",
-      cta: "Créer mon logiciel",
-      more: "Voir les tarifs",
+      discover: "Découvrir Diwan",
+      download: "Télécharger Diwan",
     },
     mizan: {
       tagline: "Pour les entreprises : gestion commerciale et comptabilité",
-      body: "Devis, bons de livraison, factures, achats, stock, caisse et banque, avec les écritures comptables passées pour vous. Organisé comme Sage 100, plus léger, avec Bankily, Masrvi et les autres applications de paiement déjà dedans.",
-      cta: "Découvrir Mizan",
-      price: "{activation} à l'activation, puis {monthly} par mois",
+      body: "Devis, bons de livraison, factures, achats, stock, caisse et banque, avec les écritures comptables passées pour vous. Simple à utiliser chaque jour, avec Bankily, Masrvi et les autres applications de paiement déjà dedans.",
+      discover: "Découvrir Mizan",
+      download: "Télécharger Mizan",
     },
   },
 
   mizanPage: {
+    chip: "Écritures comptables automatiques",
     eyebrow: "Mizan, par OUAQT",
-    heading: "La gestion commerciale et la comptabilité des entreprises, sans la lourdeur de Sage.",
-    intro: "Mizan réunit le travail de tous les jours d'une entreprise dans un seul logiciel : ce que vous vendez, ce que vous achetez, votre stock, votre trésorerie et votre comptabilité. Quelqu'un qui a travaillé sur Sage 100 s'y retrouve tout de suite. Tout reste sur votre ordinateur.",
+    heading: "La gestion commerciale et la comptabilité des entreprises, simples au quotidien.",
+    intro: "Mizan réunit le travail de tous les jours d'une entreprise dans un seul logiciel : ce que vous vendez, ce que vous achetez, votre stock, votre trésorerie et votre comptabilité. Votre comptable y retrouve les documents et les états qu'il connaît déjà. Tout reste sur votre ordinateur.",
     download: "Télécharger Mizan",
+    demo: "Essayer la démo",
+    reassurance: ["Windows et Mac", "Fonctionne sans internet", "Vos données restent chez vous", "Français, arabe et anglais"],
+    impact: [
+      { value: "Un seul logiciel", label: "Ventes, achats, stock, trésorerie et comptabilité" },
+      { value: "Sans internet", label: "Tout tourne sur votre ordinateur" },
+      { value: "Chez vous", label: "Vos chiffres ne quittent pas votre ordinateur" },
+      { value: "Deux modes", label: "Gestion pour le patron, Comptable pour le comptable" },
+      { value: "Paiements d'ici", label: "Bankily, Masrvi, Sedad et les autres" },
+    ],
+    startEyebrow: "Pour commencer",
+    startHeading: "Prêt à facturer le jour même.",
+    startSteps: [
+      { title: "Téléchargez Mizan", body: "Installez-le sur votre ordinateur Windows ou Mac. Il n'a pas besoin d'internet pour fonctionner." },
+      { title: "Créez votre entreprise", body: "Son nom, son pays, sa devise et sa TVA. Le plan comptable se met en place tout seul : mauritanien ou SYSCOHADA." },
+      { title: "Faites votre première facture", body: "Ajoutez un client et vos articles, puis facturez. L'écriture comptable et le stock suivent d'eux-mêmes." },
+    ],
+    demoEyebrow: "Démo en direct",
+    demoHeading: "Essayez-le ici. C'est le vrai logiciel.",
+    demoBody: "Ouvrez un devis, transformez-le en facture, encaissez par Bankily, puis regardez la balance. Ce que vous voyez ici est Mizan, avec une entreprise d'exemple.",
+    demoNote: "Données d'exemple, pour essayer sans rien risquer.",
+    faqEyebrow: "Questions",
+    faqHeading: "Ce qu'on nous demande sur Mizan.",
+    faq: [
+      { q: "Mizan a-t-il besoin d'internet ?", a: "Non. Mizan tourne entièrement sur votre ordinateur. Internet ne sert qu'à le télécharger et à l'activer." },
+      { q: "Sur quels ordinateurs marche-t-il ?", a: "Sur Windows et sur Mac. Le même logiciel, avec les mêmes écrans." },
+      { q: "Mon comptable peut-il travailler dessus ?", a: "Oui. Le mode Comptable lui ouvre les journaux, le grand livre, la balance, le bilan et le compte de résultat, alimentés par tout ce que l'entreprise enregistre." },
+      { q: "Puis-je gérer plusieurs entreprises ?", a: "Oui. Un même ordinateur peut tenir plusieurs entreprises, chacune avec ses propres comptes." },
+      { q: "Puis-je reprendre mes clients et mes articles ?", a: "Oui, depuis un fichier Excel. Vous pouvez aussi exporter vos listes et vos états vers Excel." },
+      { q: "Où sont gardées mes données ?", a: "Sur votre ordinateur, et nulle part ailleurs. Mizan fait une copie de sauvegarde que vous pouvez garder sur une clé USB." },
+    ],
+    faqPrice: { q: "Combien coûte Mizan ?", a: "{activation} à l'activation, puis {monthly} par mois. Un seul prix pour toute l'entreprise." },
+    ctaHeading: "Votre comptabilité, enfin simple.",
+    ctaBody: "Téléchargez Mizan, ou écrivez-nous : nous vous montrons comment il s'adapte à votre entreprise.",
+    ctaWhatsapp: "Écrire sur WhatsApp",
     featuresHeading: "Ce que fait Mizan",
     features: [
       { title: "Ventes et achats", body: "Devis, bon de commande, bon de livraison, facture et avoir, chacun transformé dans le suivant en un clic. La même chaîne côté fournisseurs." },

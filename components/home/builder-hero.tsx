@@ -6,7 +6,8 @@ import type { Dictionary } from "@/lib/i18n";
 import { type Locale } from "@/lib/i18n/config";
 import { localisedHref } from "@/lib/i18n/routes";
 import { fill } from "@/lib/utils";
-import { ArrowRight, Check, Monitor, Play, Smartphone, Timer } from "lucide-react";
+import { ArrowRight, Check, Play, WifiOff } from "lucide-react";
+import { DiwanMark } from "@/components/product-logo";
 import type { CSSProperties } from "react";
 
 /* Each line rises a moment after the one above (see .hero-enter in globals.css). */
@@ -46,10 +47,7 @@ export function BuilderHero({
         <p
           className="hero-enter inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/80 py-1.5 pe-4 ps-1.5 text-sm text-foreground shadow-card backdrop-blur"
         >
-          <span className="inline-flex items-center gap-1 rounded-full bg-foreground px-2.5 py-1 text-background" aria-hidden>
-            <Monitor className="h-3.5 w-3.5" />
-            <Smartphone className="h-3.5 w-3.5" />
-          </span>
+          <DiwanMark className="h-6 w-6" />
           {home.heroEyebrow}
         </p>
 
@@ -120,9 +118,9 @@ export function BuilderHero({
             />
           </Phone>
 
-          {/* How long it takes, said once and plainly, on the window's top corner. */}
+          {/* What sets it apart, said once and plainly, on the window's top corner. */}
           <p className="absolute -top-4 end-[4%] inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground shadow-card ring-4 ring-background sm:-top-5 sm:text-base">
-            <Timer className="h-4 w-4" />
+            <WifiOff className="h-4 w-4" />
             {home.heroChipReady}
           </p>
         </div>

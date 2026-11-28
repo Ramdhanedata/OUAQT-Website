@@ -4,12 +4,14 @@
  */
 export const en = {
   meta: {
-    siteTitle: "POS and business management software in Mauritania | OUAQT",
-    siteDescription: "Till, stock and business management software for shops and SMEs in Mauritania: pharmacy, shop, restaurant, hotel. Built online in 5 minutes, works offline.",
+    siteTitle: "Management and accounting software in Mauritania: Diwan and Mizan | OUAQT",
+    siteDescription: "OUAQT makes management software for Mauritanian businesses: Diwan for shops, Mizan for invoicing and accounting, and custom systems. Offline, in French and Arabic.",
+    diwanTitle: "POS and business management software in Mauritania | OUAQT",
+    diwanDescription: "Till, stock and business management software for shops and SMEs in Mauritania: pharmacy, shop, restaurant, hotel. Built online in 5 minutes, works offline.",
     projectsTitle: "Custom software in Mauritania: 122 systems in daily use | OUAQT",
     projectsDescription: "Mines, pharmacies, hotels, transport, restaurants and schools: the systems we built to order, and what each one changed.",
     aboutTitle: "About OUAQT: business management software made in Nouakchott, Mauritania",
-    aboutDescription: "OUAQT makes management software for SMEs in Mauritania: Diwan online and custom systems that work offline. Our mission, values and founder.",
+    aboutDescription: "OUAQT makes management software for businesses in Mauritania: Diwan, Mizan and custom systems that work offline. Our mission, values and founder.",
     contactTitle: "Contact: business software in Nouakchott | OUAQT",
     contactDescription: "A question about Diwan, a demo or a custom project: write to us. We usually reply within one business day, by email or on WhatsApp.",
     termsTitle: "Licence and terms of use | OUAQT",
@@ -24,7 +26,7 @@ export const en = {
     productsTitle: "Diwan and Mizan, OUAQT's software | OUAQT",
     productsDescription: "Diwan sets up the till and management software of your trade in minutes. Mizan keeps a company's books, from the quote to the balance sheet. Both work offline.",
     mizanTitle: "Mizan, management and accounting software for companies in Mauritania | OUAQT",
-    mizanDescription: "Quotes, invoices, purchases, stock, cash and accounting in one offline program. Built like Sage 100, lighter, with Bankily, Masrvi and the Mauritanian chart of accounts.",
+    mizanDescription: "Quotes, invoices, purchases, stock, cash and accounting in one offline program. Simple enough for every day, with Bankily, Masrvi and the Mauritanian chart of accounts.",
     shareAlt: "OUAQT: management software for small and medium businesses, built in minutes with Diwan.",
   },
 
@@ -44,7 +46,9 @@ export const en = {
   },
 
   nav: {
+    productsButton: "Our products",
     products: "Products",
+    mizan: "Mizan",
     builder: "Diwan",
     custom: "Custom work",
     projects: "Our work",
@@ -452,12 +456,16 @@ export const en = {
     intro1:
       "OUAQT is a software company based in Nouakchott. We make management software for small and medium-sized businesses: sales, stock, billing, staff, and the reports an owner reads at the end of the day. Pharmacies, shops, restaurants, hotels and transport companies rely on it for their daily work.",
     intro2:
-      "We work in two ways. Most owners build their own software on our website with Diwan, in a few minutes. Companies whose work needs something more specific get a system built and installed for them by our team.",
+      "We offer two programs and one service. With Diwan, shop owners build their own software on our website in a few minutes. Mizan keeps a company's invoicing and accounting. And companies whose work needs something more specific get a system built and installed for them by our team.",
     offerHeading: "What we provide",
     offer: {
       builder: {
         title: "Diwan",
         detail: "Pick your trade, type your business name and add your logo. Your software is ready to install the same day, on a computer or a phone, set up for your products, your staff and your languages.",
+      },
+      mizan: {
+        title: "Mizan",
+        detail: "Quotes, invoices, purchases, stock, cash and accounting in one program, for companies that keep books. A Gestion mode for the owner, a Comptable mode for his accountant.",
       },
       custom: {
         title: "Custom systems",
@@ -582,7 +590,7 @@ export const en = {
   },
 
   builderHome: {
-    heroEyebrow: "Management software for small and medium businesses",
+    heroEyebrow: "Diwan, software for shops",
     heroHeading: "Run your business from your computer and your phone.",
     heroBody: "With Diwan, you choose your business and leave a few minutes later with your till, your stock and your reports. The same software on the shop computer and on your phone, even without internet.",
     heroPrimary: "Build my software",
@@ -591,7 +599,7 @@ export const en = {
     heroReassuranceNoTrial: "Phone or computer · Works without internet · Your data stays with you",
     heroShotAlt: "A cafe's till screen in OUAQT software on a computer: an order in progress, its total and the payment.",
     heroPhoneAlt: "The same cafe on a phone: the menu as a list, the orders waiting, and the tabs at the bottom.",
-    heroChipReady: "Ready in under 5 minutes",
+    heroChipReady: "Takes sales even without internet",
 
     impactMinutes: "Under 5 minutes",
     impactMinutesLabel: "to build your software",
@@ -607,7 +615,7 @@ export const en = {
 
     builderEyebrow: "Diwan",
     builderHeading: "Diwan makes the software for your trade, in your name.",
-    builderBody: "It is the heart of OUAQT. Instead of generic software you have to learn, Diwan puts together yours: your products, your prices, how you take payment, your staff and your receipts.",
+    builderBody: "OUAQT's software for shops. Instead of generic software you have to learn, Diwan puts together yours: your products, your prices, how you take payment, your staff and your receipts.",
     builderStep1: "Choose your business",
     builderStep1Body: "Pharmacy, shop, restaurant, hotel… Then its name, phone, address and logo, for your receipts. That is all.",
     builderStep2: "Watch it work",
@@ -746,7 +754,7 @@ export const en = {
 
     customEyebrow: "Custom work",
     customHeading: "A need outside the usual? We build it with you.",
-    customBody: "It is our second line of work, and the one Diwan grew out of. For businesses whose work fits no template, we come on site, learn how you work and build the system that matches it.",
+    customBody: "It is where OUAQT started, and where our software comes from. For businesses whose work fits no template, we come on site, learn how you work and build the system that matches it.",
     customStep1: "A visit to understand",
     customStep1Body: "We watch an ordinary day with your team. This first visit is free.",
     customStep2: "A system around your routine",
@@ -805,7 +813,7 @@ export const en = {
   },
 
   footer: {
-    tagline: "Management software for small and medium-sized businesses, built in minutes with Diwan, and built to order when your trade is outside the usual.",
+    tagline: "Management software for Mauritanian businesses: Diwan for shops, Mizan for accounting, and custom work when your business is outside the usual.",
     product: "Product",
     company: "Company",
     connect: "Connect",
@@ -984,30 +992,80 @@ export const en = {
     },
   },
 
+
+  companyHome: {
+    eyebrow: "Diwan · Mizan",
+    heading: "Management software for Mauritanian businesses, from the corner shop to the large company.",
+    body: "Our software runs on your own computers, even without internet, in French and Arabic, with the payment methods used here. Diwan for shops, Mizan for invoicing and accounting, and custom systems when your business is outside the usual.",
+    primary: "Our products",
+    secondary: "Talk to our team",
+    facts: ["Free trial", "Phone or computer", "Works without internet", "Your data stays with you"],
+    productsEyebrow: "Our products",
+    productsHeading: "Software for each kind of business.",
+    productsBody: "A shop needs a till and a stock. A company needs invoices and accounts. Each has its own software, made here and backed by the same team.",
+    ctaHeading: "Let's talk about your business.",
+    ctaBody: "Tell us how you work today. We will tell you which software fits, or what we can build for you.",
+    ctaPrimary: "See our products",
+    ctaWhatsapp: "Write on WhatsApp",
+  },
   productsPage: {
     eyebrow: "Products",
     heading: "Two programs, one for each kind of business.",
     intro: "Diwan sets up the software of your trade in a few minutes. Mizan keeps the books of a company, from the quote to the balance sheet. Both run on your own computers, even without internet.",
-    from: "From {price} a month",
     diwan: {
       tagline: "For shops and small businesses",
       body: "Pharmacy, restaurant, bakery, shop, hotel, transport or stock. Choose your trade, answer a few questions and download your software with your name and your products already in it.",
-      cta: "Set up my business",
-      more: "See the prices",
+      discover: "Discover Diwan",
+      download: "Download Diwan",
     },
     mizan: {
       tagline: "For companies: management and accounting",
-      body: "Quotes, delivery notes, invoices, purchases, stock, cash and bank, with the accounting entries written for you. Organised like Sage 100, lighter, and with Bankily, Masrvi and the other payment apps already in it.",
-      cta: "Discover Mizan",
-      price: "{activation} to activate, then {monthly} a month",
+      body: "Quotes, delivery notes, invoices, purchases, stock, cash and bank, with the accounting entries written for you. Simple to use every day, with Bankily, Masrvi and the other payment apps already in it.",
+      discover: "Discover Mizan",
+      download: "Download Mizan",
     },
   },
 
   mizanPage: {
+    chip: "Accounting entries written for you",
     eyebrow: "Mizan by OUAQT",
-    heading: "Management and accounting for companies, without the weight of Sage.",
-    intro: "Mizan keeps the everyday work of a company in one program: what you sell, what you buy, your stock, your cash and your books. Someone who has used Sage 100 finds his way straight away. Everything stays on your computer.",
+    heading: "Management and accounting for companies, simple enough for every day.",
+    intro: "Mizan keeps the everyday work of a company in one program: what you sell, what you buy, your stock, your cash and your books. Your accountant finds the documents and reports he already knows. Everything stays on your computer.",
     download: "Download Mizan",
+    demo: "Try the demo",
+    reassurance: ["Windows and Mac", "Works without internet", "Your data stays with you", "French, Arabic and English"],
+    impact: [
+      { value: "One program", label: "Sales, purchases, stock, cash and accounting" },
+      { value: "No internet", label: "Everything runs on your computer" },
+      { value: "At home", label: "Your figures never leave your computer" },
+      { value: "Two modes", label: "Gestion for the owner, Comptable for the accountant" },
+      { value: "Local payments", label: "Bankily, Masrvi, Sedad and the others" },
+    ],
+    startEyebrow: "Getting started",
+    startHeading: "Ready to invoice the same day.",
+    startSteps: [
+      { title: "Download Mizan", body: "Install it on your Windows or Mac computer. It does not need internet to work." },
+      { title: "Create your company", body: "Its name, country, currency and VAT. The chart of accounts sets itself up: Mauritanian or SYSCOHADA." },
+      { title: "Make your first invoice", body: "Add a client and your items, then invoice. The accounting entry and the stock follow on their own." },
+    ],
+    demoEyebrow: "Live demo",
+    demoHeading: "Try it here. It's the real software.",
+    demoBody: "Open a quote, turn it into an invoice, take payment by Bankily, then look at the trial balance. What you see here is Mizan, with a sample company.",
+    demoNote: "Sample data, so you can try it without risk.",
+    faqEyebrow: "Questions",
+    faqHeading: "What people ask us about Mizan.",
+    faq: [
+      { q: "Does Mizan need internet?", a: "No. Mizan runs entirely on your computer. Internet is only used to download and activate it." },
+      { q: "Which computers does it run on?", a: "Windows and Mac. The same software, with the same screens." },
+      { q: "Can my accountant work in it?", a: "Yes. Comptable mode opens the journals, general ledger, trial balance, balance sheet and income statement, fed by everything the company records." },
+      { q: "Can I run several companies?", a: "Yes. One computer can keep several companies, each with its own books." },
+      { q: "Can I bring in my clients and items?", a: "Yes, from an Excel file. You can also export your lists and reports to Excel." },
+      { q: "Where is my data kept?", a: "On your computer and nowhere else. Mizan makes a backup copy you can keep on a USB stick." },
+    ],
+    faqPrice: { q: "How much does Mizan cost?", a: "{activation} to activate, then {monthly} a month. One price for the whole company." },
+    ctaHeading: "Your accounts, simple at last.",
+    ctaBody: "Download Mizan, or write to us and we will show you how it fits your company.",
+    ctaWhatsapp: "Write on WhatsApp",
     featuresHeading: "What Mizan does",
     features: [
       { title: "Sales and purchases", body: "Quote, order, delivery note, invoice and credit note, each one turned into the next with one click. The same chain on the supplier side." },

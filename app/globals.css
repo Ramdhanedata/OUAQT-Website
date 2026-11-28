@@ -200,7 +200,9 @@ html[lang="ar"] li {
 }
 
 .menu-panel[data-open="true"] {
-  max-height: 26rem;
+  /* Room for the two products above the links, and a scroll on short screens. */
+  max-height: min(40rem, calc(100dvh - 4rem));
+  overflow-y: auto;
   opacity: 1;
 }
 

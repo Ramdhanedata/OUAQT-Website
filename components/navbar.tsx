@@ -7,43 +7,53 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/lib/i18n";
 import { localeHref, type Locale } from "@/lib/i18n/config";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { DiwanMark, MizanMark } from "@/components/product-logo";
 import { localisedHref } from "@/lib/i18n/routes";
-import { getBuilderCopy } from "@/builder/copy";
-import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
+
+/* What the products menu says about each product, from productsPage. */
+export type NavProduct = { tagline: string; discover: string; download: string };
 
 /* Only the groups it reads: a client component's props travel to every page. */
-export function Navbar({ dict, lang }: { dict: Pick<Dictionary, "nav" | "common">; lang: Locale }) {
+export function Navbar({
+  dict,
+  lang,
+  products,
+}: {
+  dict: Pick<Dictionary, "nav" | "common">;
+  lang: Locale;
+  products: { diwan: NavProduct; mizan: NavProduct };
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
+  const productsArea = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
-  /* Building the software is the action button, beside the links. */
-  const builder = {
-    href: localisedHref(lang, "builder"),
-    label: getBuilderCopy(lang).nav,
-  };
+  /* The products page is the action button: the visitor chooses Diwan or Mizan there. */
+  const productsHref = localeHref(lang, "/products");
+  const action = { href: productsHref, label: dict.nav.productsButton };
 
   /*
-   * The product first, the custom work second, then the company.
-   *
-   * Pricing left the menu: it is a question an owner asks once he has seen
-   * the product, so it sits in the Builder's section, in its own block on
-   * the home page and in the footer. "Accueil" is not here either: the logo
-   * goes home. Products leads: Diwan and Mizan, side by side.
+   * "Produits" first, which opens the two products rather than going
+   * anywhere, then the custom work and the company. "Accueil" is not here:
+   * the logo goes home. Pricing sits on each product's page and in the footer.
    */
+  const productCards = [
+    { key: "diwan", Mark: DiwanMark, name: dict.nav.builder, href: localeHref(lang, "/diwan"), download: localisedHref(lang, "builder"), copy: products.diwan },
+    { key: "mizan", Mark: MizanMark, name: dict.nav.mizan, href: localeHref(lang, "/mizan"), download: `${localeHref(lang, "/mizan")}#telecharger`, copy: products.mizan },
+  ];
   const links = [
-    { href: "/products", label: dict.nav.products },
-    { href: "/#builder", label: dict.nav.builder },
     { href: "/#sur-mesure", label: dict.nav.custom },
     { href: "/projects", label: dict.nav.projects },
     { href: "/about", label: dict.nav.about },
     { href: "/contact", label: dict.nav.contact },
   ];
 
-  const onBuilder = pathname === builder.href;
+  const onProducts = pathname === productsHref;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -54,14 +64,32 @@ export function Navbar({ dict, lang }: { dict: Pick<Dictionary, "nav" | "common"
 
   useEffect(() => {
     setMenuOpen(false);
+    setProductsOpen(false);
   }, [pathname]);
+
+  /* The products panel closes on a click outside it, and on Escape. */
+  useEffect(() => {
+    if (!productsOpen) return;
+    const away = (event: MouseEvent) => {
+      if (!productsArea.current?.contains(event.target as Node)) setProductsOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setProductsOpen(false);
+    };
+    document.addEventListener("mousedown", away);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("mousedown", away);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [productsOpen]);
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled
-          ? "border-b border-border bg-background/80 backdrop-blur-md"
+        scrolled || productsOpen
+          ? "border-b border-border bg-background/95 backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
       )}
     >
@@ -78,6 +106,47 @@ export function Navbar({ dict, lang }: { dict: Pick<Dictionary, "nav" | "common"
         </a>
 
         <nav className="hidden items-center gap-8 lg:flex">
+          <div ref={productsArea}>
+            <button
+              type="button"
+              aria-expanded={productsOpen}
+              aria-controls="products-panel"
+              onClick={() => setProductsOpen((open) => !open)}
+              className={cn(
+                "inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium tracking-tight transition-colors",
+                productsOpen ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              {dict.nav.products}
+              <ChevronDown className={cn("h-4 w-4 transition-transform", productsOpen && "rotate-180")} />
+            </button>
+            {productsOpen ? (
+              <div id="products-panel" className="absolute inset-x-0 top-full border-b border-border bg-background/95 shadow-card backdrop-blur-md">
+                <Container className="grid gap-4 py-6 md:grid-cols-2">
+                  {productCards.map(({ key, Mark, name, href, download, copy }) => (
+                    <div key={key} className="flex items-start gap-4 rounded-2xl border border-border bg-card p-5">
+                      <Mark className="h-12 w-12" />
+                      <div className="min-w-0 flex-1">
+                        <Link href={href} className="text-lg font-semibold tracking-tight text-foreground hover:underline">
+                          {name}
+                        </Link>
+                        <p className="mt-1 text-sm text-muted-foreground">{copy.tagline}</p>
+                        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
+                          <Link href={href} className="inline-flex items-center gap-1.5 text-foreground hover:underline">
+                            {copy.discover}
+                            <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                          </Link>
+                          <Link href={download} className="text-muted-foreground hover:text-foreground hover:underline">
+                            {copy.download}
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </Container>
+              </div>
+            ) : null}
+          </div>
           {links.map((link) => (
             <Link
               key={link.href}
@@ -96,14 +165,14 @@ export function Navbar({ dict, lang }: { dict: Pick<Dictionary, "nav" | "common"
 
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher locale={lang} label={dict.nav.language} />
-          {/* Not on the builder itself: its own button says the same words, and two of them is one too many. */}
-          {onBuilder ? null : (
+          {/* Not on the products page itself, where it would point to the page already open. */}
+          {onProducts ? null : (
             <Button
-              href={builder.href}
+              href={action.href}
               variant="primary"
               className="whitespace-nowrap text-sm"
             >
-              {builder.label}
+              {action.label}
             </Button>
           )}
         </div>
@@ -124,6 +193,17 @@ export function Navbar({ dict, lang }: { dict: Pick<Dictionary, "nav" | "common"
       {menuOpen && (
         <MobileMenu>
             <Container className="flex flex-col gap-1 py-4">
+              <p className="px-3 pb-1 text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">{dict.nav.products}</p>
+              {productCards.map(({ key, Mark, name, href, copy }) => (
+                <Link key={key} href={href} className="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-muted">
+                  <Mark className="h-9 w-9" />
+                  <span>
+                    <span className="block text-sm font-semibold text-foreground">{name}</span>
+                    <span className="block text-xs text-muted-foreground">{copy.tagline}</span>
+                  </span>
+                </Link>
+              ))}
+              <span className="my-2 border-t border-border" />
               {links.map((link) => (
                 <Link
                   key={link.href}
@@ -138,14 +218,14 @@ export function Navbar({ dict, lang }: { dict: Pick<Dictionary, "nav" | "common"
                   {link.label}
                 </Link>
               ))}
-              {onBuilder ? null : (
+              {onProducts ? null : (
                 <div className="mt-2 px-3">
                   <Button
-                    href={builder.href}
+                    href={action.href}
                     variant="primary"
                     className="w-full justify-center text-sm"
                   >
-                    {builder.label}
+                    {action.label}
                   </Button>
                 </div>
               )}

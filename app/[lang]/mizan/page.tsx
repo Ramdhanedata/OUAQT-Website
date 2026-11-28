@@ -1,10 +1,14 @@
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/motion/fade-in";
 import { JsonLd } from "@/components/seo/json-ld";
-import { MizanMark } from "@/components/product-logo";
-import { MizanStart } from "@/components/mizan/start";
+import { MizanStart as MizanAccountStart } from "@/components/mizan/start";
+import { Faq } from "@/components/home/faq";
+import { Why } from "@/components/home/why";
+import { MizanCta, MizanDemo, MizanHero, MizanImpact, MizanStart } from "@/components/mizan/mizan-sections";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { fill } from "@/lib/utils";
 import { getPublicSettings } from "@/builder/db/settings";
 import { organization } from "@/lib/data/contact";
 import { mizanDownloads, mizanPrices } from "@/lib/data/products";
@@ -52,34 +56,25 @@ export default async function MizanPage(props: Props) {
   const whatsappBase = settings?.support_whatsapp ? `https://wa.me/${settings.support_whatsapp.replace(/\D/g, "")}` : organization.whatsappUrl;
   const whatsapp = `${whatsappBase}?text=${encodeURIComponent(m.whatsappMessage)}`;
   const dir = isRtl(params.lang) ? "rtl" : "ltr";
+  /* The live demo shows only once its web build is in public/mizan-demo. */
+  const hasDemo = existsSync(join(process.cwd(), "public", "mizan-demo", "index.html"));
+  /* The price question only when both prices are set: a figure is never written here. */
+  const faq = prices ? [...m.faq, { q: m.faqPrice.q, a: fill(m.faqPrice.a, prices) }] : m.faq;
 
   return (
     <>
       <JsonLd
         data={breadcrumbData(params.lang, dict, [
           { name: dict.nav.products, path: localeHref(params.lang, "/products") },
-          { name: "Mizan", path: localeHref(params.lang, "/mizan") },
+          { name: dict.nav.mizan, path: localeHref(params.lang, "/mizan") },
         ])}
       />
-      <Section className="pb-12 pt-32 sm:pb-16 sm:pt-40">
-        <Container>
-          <FadeIn>
-            <div className="flex items-center gap-4">
-              <MizanMark className="h-16 w-16" />
-              <p className="eyebrow">{m.eyebrow}</p>
-            </div>
-            <h1 className="mt-6 max-w-3xl text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">{m.heading}</h1>
-            <p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">{m.intro}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="#telecharger" variant="primary">
-                {m.download}
-              </Button>
-            </div>
-          </FadeIn>
-        </Container>
-      </Section>
+      <MizanHero dict={dict} lang={params.lang} hasDemo={hasDemo} />
+      <MizanImpact dict={dict} />
+      <MizanStart dict={dict} />
+      {hasDemo ? <MizanDemo dict={dict} lang={params.lang} /> : null}
 
-      <Section className="pt-0 sm:pt-0">
+      <Section className="border-t border-border">
         <Container>
           <FadeIn>
             <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{m.featuresHeading}</h2>
@@ -111,7 +106,9 @@ export default async function MizanPage(props: Props) {
         </Container>
       </Section>
 
-      <Section id="telecharger" className="scroll-mt-24 pt-0 sm:pt-0">
+      <Why dict={dict} />
+
+      <Section id="telecharger" className="scroll-mt-24 border-t border-border">
         <Container>
           <div className="grid gap-6 lg:grid-cols-2">
             <FadeIn>
@@ -142,7 +139,7 @@ export default async function MizanPage(props: Props) {
             <FadeIn>
               <div className="h-full rounded-2xl border border-border bg-card p-6 sm:p-8">
                 {anyFile ? (
-                  <MizanStart
+                  <MizanAccountStart
                     copy={{ ...m, trialNote: m.trialNote.replace("{days}", String(settings?.trial_days ?? 14)) }}
                     files={files}
                     termsHref={localeHref(params.lang, "/terms")}
@@ -173,6 +170,8 @@ export default async function MizanPage(props: Props) {
           </div>
         </Container>
       </Section>
+      <Faq eyebrow={m.faqEyebrow} heading={m.faqHeading} items={faq} />
+      <MizanCta dict={dict} lang={params.lang} />
     </>
   );
 }

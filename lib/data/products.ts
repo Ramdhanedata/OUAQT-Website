@@ -4,16 +4,10 @@ import { formatPrice } from "@/lib/data/pricing";
 import type { Locale } from "@/lib/i18n/config";
 
 /*
- * The prices the Products and Mizan pages show, read from settings like every
+ * The prices the Mizan page shows, read from settings like every
  * other price on the site. Null means nobody has set it, or the database
  * could not be read, and the page leaves the figure out rather than invent one.
  */
-
-/** Diwan's price for one month: the launch price when there is one, else the standard one. */
-export function diwanMonthly(settings: PublicSettings | null, lang: Locale): string | null {
-  const minor = settings ? settings.price_monthly_launch_mru ?? settings.price_monthly_standard_mru : null;
-  return minor === null ? null : formatPrice(toMajor(minor), lang);
-}
 
 /** Mizan's two prices, or null unless both are set: half a price is worse than none. */
 export function mizanPrices(settings: PublicSettings | null, lang: Locale): { activation: string; monthly: string } | null {
