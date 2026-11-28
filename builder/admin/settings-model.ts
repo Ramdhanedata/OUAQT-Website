@@ -49,6 +49,8 @@ const KNOWN: Record<string, Known> = {
 
   tutorial_video_windows_url: ["downloads", "text", null],
   tutorial_video_mac_url: ["downloads", "text", null],
+  mizan_installer_windows_url: ["downloads", "text", null],
+  mizan_installer_mac_url: ["downloads", "text", null],
 
   launch_clients_limit: ["offers", "whole", null, true],
   launch_price_freeze_years: ["offers", "whole", "years", true],

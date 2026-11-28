@@ -76,6 +76,10 @@ const publicKeys = [
   "referral_free_months",
   "tutorial_video_windows_url",
   "tutorial_video_mac_url",
+  "price_mizan_monthly_mru",
+  "price_mizan_activation_mru",
+  "mizan_installer_windows_url",
+  "mizan_installer_mac_url",
   ...TRADES.flatMap((trade) => [`installer_url_windows_${trade}`, `installer_url_mac_${trade}`]),
 ];
 

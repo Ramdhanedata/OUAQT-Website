@@ -62,6 +62,10 @@ const settings = {
   installer_url_mac_wash: "",
   installer_url_windows_general: "",
   installer_url_mac_general: "",
+  price_mizan_monthly_mru: 150000,
+  price_mizan_activation_mru: 240000,
+  mizan_installer_windows_url: "",
+  mizan_installer_mac_url: "",
 } satisfies PublicSettings;
 
 describe("what an owner owes", () => {

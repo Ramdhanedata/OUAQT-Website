@@ -87,6 +87,17 @@ const publicSettings = z.object({
   installer_url_mac_wash: z.string().default(""),
   installer_url_windows_general: z.string(),
   installer_url_mac_general: z.string(),
+
+  /*
+   * Mizan, the second product (0042): paid once to activate, then by the
+   * month, and its own two download addresses. Optional, so the site still
+   * reads its settings before 0042 reaches a database; the Mizan page then
+   * leaves the price out and says the download is coming.
+   */
+  price_mizan_monthly_mru: money.default(null),
+  price_mizan_activation_mru: money.default(null),
+  mizan_installer_windows_url: z.string().default(""),
+  mizan_installer_mac_url: z.string().default(""),
 });
 
 export type PublicSettings = z.infer<typeof publicSettings>;

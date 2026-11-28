@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { DiwanMark } from "@/components/product-logo";
 import { organization } from "@/lib/data/contact";
 import type { Locale } from "@/lib/i18n/config";
 import { cn, fill } from "@/lib/utils";
@@ -771,7 +772,9 @@ function Progress({
 }) {
   return (
     <div>
-      <p className="text-base text-muted-foreground">
+      {/* Diwan's mark beside the step: the builder is the product an owner is setting up. */}
+      <p className="flex items-center gap-2.5 text-base text-muted-foreground">
+        <DiwanMark className="h-7 w-7" />
         {fill(copy.shell.stepOf as string, { current: step + 1, total })}
       </p>
       <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">

@@ -11,10 +11,12 @@ import { packs } from "@/app-ui/packs";
 import { getBuilderCopy } from "@/builder/copy";
 
 export function Footer({ dict, lang }: { dict: Dictionary; lang: Locale }) {
-  /* The product and what it costs, then the company behind it. */
+  /* The products and what they cost, then the company behind them. */
   const product = [
     { href: localisedHref(lang, "builder"), label: getBuilderCopy(lang).nav },
+    { href: localeHref(lang, "/products"), label: dict.nav.products },
     { href: localeHref(lang, "/#builder"), label: dict.nav.builder },
+    { href: localeHref(lang, "/mizan"), label: "Mizan" },
     { href: localeHref(lang, "/#metiers"), label: dict.builderHome.tradesEyebrow },
     { href: localeHref(lang, "/pricing"), label: dict.nav.pricing },
   ];

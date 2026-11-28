@@ -51,9 +51,12 @@ describe("sitemap", () => {
 
   it("lists each page once in each language", () => {
     expect(new Set(urls).size).toBe(urls.length);
-    // Home, nine trades, the builder, pricing, projects, about, contact,
-    // six case studies, terms and privacy: 23 pages, three languages each.
-    expect(urls).toHaveLength(3 * (1 + packs.length + 1 + 4 + 6 + 2));
+    // Home, nine trades, the builder, the products and Mizan, pricing,
+    // projects, about, contact, six case studies, terms and privacy:
+    // 25 pages, three languages each.
+    expect(urls).toHaveLength(3 * (1 + packs.length + 1 + 2 + 4 + 6 + 2));
+    expect(urls).toContain(`${base}/fr/products`);
+    expect(urls).toContain(`${base}/ar/mizan`);
     expect(urls).toContain(`${base}/fr`);
     expect(urls).toContain(`${base}/fr/logiciel-gestion-pharmacie`);
     expect(urls).toContain(`${base}/ar/build-my-software`);

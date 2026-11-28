@@ -7,9 +7,9 @@ export const fr: Dictionary = {
     projectsTitle: "Logiciels sur mesure en Mauritanie : 122 systèmes en service | OUAQT",
     projectsDescription: "Mines, pharmacies, hôtels, transport, restaurants et écoles : les systèmes que nous avons construits sur mesure, et ce que chacun a changé.",
     aboutTitle: "À propos d'OUAQT : logiciels de gestion conçus à Nouakchott, Mauritanie",
-    aboutDescription: "OUAQT conçoit des logiciels de gestion pour les PME en Mauritanie : le Builder en ligne et des systèmes sur mesure qui marchent hors ligne. Mission, valeurs, fondateur.",
+    aboutDescription: "OUAQT conçoit des logiciels de gestion pour les PME en Mauritanie : Diwan en ligne et des systèmes sur mesure qui marchent hors ligne. Mission, valeurs, fondateur.",
     contactTitle: "Contact : logiciel de gestion à Nouakchott | OUAQT",
-    contactDescription: "Une question sur le Builder, une démonstration ou un projet sur mesure : écrivez-nous. Réponse en général sous un jour ouvré, par e-mail ou sur WhatsApp.",
+    contactDescription: "Une question sur Diwan, une démonstration ou un projet sur mesure : écrivez-nous. Réponse en général sous un jour ouvré, par e-mail ou sur WhatsApp.",
     termsTitle: "Licence et conditions d'utilisation | OUAQT",
     termsDescription:
       "À qui appartient un logiciel OUAQT, ce que couvre votre licence et comment elle se renouvelle.",
@@ -19,7 +19,11 @@ export const fr: Dictionary = {
     pricingTitle: "Prix du logiciel de gestion et de caisse en Mauritanie | OUAQT",
     pricingDescription:
       "Le prix du logiciel de caisse et de gestion OUAQT en ouguiyas (MRU) : au mois, au trimestre ou à l'année, après l'essai gratuit. Et les tarifs du sur mesure.",
-    shareAlt: "OUAQT : le logiciel de gestion des PME, créé en quelques minutes avec le Builder.",
+    productsTitle: "Diwan et Mizan, les logiciels d'OUAQT | OUAQT",
+    productsDescription: "Diwan installe le logiciel de caisse et de gestion de votre métier en quelques minutes. Mizan tient la comptabilité d'une entreprise, du devis au bilan. Les deux marchent sans internet.",
+    mizanTitle: "Mizan, logiciel de gestion commerciale et de comptabilité en Mauritanie | OUAQT",
+    mizanDescription: "Devis, factures, achats, stock, trésorerie et comptabilité dans un seul logiciel hors ligne. Organisé comme Sage 100, plus léger, avec Bankily, Masrvi et le plan comptable mauritanien.",
+    shareAlt: "OUAQT : le logiciel de gestion des PME, créé en quelques minutes avec Diwan.",
   },
 
   common: {
@@ -34,7 +38,8 @@ export const fr: Dictionary = {
   },
 
   nav: {
-    builder: "Le Builder",
+    products: "Produits",
+    builder: "Diwan",
     custom: "Sur mesure",
     projects: "Réalisations",
     pricing: "Tarifs",
@@ -62,14 +67,14 @@ export const fr: Dictionary = {
   projectsPage: {
     eyebrow: "Réalisations sur mesure",
     heading: "122 systèmes construits sur mesure, utilisés chaque jour.",
-    body: "Avant le Builder, il y a eu ces projets, et il y en a encore. Chacun commence par une visite : nous apprenons comment l'entreprise fonctionne, nous reprenons ses anciens registres, et nous installons le logiciel pour ce client seul. Mines, pharmacies, hôtels, transport, restaurants et écoles : en voici une sélection.",
+    body: "Avant Diwan, il y a eu ces projets, et il y en a encore. Chacun commence par une visite : nous apprenons comment l'entreprise fonctionne, nous reprenons ses anciens registres, et nous installons le logiciel pour ce client seul. Mines, pharmacies, hôtels, transport, restaurants et écoles : en voici une sélection.",
     all: "Tous",
   },
 
   pricingPage: {
     /* The builder's own prices, read from settings, shown above the rest. */
     builderTrack: {
-      eyebrow: "Le Builder",
+      eyebrow: "Diwan",
       heading: "Vous le créez vous-même, vous l'installez le jour même",
       intro:
         "Vous choisissez votre commerce, vous écrivez son nom, puis vous installez votre logiciel sur l'ordinateur de la boutique ou vous l'ouvrez sur votre téléphone. Personne ne se déplace, donc il n'y a pas de frais d'installation à payer : la licence seule suffit.",
@@ -107,7 +112,7 @@ export const fr: Dictionary = {
       eyebrow: "Projet sur mesure",
       heading: "Ou nous venons l'installer, et nous construisons ce qui manque",
       intro:
-        "Pour les métiers que le Builder ne couvre pas encore, et pour les entreprises qui veulent que nous venions faire le travail sur place.",
+        "Pour les métiers que Diwan ne couvre pas encore, et pour les entreprises qui veulent que nous venions faire le travail sur place.",
     },
     eyebrow: "Tarifs",
     heading: "Le logiciel que vous créez vous-même, et celui que nous construisons.",
@@ -278,7 +283,7 @@ export const fr: Dictionary = {
       },
       selfChanges: {
         h: "Ce que la licence ne comprend pas",
-        b: "Un métier que le Builder ne couvre pas encore, ou une façon de travailler que ses logiciels ne prévoient pas, relève d'un projet sur mesure et fait l'objet d'un devis séparé.",
+        b: "Un métier que Diwan ne couvre pas encore, ou une façon de travailler que ses logiciels ne prévoient pas, relève d'un projet sur mesure et fait l'objet d'un devis séparé.",
       },
       suspension: {
         h: "La suspension d'une licence",
@@ -354,7 +359,7 @@ export const fr: Dictionary = {
     privacy: {
       title: "Politique de confidentialité",
       intro:
-        "Ce qu'OUAQT détient à votre sujet, et ce qu'il n'a jamais. Cette page couvre ce site, le Builder qui s'y trouve, et les systèmes que nous installons chez vous.",
+        "Ce qu'OUAQT détient à votre sujet, et ce qu'il n'a jamais. Cette page couvre ce site, Diwan qui s'y trouve, et les systèmes que nous installons chez vous.",
       collect: {
         h: "Ce que ce site collecte",
         b: "Sur les pages ordinaires, ce que vous saisissez dans le formulaire de contact : votre nom, votre adresse e-mail ou votre téléphone, votre message et la langue que vous lisiez. Pour savoir combien de personnes le visitent, chaque page affichée est comptée avec un numéro tiré au hasard par l'onglet de votre navigateur, oublié à sa fermeture, la page et le type d'appareil, téléphone ou ordinateur ; un clic sur un bouton de téléchargement est compté de la même façon, avec le système choisi. Ni adresse IP, ni cookie, rien qui dise qui vous êtes. Si vous arrivez par le lien ou le code QR d'un de nos commerciaux, un cookie garde son code pendant 30 jours, pour que nous sachions qui vous a présenté OUAQT ; il ne contient rien d'autre. Ce site ne comporte ni traceur publicitaire ni outil d'analyse tiers.",
@@ -369,7 +374,7 @@ export const fr: Dictionary = {
       },
       ai: {
         h: "L'intelligence artificielle",
-        b: "Quand vous décrivez votre façon de travailler avec vos propres mots, cette phrase peut être envoyée à un service d'intelligence artificielle pour être traduite en réglages, et sa proposition est ensuite vérifiée par nos règles avant d'être appliquée. La capture de votre paiement lui est aussi envoyée pour en relever le montant, la date et le numéro de la transaction. Ce service peut conserver ce qu'il reçoit et s'en servir pour améliorer ses produits. Rien d'autre ne lui est transmis : ni votre liste de produits, ni vos employés. Le Builder fonctionne entièrement sans cette fonction, et vos réponses par boutons ne passent jamais par elle.",
+        b: "Quand vous décrivez votre façon de travailler avec vos propres mots, cette phrase peut être envoyée à un service d'intelligence artificielle pour être traduite en réglages, et sa proposition est ensuite vérifiée par nos règles avant d'être appliquée. La capture de votre paiement lui est aussi envoyée pour en relever le montant, la date et le numéro de la transaction. Ce service peut conserver ce qu'il reçoit et s'en servir pour améliorer ses produits. Rien d'autre ne lui est transmis : ni votre liste de produits, ni vos employés. Diwan fonctionne entièrement sans cette fonction, et vos réponses par boutons ne passent jamais par elle.",
       },
       payments: {
         h: "Les paiements",
@@ -438,16 +443,16 @@ export const fr: Dictionary = {
     intro1:
       "OUAQT est une entreprise de logiciels basée à Nouakchott. Nous concevons des logiciels de gestion pour les petites et moyennes entreprises : ventes, stock, facturation, personnel, et les rapports que le patron consulte en fin de journée. Des pharmacies, des boutiques, des restaurants, des hôtels et des sociétés de transport s'en servent au quotidien.",
     intro2:
-      "Nous travaillons de deux façons. La plupart des patrons créent eux-mêmes leur logiciel sur notre site avec le Builder, en quelques minutes. Les entreprises dont l'activité demande quelque chose de plus particulier reçoivent un système construit et installé pour elles par notre équipe.",
+      "Nous travaillons de deux façons. La plupart des patrons créent eux-mêmes leur logiciel sur notre site avec Diwan, en quelques minutes. Les entreprises dont l'activité demande quelque chose de plus particulier reçoivent un système construit et installé pour elles par notre équipe.",
     offerHeading: "Ce que nous proposons",
     offer: {
       builder: {
-        title: "Le Builder",
+        title: "Diwan",
         detail: "Choisissez votre métier, saisissez le nom de votre commerce et ajoutez votre logo. Votre logiciel est prêt à installer le jour même, sur ordinateur ou sur téléphone, réglé pour vos produits, vos employés et vos langues.",
       },
       custom: {
         title: "Systèmes sur mesure",
-        detail: "Pour les mines, la logistique, les ONG et tout ce que le Builder ne couvre pas encore. Nous venons sur place, nous apprenons comment l'entreprise fonctionne, nous reprenons ses anciens registres et nous livrons un système fait pour ce client seul.",
+        detail: "Pour les mines, la logistique, les ONG et tout ce que Diwan ne couvre pas encore. Nous venons sur place, nous apprenons comment l'entreprise fonctionne, nous reprenons ses anciens registres et nous livrons un système fait pour ce client seul.",
       },
       offline: {
         title: "Un logiciel qui marche sans internet",
@@ -495,7 +500,7 @@ export const fr: Dictionary = {
     },
     youthHeading: "Pour les jeunes et les entrepreneurs",
     youthBody1:
-      "Un jeune qui ouvre une boutique ou une pharmacie ne devrait pas avoir à choisir entre un cahier et un logiciel hors de prix. Le Builder a été pensé pour lui. L'essai est gratuit avant tout paiement, le prix est le même pour un petit commerce que pour un grand, et le logiciel est prêt le jour de l'ouverture.",
+      "Un jeune qui ouvre une boutique ou une pharmacie ne devrait pas avoir à choisir entre un cahier et un logiciel hors de prix. Diwan a été pensé pour lui. L'essai est gratuit avant tout paiement, le prix est le même pour un petit commerce que pour un grand, et le logiciel est prêt le jour de l'ouverture.",
     youthFree:
       "Dans le cadre de sa contribution au développement social et économique, OUAQT offre aux projets étudiants et aux petits entrepreneurs aux revenus modestes des abonnements et des programmes annuels entièrement gratuits, ainsi que d'autres formes d'aide, pour les aider à organiser leur activité et à la faire avancer. Pour en bénéficier, écrivez-nous en présentant votre projet.",
     youthBody2:
@@ -574,7 +579,7 @@ export const fr: Dictionary = {
   builderHome: {
     heroEyebrow: "Logiciels de gestion pour les PME",
     heroHeading: "Gérez votre entreprise sur ordinateur et sur téléphone.",
-    heroBody: "Avec le Builder, vous choisissez votre commerce et vous repartez en quelques minutes avec votre caisse, votre stock et vos rapports. Le même logiciel sur l'ordinateur de la boutique et sur votre téléphone, même sans internet.",
+    heroBody: "Avec Diwan, vous choisissez votre commerce et vous repartez en quelques minutes avec votre caisse, votre stock et vos rapports. Le même logiciel sur l'ordinateur de la boutique et sur votre téléphone, même sans internet.",
     heroPrimary: "Créer mon logiciel",
     heroSecondary: "Essayer la démo",
     heroReassurance: "Téléphone ou ordinateur · Sans internet · Vos données restent chez vous · Essai gratuit {days} jours",
@@ -595,9 +600,9 @@ export const fr: Dictionary = {
     impactTrialNoDays: "Essai gratuit",
     impactTrialLabel: "pour tout essayer, sans rien payer",
 
-    builderEyebrow: "Le Builder",
-    builderHeading: "Le Builder construit le logiciel de votre métier, à votre nom.",
-    builderBody: "C'est le cœur d'OUAQT. Au lieu d'un logiciel générique qu'il faut apprendre, le Builder assemble le vôtre : vos produits, vos prix, votre façon d'encaisser, votre équipe et vos reçus.",
+    builderEyebrow: "Diwan",
+    builderHeading: "Diwan construit le logiciel de votre métier, à votre nom.",
+    builderBody: "C'est le cœur d'OUAQT. Au lieu d'un logiciel générique qu'il faut apprendre, Diwan assemble le vôtre : vos produits, vos prix, votre façon d'encaisser, votre équipe et vos reçus.",
     builderStep1: "Choisissez votre commerce",
     builderStep1Body: "Pharmacie, boutique, restaurant, hôtel… Puis son nom, son téléphone, son adresse et son logo, pour vos reçus. C'est tout.",
     builderStep2: "Voyez-le fonctionner",
@@ -736,7 +741,7 @@ export const fr: Dictionary = {
 
     customEyebrow: "Sur mesure",
     customHeading: "Un besoin qui sort du cadre ? Nous le construisons avec vous.",
-    customBody: "C'est notre deuxième métier, et celui d'où vient le Builder. Pour les entreprises dont le travail ne rentre dans aucun modèle, nous venons sur place, nous comprenons votre façon de travailler et nous construisons le système qui lui correspond.",
+    customBody: "C'est notre deuxième métier, et celui d'où vient Diwan. Pour les entreprises dont le travail ne rentre dans aucun modèle, nous venons sur place, nous comprenons votre façon de travailler et nous construisons le système qui lui correspond.",
     customStep1: "Une visite pour comprendre",
     customStep1Body: "Nous observons une journée ordinaire avec votre équipe. Cette première visite est gratuite.",
     customStep2: "Un système autour de votre routine",
@@ -771,7 +776,7 @@ export const fr: Dictionary = {
   contact: {
     eyebrow: "Contact",
     heading: "Parlons de votre entreprise.",
-    body: "Une question sur le Builder, besoin d'aide pour l'installer, ou un projet sur mesure en tête : écrivez-nous avec vos mots. Nous répondons en général sous un jour ouvré. Pour un projet sur mesure, la première visite est gratuite.",
+    body: "Une question sur Diwan, besoin d'aide pour l'installer, ou un projet sur mesure en tête : écrivez-nous avec vos mots. Nous répondons en général sous un jour ouvré. Pour un projet sur mesure, la première visite est gratuite.",
     whatsapp: "WhatsApp",
     form: {
       name: "Nom",
@@ -795,7 +800,7 @@ export const fr: Dictionary = {
   },
 
   footer: {
-    tagline: "Le logiciel de gestion des PME, créé en quelques minutes avec le Builder, et construit sur mesure quand votre métier sort du cadre.",
+    tagline: "Le logiciel de gestion des PME, créé en quelques minutes avec Diwan, et construit sur mesure quand votre métier sort du cadre.",
     product: "Produit",
     company: "Entreprise",
     connect: "Nous joindre",
@@ -944,7 +949,7 @@ export const fr: Dictionary = {
     },
     "restaurant-pos": {
       metaTitle: "Caisse restaurant, café et boulangerie",
-      metaDescription: "Une caisse pensée pour le vrai rythme de la salle, au service à table comme au comptoir. Bientôt disponible dans le Builder d'OUAQT.",
+      metaDescription: "Une caisse pensée pour le vrai rythme de la salle, au service à table comme au comptoir. Bientôt disponible dans Diwan, d'OUAQT.",
       title: "Caisse restaurant & café",
       summary: "Une caisse pensée pour le vrai rythme de la salle, au service à table comme au comptoir de la boulangerie.",
       description: "Les commandes, la cuisine et la recette du jour étaient suivies à trois endroits différents. La caisse réunit tout et s'adapte au rythme de chaque établissement.",
@@ -968,5 +973,62 @@ export const fr: Dictionary = {
         "Commandes, cuisine et rapports du jour dans un seul système",
       ],
     },
+  },
+
+  productsPage: {
+    eyebrow: "Produits",
+    heading: "Deux logiciels, un pour chaque type d'entreprise.",
+    intro: "Diwan installe le logiciel de votre métier en quelques minutes. Mizan tient la comptabilité d'une entreprise, du devis au bilan. Les deux tournent sur vos propres ordinateurs, même sans internet.",
+    from: "À partir de {price} par mois",
+    diwan: {
+      tagline: "Pour les commerces et les petites entreprises",
+      body: "Pharmacie, restaurant, boulangerie, boutique, hôtel, transport ou stock. Choisissez votre métier, répondez à quelques questions et téléchargez votre logiciel avec votre nom et vos produits déjà dedans.",
+      cta: "Créer mon logiciel",
+      more: "Voir les tarifs",
+    },
+    mizan: {
+      tagline: "Pour les entreprises : gestion commerciale et comptabilité",
+      body: "Devis, bons de livraison, factures, achats, stock, caisse et banque, avec les écritures comptables passées pour vous. Organisé comme Sage 100, plus léger, avec Bankily, Masrvi et les autres applications de paiement déjà dedans.",
+      cta: "Découvrir Mizan",
+      price: "{activation} à l'activation, puis {monthly} par mois",
+    },
+  },
+
+  mizanPage: {
+    eyebrow: "Mizan, par OUAQT",
+    heading: "La gestion commerciale et la comptabilité des entreprises, sans la lourdeur de Sage.",
+    intro: "Mizan réunit le travail de tous les jours d'une entreprise dans un seul logiciel : ce que vous vendez, ce que vous achetez, votre stock, votre trésorerie et votre comptabilité. Quelqu'un qui a travaillé sur Sage 100 s'y retrouve tout de suite. Tout reste sur votre ordinateur.",
+    download: "Télécharger Mizan",
+    featuresHeading: "Ce que fait Mizan",
+    features: [
+      { title: "Ventes et achats", body: "Devis, bon de commande, bon de livraison, facture et avoir, chacun transformé dans le suivant en un clic. La même chaîne côté fournisseurs." },
+      { title: "Clients et fournisseurs", body: "Conditions de paiement, plafond de crédit, soldes, factures en retard et relevés, avec une relance envoyée sur WhatsApp." },
+      { title: "Stock", body: "Biens et services, prix et TVA, stock minimum, mouvements et inventaire. Les bons de livraison et de réception font bouger le stock pour vous." },
+      { title: "Caisse, banque et applications de paiement", body: "La caisse, la banque et chaque application comme un compte à part : Bankily, Masrvi, Sedad et les autres. Un règlement peut solder plusieurs factures." },
+      { title: "Comptabilité", body: "Journaux, grand livre, balance, bilan et compte de résultat simplifiés. Chaque facture passe son écriture, et une écriture ne se modifie jamais : elle se contre-passe." },
+      { title: "Fait pour ici", body: "L'ouguiya, le plan comptable mauritanien et le SYSCOHADA pour le Sénégal et le Mali. Français, arabe et anglais, import et export Excel." },
+    ],
+    modesHeading: "Deux façons d'y entrer",
+    modes: [
+      { title: "Mode Gestion", body: "Pour le patron et son équipe. Factures, règlements et stock, sans un seul débit ni crédit à l'écran." },
+      { title: "Mode Comptable", body: "Pour le comptable. Les journaux, les grands livres et la balance, alimentés par tout ce que l'entreprise enregistre." },
+    ],
+    priceHeading: "Tarif",
+    activation: "À l'activation, une fois",
+    monthly: "Par mois",
+    priceNote: "Un seul prix pour toute l'entreprise, quelle que soit sa taille.",
+    priceSoon: "Le tarif sera annoncé très bientôt.",
+    downloadHeading: "Télécharger Mizan",
+    windows: "Télécharger pour Windows",
+    mac: "Télécharger pour Mac",
+    soon: "Le téléchargement de Mizan ouvre très bientôt. Écrivez-nous sur WhatsApp et nous vous l'enverrons dès sa sortie.",
+    stepsHeading: "Pour commencer",
+    steps: [
+      "Téléchargez Mizan et installez-le sur votre ordinateur.",
+      "Payez l'activation par Bankily ou une autre application de paiement.",
+      "Envoyez-nous le reçu sur WhatsApp et nous activons votre Mizan.",
+    ],
+    activate: "Activer Mizan sur WhatsApp",
+    whatsappMessage: "Bonjour, je souhaite activer Mizan.",
   },
 };

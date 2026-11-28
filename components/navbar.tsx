@@ -32,9 +32,10 @@ export function Navbar({ dict, lang }: { dict: Pick<Dictionary, "nav" | "common"
    * Pricing left the menu: it is a question an owner asks once he has seen
    * the product, so it sits in the Builder's section, in its own block on
    * the home page and in the footer. "Accueil" is not here either: the logo
-   * goes home. Five short labels fit the header at 1024px in French.
+   * goes home. Products leads: Diwan and Mizan, side by side.
    */
   const links = [
+    { href: "/products", label: dict.nav.products },
     { href: "/#builder", label: dict.nav.builder },
     { href: "/#sur-mesure", label: dict.nav.custom },
     { href: "/projects", label: dict.nav.projects },

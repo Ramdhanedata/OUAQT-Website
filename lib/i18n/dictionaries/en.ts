@@ -9,9 +9,9 @@ export const en = {
     projectsTitle: "Custom software in Mauritania: 122 systems in daily use | OUAQT",
     projectsDescription: "Mines, pharmacies, hotels, transport, restaurants and schools: the systems we built to order, and what each one changed.",
     aboutTitle: "About OUAQT: business management software made in Nouakchott, Mauritania",
-    aboutDescription: "OUAQT makes management software for SMEs in Mauritania: the online Builder and custom systems that work offline. Our mission, values and founder.",
+    aboutDescription: "OUAQT makes management software for SMEs in Mauritania: Diwan online and custom systems that work offline. Our mission, values and founder.",
     contactTitle: "Contact: business software in Nouakchott | OUAQT",
-    contactDescription: "A question about the Builder, a demo or a custom project: write to us. We usually reply within one business day, by email or on WhatsApp.",
+    contactDescription: "A question about Diwan, a demo or a custom project: write to us. We usually reply within one business day, by email or on WhatsApp.",
     termsTitle: "Licence and terms of use | OUAQT",
     termsDescription:
       "Who owns an OUAQT system, what your licence covers, and how it renews.",
@@ -21,7 +21,11 @@ export const en = {
     pricingTitle: "Business and POS software pricing in Mauritania | OUAQT",
     pricingDescription:
       "OUAQT till and management software prices in ouguiya (MRU): by the month, the quarter or the year, after the free trial. And what custom projects cost.",
-    shareAlt: "OUAQT: management software for small and medium businesses, built in minutes with the Builder.",
+    productsTitle: "Diwan and Mizan, OUAQT's software | OUAQT",
+    productsDescription: "Diwan sets up the till and management software of your trade in minutes. Mizan keeps a company's books, from the quote to the balance sheet. Both work offline.",
+    mizanTitle: "Mizan, management and accounting software for companies in Mauritania | OUAQT",
+    mizanDescription: "Quotes, invoices, purchases, stock, cash and accounting in one offline program. Built like Sage 100, lighter, with Bankily, Masrvi and the Mauritanian chart of accounts.",
+    shareAlt: "OUAQT: management software for small and medium businesses, built in minutes with Diwan.",
   },
 
   /*
@@ -40,7 +44,8 @@ export const en = {
   },
 
   nav: {
-    builder: "The Builder",
+    products: "Products",
+    builder: "Diwan",
     custom: "Custom work",
     projects: "Our work",
     pricing: "Pricing",
@@ -68,7 +73,7 @@ export const en = {
   projectsPage: {
     eyebrow: "Custom work",
     heading: "122 systems built to order, in use every day.",
-    body: "Before the Builder there were these projects, and there still are. Each one starts with a visit: we learn how the business runs, bring its old records across, and set the software up for that client alone. Mines, pharmacies, hotels, transport, restaurants and schools: here is a selection.",
+    body: "Before Diwan there were these projects, and there still are. Each one starts with a visit: we learn how the business runs, bring its old records across, and set the software up for that client alone. Mines, pharmacies, hotels, transport, restaurants and schools: here is a selection.",
     all: "All",
   },
 
@@ -79,7 +84,7 @@ export const en = {
   pricingPage: {
     /* The builder's own prices, read from settings, shown above the rest. */
     builderTrack: {
-      eyebrow: "The Builder",
+      eyebrow: "Diwan",
       heading: "You build it yourself, you install it the same day",
       intro:
         "You choose your business, you write its name, you download your software and you install it on the shop PC. Nobody travels to you, so there is no installation fee to pay: the licence alone is enough.",
@@ -117,7 +122,7 @@ export const en = {
       eyebrow: "Bespoke project",
       heading: "Or we come and install it, and build what is missing",
       intro:
-        "For the trades the Builder does not cover yet, and for businesses that want us to do the work on site.",
+        "For the trades Diwan does not cover yet, and for businesses that want us to do the work on site.",
     },
     eyebrow: "Pricing",
     heading: "The software you build yourself, and the software we build for you.",
@@ -287,7 +292,7 @@ export const en = {
       },
       selfChanges: {
         h: "What the licence does not include",
-        b: "A trade the Builder does not cover yet, or a way of working its software does not provide for, is a bespoke project and is quoted separately.",
+        b: "A trade Diwan does not cover yet, or a way of working its software does not provide for, is a bespoke project and is quoted separately.",
       },
       suspension: {
         h: "Suspension of a licence",
@@ -363,7 +368,7 @@ export const en = {
     privacy: {
       title: "Privacy policy",
       intro:
-        "What OUAQT holds about you, and what it never has. This page covers this site, the Builder on it, and the systems we install at your premises.",
+        "What OUAQT holds about you, and what it never has. This page covers this site, Diwan on it, and the systems we install at your premises.",
       collect: {
         h: "What this site collects",
         b: "On ordinary pages, what you type into the contact form: your name, your email address or phone, your message and the language you were reading. To know how many people visit, each page shown is counted with a random number your browser tab makes up and forgets when it closes, the page and whether it is a phone or a computer; a press on a download button is counted the same way, with the system it is for. No IP address, no cookie, nothing that says who you are. If you arrive through the link or QR code of one of our sales representatives, a cookie keeps their code for 30 days, so we know who introduced you to OUAQT; it holds nothing else. This site carries no advertising tracker and no third-party analytics.",
@@ -378,7 +383,7 @@ export const en = {
       },
       ai: {
         h: "Artificial intelligence",
-        b: "When you describe the way you work in your own words, that sentence may be sent to an artificial intelligence service to be turned into settings, and what it proposes is then checked against our own rules before anything is applied. The screenshot of your payment is also sent to it to take down the amount, the date and the transaction number. That service may keep what it receives and use it to improve its products. Nothing else is sent to it: not your product list, not your staff. The Builder works entirely without this feature, and your tap answers never go through it.",
+        b: "When you describe the way you work in your own words, that sentence may be sent to an artificial intelligence service to be turned into settings, and what it proposes is then checked against our own rules before anything is applied. The screenshot of your payment is also sent to it to take down the amount, the date and the transaction number. That service may keep what it receives and use it to improve its products. Nothing else is sent to it: not your product list, not your staff. Diwan works entirely without this feature, and your tap answers never go through it.",
       },
       payments: {
         h: "Payments",
@@ -447,16 +452,16 @@ export const en = {
     intro1:
       "OUAQT is a software company based in Nouakchott. We make management software for small and medium-sized businesses: sales, stock, billing, staff, and the reports an owner reads at the end of the day. Pharmacies, shops, restaurants, hotels and transport companies rely on it for their daily work.",
     intro2:
-      "We work in two ways. Most owners build their own software on our website with the Builder, in a few minutes. Companies whose work needs something more specific get a system built and installed for them by our team.",
+      "We work in two ways. Most owners build their own software on our website with Diwan, in a few minutes. Companies whose work needs something more specific get a system built and installed for them by our team.",
     offerHeading: "What we provide",
     offer: {
       builder: {
-        title: "The Builder",
+        title: "Diwan",
         detail: "Pick your trade, type your business name and add your logo. Your software is ready to install the same day, on a computer or a phone, set up for your products, your staff and your languages.",
       },
       custom: {
         title: "Custom systems",
-        detail: "For mining, logistics, NGOs and any work the Builder does not cover yet. We come on site, learn how the business runs, bring its old records across and deliver a system made for that client alone.",
+        detail: "For mining, logistics, NGOs and any work Diwan does not cover yet. We come on site, learn how the business runs, bring its old records across and deliver a system made for that client alone.",
       },
       offline: {
         title: "Software that works without internet",
@@ -504,7 +509,7 @@ export const en = {
     },
     youthHeading: "For young people and entrepreneurs",
     youthBody1:
-      "A young person opening a shop or a pharmacy should not have to choose between a paper notebook and software they cannot afford. The Builder was made with them in mind. There is a free trial before any payment, the price is the same for a small shop as for a large one, and the software is ready on the day they open.",
+      "A young person opening a shop or a pharmacy should not have to choose between a paper notebook and software they cannot afford. Diwan was made with them in mind. There is a free trial before any payment, the price is the same for a small shop as for a large one, and the software is ready on the day they open.",
     youthFree:
       "As part of our contribution to social and economic development, OUAQT gives student projects and small entrepreneurs on a limited income free annual subscriptions and programmes, along with other kinds of help, so they can organise their work and grow their ventures. To ask for this support, write to us and tell us about your project.",
     youthBody2:
@@ -579,7 +584,7 @@ export const en = {
   builderHome: {
     heroEyebrow: "Management software for small and medium businesses",
     heroHeading: "Run your business from your computer and your phone.",
-    heroBody: "With the Builder, you choose your business and leave a few minutes later with your till, your stock and your reports. The same software on the shop computer and on your phone, even without internet.",
+    heroBody: "With Diwan, you choose your business and leave a few minutes later with your till, your stock and your reports. The same software on the shop computer and on your phone, even without internet.",
     heroPrimary: "Build my software",
     heroSecondary: "Try the demo",
     heroReassurance: "Phone or computer · Works without internet · Your data stays with you · {days} day free trial",
@@ -600,9 +605,9 @@ export const en = {
     impactTrialNoDays: "Free trial",
     impactTrialLabel: "to try everything, with nothing to pay",
 
-    builderEyebrow: "The Builder",
-    builderHeading: "The Builder makes the software for your trade, in your name.",
-    builderBody: "It is the heart of OUAQT. Instead of generic software you have to learn, the Builder puts together yours: your products, your prices, how you take payment, your staff and your receipts.",
+    builderEyebrow: "Diwan",
+    builderHeading: "Diwan makes the software for your trade, in your name.",
+    builderBody: "It is the heart of OUAQT. Instead of generic software you have to learn, Diwan puts together yours: your products, your prices, how you take payment, your staff and your receipts.",
     builderStep1: "Choose your business",
     builderStep1Body: "Pharmacy, shop, restaurant, hotel… Then its name, phone, address and logo, for your receipts. That is all.",
     builderStep2: "Watch it work",
@@ -741,7 +746,7 @@ export const en = {
 
     customEyebrow: "Custom work",
     customHeading: "A need outside the usual? We build it with you.",
-    customBody: "It is our second line of work, and the one the Builder grew out of. For businesses whose work fits no template, we come on site, learn how you work and build the system that matches it.",
+    customBody: "It is our second line of work, and the one Diwan grew out of. For businesses whose work fits no template, we come on site, learn how you work and build the system that matches it.",
     customStep1: "A visit to understand",
     customStep1Body: "We watch an ordinary day with your team. This first visit is free.",
     customStep2: "A system around your routine",
@@ -776,7 +781,7 @@ export const en = {
   contact: {
     eyebrow: "Contact",
     heading: "Let us talk about your business.",
-    body: "A question about the Builder, help installing it, or a custom project in mind: write to us in your own words. We usually reply within one business day. For a custom project, the first visit is free.",
+    body: "A question about Diwan, help installing it, or a custom project in mind: write to us in your own words. We usually reply within one business day. For a custom project, the first visit is free.",
     whatsapp: "WhatsApp",
     form: {
       name: "Name",
@@ -800,7 +805,7 @@ export const en = {
   },
 
   footer: {
-    tagline: "Management software for small and medium-sized businesses, built in minutes with the Builder, and built to order when your trade is outside the usual.",
+    tagline: "Management software for small and medium-sized businesses, built in minutes with Diwan, and built to order when your trade is outside the usual.",
     product: "Product",
     company: "Company",
     connect: "Connect",
@@ -953,7 +958,7 @@ export const en = {
     },
     "restaurant-pos": {
       metaTitle: "Restaurant, cafe and bakery till",
-      metaDescription: "A till built for the real rhythm of the room, at the table and at the counter. Coming soon in the OUAQT Builder.",
+      metaDescription: "A till built for the real rhythm of the room, at the table and at the counter. Coming soon in Diwan by OUAQT.",
       title: "Restaurant & Café Till",
       summary: "A till built around how the room really runs, for table service and the bakery counter.",
       description: "Orders, the kitchen and the day's takings were tracked in three different places. The till brings them together and adapts to the pace of each site.",
@@ -977,6 +982,63 @@ export const en = {
         "Orders, kitchen and daily reports in one system",
       ],
     },
+  },
+
+  productsPage: {
+    eyebrow: "Products",
+    heading: "Two programs, one for each kind of business.",
+    intro: "Diwan sets up the software of your trade in a few minutes. Mizan keeps the books of a company, from the quote to the balance sheet. Both run on your own computers, even without internet.",
+    from: "From {price} a month",
+    diwan: {
+      tagline: "For shops and small businesses",
+      body: "Pharmacy, restaurant, bakery, shop, hotel, transport or stock. Choose your trade, answer a few questions and download your software with your name and your products already in it.",
+      cta: "Set up my business",
+      more: "See the prices",
+    },
+    mizan: {
+      tagline: "For companies: management and accounting",
+      body: "Quotes, delivery notes, invoices, purchases, stock, cash and bank, with the accounting entries written for you. Organised like Sage 100, lighter, and with Bankily, Masrvi and the other payment apps already in it.",
+      cta: "Discover Mizan",
+      price: "{activation} to activate, then {monthly} a month",
+    },
+  },
+
+  mizanPage: {
+    eyebrow: "Mizan by OUAQT",
+    heading: "Management and accounting for companies, without the weight of Sage.",
+    intro: "Mizan keeps the everyday work of a company in one program: what you sell, what you buy, your stock, your cash and your books. Someone who has used Sage 100 finds his way straight away. Everything stays on your computer.",
+    download: "Download Mizan",
+    featuresHeading: "What Mizan does",
+    features: [
+      { title: "Sales and purchases", body: "Quote, order, delivery note, invoice and credit note, each one turned into the next with one click. The same chain on the supplier side." },
+      { title: "Clients and suppliers", body: "Payment terms, credit limits, balances, overdue invoices and statements, with a reminder sent on WhatsApp." },
+      { title: "Stock", body: "Goods and services, prices and VAT, minimum stock, movements and inventory. Delivery notes and receipts move the stock for you." },
+      { title: "Cash, bank and payment apps", body: "Cash, bank and each payment app as its own account: Bankily, Masrvi, Sedad and the others. One payment can settle several invoices." },
+      { title: "Accounting", body: "Journals, general ledger, trial balance, simplified balance sheet and income statement. Every invoice writes its entry, and an entry is never edited, only reversed." },
+      { title: "Made for here", body: "MRU, the Mauritanian chart of accounts and SYSCOHADA for Senegal and Mali. French, Arabic and English, Excel import and export." },
+    ],
+    modesHeading: "Two ways in",
+    modes: [
+      { title: "Gestion mode", body: "For the owner and his staff. Invoices, payments and stock, without a single debit or credit on the screen." },
+      { title: "Comptable mode", body: "For the accountant. The journals, the ledgers and the balance, fed by everything the company records." },
+    ],
+    priceHeading: "Price",
+    activation: "To activate, once",
+    monthly: "Per month",
+    priceNote: "One price for the whole company, whatever its size.",
+    priceSoon: "The price will be announced very soon.",
+    downloadHeading: "Download Mizan",
+    windows: "Download for Windows",
+    mac: "Download for Mac",
+    soon: "The Mizan download opens very soon. Write to us on WhatsApp and we will send it to you as soon as it is out.",
+    stepsHeading: "How to start",
+    steps: [
+      "Download Mizan and install it on your computer.",
+      "Pay the activation by Bankily or another payment app.",
+      "Send us the receipt on WhatsApp and we activate your Mizan.",
+    ],
+    activate: "Activate Mizan on WhatsApp",
+    whatsappMessage: "Hello, I would like to activate Mizan.",
   },
 };
 

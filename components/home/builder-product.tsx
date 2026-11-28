@@ -1,4 +1,5 @@
 import type { Pack } from "@/app-ui/packs";
+import { DiwanMark } from "@/components/product-logo";
 import { FadeIn } from "@/components/motion/fade-in";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -33,7 +34,10 @@ export function BuilderProduct({
       <Container>
         <FadeIn className="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
           <div>
-            <p className="eyebrow">{home.builderEyebrow}</p>
+            <p className="eyebrow">
+              <DiwanMark className="h-8 w-8" />
+              {home.builderEyebrow}
+            </p>
             <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
               {home.builderHeading}
             </h2>
