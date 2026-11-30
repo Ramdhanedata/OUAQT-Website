@@ -5,7 +5,7 @@ export const fr: Dictionary = {
     siteTitle: "Logiciels de gestion et de comptabilité en Mauritanie : Diwan et Mizan | OUAQT",
     siteDescription: "OUAQT conçoit les logiciels de gestion des entreprises mauritaniennes : Diwan pour les commerces, Mizan pour la gestion commerciale et la comptabilité, et des systèmes sur mesure. Hors ligne, en français et en arabe.",
     diwanTitle: "Logiciel de caisse et de gestion en Mauritanie | OUAQT",
-    diwanDescription: "Logiciel de caisse et de gestion de stock pour commerces et PME en Mauritanie : pharmacie, boutique, restaurant, hôtel. Créé en ligne en 5 minutes, sans internet.",
+    diwanDescription: "Logiciel de caisse et de gestion de stock pour commerces et PME en Mauritanie : pharmacie, boutique, restaurant, hôtel. Téléchargé et installé en quelques minutes, il marche sans internet.",
     projectsTitle: "Logiciels sur mesure en Mauritanie : 122 systèmes en service | OUAQT",
     projectsDescription: "Mines, pharmacies, hôtels, transport, restaurants et écoles : les systèmes que nous avons construits sur mesure, et ce que chacun a changé.",
     aboutTitle: "À propos d'OUAQT : logiciels de gestion conçus à Nouakchott, Mauritanie",
@@ -25,7 +25,7 @@ export const fr: Dictionary = {
     productsDescription: "Diwan installe le logiciel de caisse et de gestion de votre métier en quelques minutes. Mizan tient la comptabilité d'une entreprise, du devis au bilan. Les deux marchent sans internet.",
     mizanTitle: "Mizan, logiciel de gestion commerciale et de comptabilité en Mauritanie | OUAQT",
     mizanDescription: "Devis, factures, achats, stock, trésorerie et comptabilité dans un seul logiciel hors ligne. Simple à utiliser chaque jour, avec Bankily, Masrvi et le plan comptable mauritanien.",
-    shareAlt: "OUAQT : le logiciel de gestion des PME, créé en quelques minutes avec Diwan.",
+    shareAlt: "OUAQT : les logiciels de gestion des PME, Diwan et Mizan.",
   },
 
   common: {
@@ -79,7 +79,7 @@ export const fr: Dictionary = {
     /* The builder's own prices, read from settings, shown above the rest. */
     builderTrack: {
       eyebrow: "Diwan",
-      heading: "Vous le créez vous-même, vous l'installez le jour même",
+      heading: "Vous le téléchargez, vous l'installez le jour même",
       intro:
         "Vous choisissez votre commerce, vous téléchargez votre logiciel et vous créez votre compte dedans, au premier lancement. Il s'installe sur l'ordinateur de la boutique ou s'ouvre sur votre téléphone. Personne ne se déplace, donc il n'y a pas de frais d'installation à payer : la licence seule suffit.",
       soon: "Tarif bientôt disponible",
@@ -220,7 +220,7 @@ export const fr: Dictionary = {
         },
         {
           q: "Sur combien d'appareils puis-je l'utiliser, et que se passe-t-il si un appareil tombe en panne ou est remplacé ?",
-          a: "Le logiciel que vous créez vous-même tourne sur {builderDevices} appareils : chaque ordinateur et chaque téléphone compte pour un, et ce qui est saisi sur l'un apparaît sur l'autre. Si l'un d'eux tombe en panne, est volé ou remplacé, vous libérez l'ancien depuis votre compte, ou vous nous écrivez, et vous installez le logiciel sur le nouveau. Un projet que nous installons couvre {devices} postes au maximum, sur le même site : si une machine tombe en panne, est volée ou remplacée, nous installons le logiciel sur la nouvelle sans frais, tant que le total ne dépasse pas {devices} postes. Dans les deux cas, chaque appareil supplémentaire s'ajoute à la licence, à l'année.",
+          a: "Diwan tourne sur {builderDevices} appareils : chaque ordinateur et chaque téléphone compte pour un, et ce qui est saisi sur l'un apparaît sur l'autre. Si l'un d'eux tombe en panne, est volé ou remplacé, vous libérez l'ancien depuis votre compte, ou vous nous écrivez, et vous installez le logiciel sur le nouveau. Un projet que nous installons couvre {devices} postes au maximum, sur le même site : si une machine tombe en panne, est volée ou remplacée, nous installons le logiciel sur la nouvelle sans frais, tant que le total ne dépasse pas {devices} postes. Dans les deux cas, chaque appareil supplémentaire s'ajoute à la licence, à l'année.",
         },
         {
           q: "Où sont stockées mes données ?",
@@ -248,14 +248,14 @@ export const fr: Dictionary = {
 
   legal: {
     updated: "Dernière mise à jour",
-    updatedDate: "9 novembre 2026",
+    updatedDate: "30 novembre 2026",
     terms: {
       title: "Licence et conditions d'utilisation",
       intro:
-        "Ces conditions couvrent deux choses différentes. La première partie concerne le logiciel que vous créez vous-même sur ce site. La deuxième concerne les projets que nous construisons et installons chez vous. La troisième vaut dans les deux cas.",
+        "Ces conditions couvrent deux choses différentes. La première partie concerne Diwan, le logiciel que vous téléchargez sur ce site. La deuxième concerne les projets que nous construisons et installons chez vous. La troisième vaut dans les deux cas.",
       selfServePart: {
-        h: "Première partie : le logiciel que vous créez en ligne",
-        b: "Cette partie s'applique dès que vous créez un logiciel sur ce site.",
+        h: "Première partie : Diwan, le logiciel que vous téléchargez",
+        b: "Cette partie s'applique dès que vous téléchargez et utilisez Diwan.",
       },
       trial: {
         h: "L'essai gratuit",
@@ -291,7 +291,7 @@ export const fr: Dictionary = {
       },
       selfData: {
         h: "Vos données restent les vôtres",
-        b: "Vos ventes, votre stock, vos mouvements et les comptes de vos clients sont gardés sur vos appareils. Quand vous avez plusieurs appareils, ils se les échangent par internet : ces données passent par nos serveurs chiffrées, avec une clé tirée de votre numéro de série. Nous ne les lisons pas, nous ne les utilisons pas, et elles sont effacées dès que vos autres appareils les ont reçues, au plus tard après 45 jours. Comme nous conservons vos numéros de série, nous pourrions techniquement les déchiffrer ; nous ne le faisons pas. Par ailleurs, ce que nous détenons se limite à ce qu'il faut pour créer votre logiciel et gérer votre licence : votre compte, le métier que vous avez choisi, la configuration qui en sort, votre logo, la liste de produits que vous avez importée au départ, vos numéros de série, vos appareils et vos paiements.",
+        b: "Vos ventes, votre stock, vos mouvements et les comptes de vos clients sont gardés sur vos appareils. Quand vous avez plusieurs appareils, ils se les échangent par internet : ces données passent par nos serveurs chiffrées, avec une clé tirée de votre numéro de série. Nous ne les lisons pas, nous ne les utilisons pas, et elles sont effacées dès que vos autres appareils les ont reçues, au plus tard après 45 jours. Comme nous conservons vos numéros de série, nous pourrions techniquement les déchiffrer ; nous ne le faisons pas. Par ailleurs, ce que nous détenons se limite à ce qu'il faut pour préparer votre logiciel et gérer votre licence : votre compte, le métier que vous avez choisi, la configuration qui en sort, votre logo, la liste de produits que vous avez importée au départ, vos numéros de série, vos appareils et vos paiements.",
       },
       selfSupport: {
         h: "Ce que la licence comprend",
@@ -381,8 +381,8 @@ export const fr: Dictionary = {
         b: "Sur les pages ordinaires, ce que vous saisissez dans le formulaire de contact : votre nom, votre adresse e-mail ou votre téléphone, votre message et la langue que vous lisiez. Pour savoir combien de personnes le visitent, chaque page affichée est comptée avec un numéro tiré au hasard par l'onglet de votre navigateur, oublié à sa fermeture, la page et le type d'appareil, téléphone ou ordinateur ; un clic sur un bouton de téléchargement est compté de la même façon, avec le système choisi. Ni adresse IP, ni cookie, rien qui dise qui vous êtes. Si vous arrivez par le lien ou le code QR d'un de nos commerciaux, un cookie garde son code pendant 30 jours, pour que nous sachions qui vous a présenté OUAQT ; il ne contient rien d'autre. Ce site ne comporte ni traceur publicitaire ni outil d'analyse tiers.",
       },
       builder: {
-        h: "Quand vous créez un logiciel",
-        b: "Pour fabriquer votre logiciel et gérer votre licence, nous conservons : le compte que vous ouvrez, le métier que vous choisissez, la configuration qui en résulte, le nom et les coordonnées de votre commerce tels qu'ils apparaîtront sur vos reçus, votre logo, la liste de produits que vous importez au départ, les noms de vos employés si vous les saisissez, vos numéros de série, les appareils que vous activez et vos paiements. Quand vous téléchargez le logiciel, nous gardons aussi, pendant quelques heures, une marque brouillée de votre connexion à internet (jamais l'adresse elle-même) et le système choisi, pour que le logiciel reconnaisse son téléchargement et s'ouvre sans vous demander votre numéro. Cette marque est effacée dès qu'elle a servi.",
+        h: "Quand vous utilisez Diwan",
+        b: "Pour préparer votre logiciel et gérer votre licence, nous conservons : le compte que vous ouvrez, le métier que vous choisissez, la configuration qui en résulte, le nom et les coordonnées de votre commerce tels qu'ils apparaîtront sur vos reçus, votre logo, la liste de produits que vous importez au départ, les noms de vos employés si vous les saisissez, vos numéros de série, les appareils que vous activez et vos paiements. Quand vous téléchargez le logiciel, nous gardons aussi, pendant quelques heures, une marque brouillée de votre connexion à internet (jamais l'adresse elle-même) et le système choisi, pour que le logiciel reconnaisse son téléchargement et s'ouvre sans vous demander votre numéro. Cette marque est effacée dès qu'elle a servi.",
       },
       neverReceived: {
         h: "Vos ventes et vos clients",
@@ -870,7 +870,7 @@ export const fr: Dictionary = {
     },
     "pharmacy-pos": {
       metaTitle: "Logiciel de pharmacie : registres remplis tout seuls",
-      metaDescription: "Une caisse de pharmacie qui remplit les registres de médicaments à la place du personnel. Le même logiciel se crée maintenant en ligne, en une minute.",
+      metaDescription: "Une caisse de pharmacie qui remplit les registres de médicaments à la place du personnel. Le même logiciel se télécharge maintenant avec Diwan.",
       title: "Caisse & registres de pharmacie",
       summary: "Une caisse de pharmacie qui remplit toute seule les registres de médicaments, pour que le personnel arrête de les retaper.",
       description: "Tenir les registres de médicaments, c'était des heures de la même saisie chaque jour. Le système les remplit maintenant à partir de l'historique de la pharmacie, et le personnel ne s'occupe plus que des cas particuliers.",

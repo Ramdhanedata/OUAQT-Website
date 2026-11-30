@@ -56,7 +56,7 @@ export function ProjectsGrid({
       <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((project, index) => (
           <FadeIn key={project.slug} delay={(index % 3) * 0.08}>
-            <ProjectCard project={project} dict={dict} lang={lang} />
+            <ProjectCard project={project} dict={dict} lang={lang} priority={index === 0} />
           </FadeIn>
         ))}
       </div>

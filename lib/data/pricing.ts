@@ -67,7 +67,8 @@ export const pricing: PriceBook = {
   /* One price for everyone since 2026-11-06 (Adel), like the builder track's. */
   extraDevice: { standard: 3_000, launch: 3_000 },
   perpetualLicence: { standard: 110_000, launch: 95_000 },
-  devicesIncluded: 3,
+  /* Two since September 2026 (was three): the same count as the builder track. */
+  devicesIncluded: 2,
   perpetualServiceMonths: 12,
   bespoke: {
     maintenancePercent: 18,

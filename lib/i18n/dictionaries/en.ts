@@ -7,7 +7,7 @@ export const en = {
     siteTitle: "Management and accounting software in Mauritania: Diwan and Mizan | OUAQT",
     siteDescription: "OUAQT makes management software for Mauritanian businesses: Diwan for shops, Mizan for invoicing and accounting, and custom systems. Offline, in French and Arabic.",
     diwanTitle: "POS and business management software in Mauritania | OUAQT",
-    diwanDescription: "Till, stock and business management software for shops and SMEs in Mauritania: pharmacy, shop, restaurant, hotel. Built online in 5 minutes, works offline.",
+    diwanDescription: "Till, stock and business management software for shops and SMEs in Mauritania: pharmacy, shop, restaurant, hotel. Downloaded and installed in minutes, works offline.",
     projectsTitle: "Custom software in Mauritania: 122 systems in daily use | OUAQT",
     projectsDescription: "Mines, pharmacies, hotels, transport, restaurants and schools: the systems we built to order, and what each one changed.",
     aboutTitle: "About OUAQT: business management software made in Nouakchott, Mauritania",
@@ -27,7 +27,7 @@ export const en = {
     productsDescription: "Diwan sets up the till and management software of your trade in minutes. Mizan keeps a company's books, from the quote to the balance sheet. Both work offline.",
     mizanTitle: "Mizan, management and accounting software for companies in Mauritania | OUAQT",
     mizanDescription: "Quotes, invoices, purchases, stock, cash and accounting in one offline program. Simple enough for every day, with Bankily, Masrvi and the Mauritanian chart of accounts.",
-    shareAlt: "OUAQT: management software for small and medium businesses, built in minutes with Diwan.",
+    shareAlt: "OUAQT: management software for small and medium businesses, Diwan and Mizan.",
   },
 
   /*
@@ -89,7 +89,7 @@ export const en = {
     /* The builder's own prices, read from settings, shown above the rest. */
     builderTrack: {
       eyebrow: "Diwan",
-      heading: "You build it yourself, you install it the same day",
+      heading: "You download it, you install it the same day",
       intro:
         "You choose your business, download your software and create your account inside it the first time it opens. It installs on the shop PC or opens on your phone. Nobody travels to you, so there is no installation fee to pay: the licence alone is enough.",
       soon: "Price coming soon",
@@ -229,7 +229,7 @@ export const en = {
         },
         {
           q: "On how many devices can I use it, and what happens if a device breaks or is replaced?",
-          a: "Software you build yourself runs on {builderDevices} devices: each computer and each phone counts as one, and what is entered on one appears on the other. If one breaks down, is stolen or is replaced, you release the old one from your account, or write to us, and install the software on the new one. A project we install covers up to {devices} at the same site: if a machine breaks down, is stolen or is replaced, we install the software on the new one at no charge, as long as the total stays within {devices}. Either way, each extra device is added to the licence, by the year.",
+          a: "Diwan runs on {builderDevices} devices: each computer and each phone counts as one, and what is entered on one appears on the other. If one breaks down, is stolen or is replaced, you release the old one from your account, or write to us, and install the software on the new one. A project we install covers up to {devices} at the same site: if a machine breaks down, is stolen or is replaced, we install the software on the new one at no charge, as long as the total stays within {devices}. Either way, each extra device is added to the licence, by the year.",
         },
         {
           q: "Where is my data stored?",
@@ -257,14 +257,14 @@ export const en = {
 
   legal: {
     updated: "Last updated",
-    updatedDate: "9 November 2026",
+    updatedDate: "30 November 2026",
     terms: {
       title: "Licence and terms of use",
       intro:
-        "These terms cover two different things. Part one is about the software you build yourself on this site. Part two is about the projects we build and install at your premises. Part three applies to both.",
+        "These terms cover two different things. Part one is about Diwan, the software you download from this site. Part two is about the projects we build and install at your premises. Part three applies to both.",
       selfServePart: {
-        h: "Part one: the software you build online",
-        b: "This part applies as soon as you build software on this site.",
+        h: "Part one: Diwan, the software you download",
+        b: "This part applies as soon as you download and use Diwan.",
       },
       trial: {
         h: "The free trial",
@@ -300,7 +300,7 @@ export const en = {
       },
       selfData: {
         h: "Your data stays yours",
-        b: "Your sales, your stock, your movements and your customers' accounts are kept on your devices. When you have several devices, they exchange them over the internet: this data passes through our servers encrypted, with a key derived from your serial number. We do not read it or use it, and it is deleted as soon as your other devices have received it, after 45 days at most. Because we keep your serial numbers, we could technically decrypt it; we do not. Beyond that, what we hold is limited to what it takes to build your software and manage your licence: your account, the trade you chose, the configuration that comes out of it, your logo, the product list you imported at the start, your serial numbers, your devices and your payments.",
+        b: "Your sales, your stock, your movements and your customers' accounts are kept on your devices. When you have several devices, they exchange them over the internet: this data passes through our servers encrypted, with a key derived from your serial number. We do not read it or use it, and it is deleted as soon as your other devices have received it, after 45 days at most. Because we keep your serial numbers, we could technically decrypt it; we do not. Beyond that, what we hold is limited to what it takes to prepare your software and manage your licence: your account, the trade you chose, the configuration that comes out of it, your logo, the product list you imported at the start, your serial numbers, your devices and your payments.",
       },
       selfSupport: {
         h: "What the licence includes",
@@ -390,8 +390,8 @@ export const en = {
         b: "On ordinary pages, what you type into the contact form: your name, your email address or phone, your message and the language you were reading. To know how many people visit, each page shown is counted with a random number your browser tab makes up and forgets when it closes, the page and whether it is a phone or a computer; a press on a download button is counted the same way, with the system it is for. No IP address, no cookie, nothing that says who you are. If you arrive through the link or QR code of one of our sales representatives, a cookie keeps their code for 30 days, so we know who introduced you to OUAQT; it holds nothing else. This site carries no advertising tracker and no third-party analytics.",
       },
       builder: {
-        h: "When you build software",
-        b: "To build your software and manage your licence, we keep: the account you open, the trade you choose, the configuration that comes out of it, your business name and details as they will appear on your receipts, your logo, the product list you import at the start, your staff names if you enter them, your serial numbers, the devices you activate and your payments. When you download the software, we also keep, for a few hours, a scrambled mark of your internet connection (never the address itself) and the system you chose, so the software recognises its download and opens without asking for your number. The mark is erased as soon as it has been used.",
+        h: "When you use Diwan",
+        b: "To prepare your software and manage your licence, we keep: the account you open, the trade you choose, the configuration that comes out of it, your business name and details as they will appear on your receipts, your logo, the product list you import at the start, your staff names if you enter them, your serial numbers, the devices you activate and your payments. When you download the software, we also keep, for a few hours, a scrambled mark of your internet connection (never the address itself) and the system you chose, so the software recognises its download and opens without asking for your number. The mark is erased as soon as it has been used.",
       },
       neverReceived: {
         h: "Your sales and your customers",
@@ -879,7 +879,7 @@ export const en = {
     },
     "pharmacy-pos": {
       metaTitle: "Pharmacy software: registers that fill themselves",
-      metaDescription: "A pharmacy till that fills the medicine registers instead of the staff. The same software can now be built online, in a minute.",
+      metaDescription: "A pharmacy till that fills the medicine registers instead of the staff. The same software is now a download away with Diwan.",
       title: "Pharmacy Till & Medicine Records",
       summary: "A pharmacy till that fills in medicine records by itself, so staff stop retyping them.",
       description: "Keeping medicine records meant hours of the same typing every day. Now the system fills them in from the pharmacy's own history, and staff only deal with the unusual cases.",
