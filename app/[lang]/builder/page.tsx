@@ -1,6 +1,9 @@
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { packs, type Pack } from "@/app-ui/packs";
-import { Builder } from "@/builder/ui/builder";
+import { TradeDownload } from "@/components/builder/trade-download";
+import { Container } from "@/components/ui/container";
+import { Section } from "@/components/ui/section";
+import { organization } from "@/lib/data/contact";
 import { builderTerms } from "@/lib/data/pricing";
 import { getPublicSettings, installersFor, type Installers } from "@/builder/db/settings";
 import { choosablePacks } from "@/builder/packs/opening";
@@ -69,24 +72,25 @@ export default async function BuilderPage(props: Props) {
   return (
     <>
     <JsonLd data={breadcrumbData(params.lang, dict, [{ name: copy.nav, path: localisedHref(params.lang, "builder") }])} />
-    <Builder
-      trialDays={builderTerms(settings).trialDays}
-      copy={copy}
-      locale={params.lang}
-      enabledPacks={enabled}
-      startPack={startPack}
-      supportWhatsapp={settings?.support_whatsapp ?? null}
-      installers={
-        Object.fromEntries(
-          packs.map((pack) => [pack, installersFor(settings, pack)])
-        ) as Record<Pack, Installers>
-      }
-      tutorials={{
-        windows: settings?.tutorial_video_windows_url || null,
-        mac: settings?.tutorial_video_mac_url || null,
-      }}
-      termsHref={`/${params.lang}/terms`}
-    />
+    {/*
+      * Since 2026-11-30 the website only asks the trade, then offers its
+      * download; the shop's details, the phone and the password are asked by
+      * Diwan itself on first start (/api/builder/register).
+      */}
+    <Section className="page-top pb-20 sm:pb-28">
+      <Container>
+        <TradeDownload
+          lang={params.lang}
+          copy={copy}
+          downloads={dict.mizanPage}
+          enabledPacks={enabled}
+          startPack={startPack}
+          trialDays={builderTerms(settings).trialDays}
+          whatsapp={settings?.support_whatsapp ? `https://wa.me/${settings.support_whatsapp.replace(/\D/g, "")}` : organization.whatsappUrl}
+          installers={Object.fromEntries(packs.map((pack) => [pack, installersFor(settings, pack)])) as Record<Pack, Installers>}
+        />
+      </Container>
+    </Section>
     </>
   );
 }

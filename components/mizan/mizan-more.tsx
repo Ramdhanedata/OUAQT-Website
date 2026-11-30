@@ -211,7 +211,7 @@ export function MizanFeatures({ dict }: { dict: Dictionary }) {
 
 /*
  * The price, in the same card as Diwan's pricing teaser: the month in large,
- * the activation under it, what comes with it, and the full table one click
+ * no activation fee (0046), what comes with it, and the full table one click
  * away. Figures come from settings; a price nobody has set says so.
  */
 export function MizanPricing({
@@ -226,8 +226,7 @@ export function MizanPricing({
   const m = dict.mizanPage;
   const dir = isRtl(lang) ? "rtl" : "ltr";
   const monthly = settings?.price_mizan_monthly_mru ?? null;
-  const activation = settings?.price_mizan_activation_mru ?? null;
-  const trialDays = settings?.trial_days ?? 14;
+  const trialDays = settings?.mizan_trial_days ?? 3;
   const devices = settings?.mizan_max_devices ?? null;
 
   const included = [
@@ -260,11 +259,7 @@ export function MizanPricing({
                   </span>
                   <span className="text-base text-muted-foreground">{m.pricingPerMonth}</span>
                 </p>
-                {activation !== null ? (
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {fill(m.pricingActivation, { amount: formatPrice(toMajor(activation), lang) })}
-                  </p>
-                ) : null}
+                <p className="mt-2 text-sm text-muted-foreground">{m.pricingActivation}</p>
               </>
             ) : (
               <p className="mt-4 text-2xl font-semibold tracking-tight text-foreground">{m.priceSoon}</p>

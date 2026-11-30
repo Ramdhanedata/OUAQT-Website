@@ -8,7 +8,7 @@ export const en: BuilderCopy = {
   landing: {
     title: "Build the software for your shop",
     intro:
-      "Choose your business, write its name, and your software is ready on a computer or a phone.",
+      "Choose your business and download its software. You create your account inside it, the first time it opens.",
   },
 
   shell: {

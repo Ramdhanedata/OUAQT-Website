@@ -2,7 +2,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { FadeIn } from "@/components/motion/fade-in";
 import { JsonLd } from "@/components/seo/json-ld";
-import { MizanStart as MizanAccountStart } from "@/components/mizan/start";
+import { MizanDownloadButtons } from "@/components/mizan/downloads";
 import { Faq } from "@/components/home/faq";
 import { MizanAudience, MizanFeatures, MizanFlow, MizanPricing } from "@/components/mizan/mizan-more";
 import { MessageCircle } from "lucide-react";
@@ -36,11 +36,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 /*
  * Mizan's own page: what it does, what it costs, and where to download it.
  *
- * A company makes its Mizan account here (phone, password, company name),
- * downloads, and the software opens by itself and starts its free trial, as
- * a Diwan shop does. When the trial ends the software asks for the
- * subscription: the first payment is the activation, which includes the
- * first month, then the month or a longer length (0042, 0044). Paid by
+ * A company downloads Mizan here and makes its account in Mizan itself on
+ * first launch (2026-11-30): the company's name, a phone and a password.
+ * A free trial, then the month or a longer length, with no activation fee
+ * (0046). Paid by
  * Bankily or another app on /payer, like Diwan. The WhatsApp button is for
  * questions. An installer address that is still empty shows "coming soon" in place of
  * its button, never a link that leads nowhere. There are three installers,
@@ -84,7 +83,7 @@ export default async function MizanPage(props: Props) {
       {/*
         * The account and the download, after the price, the way Diwan's page
         * sends its owner on to the builder: what happens next on the left,
-        * the form that starts it on the right.
+        * the download buttons on the right.
         */}
       <Section id="telecharger" className="scroll-mt-24 border-t border-border bg-surface/50">
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
@@ -116,18 +115,22 @@ export default async function MizanPage(props: Props) {
 
           <FadeIn delay={0.08}>
             <div className="rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
+              {/*
+                * Straight to the download (2026-11-30): the company's account
+                * is made in Mizan itself, on first launch.
+                */}
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground">{m.downloadHeading}</h2>
               {anyFile ? (
-                <MizanAccountStart
-                  copy={{ ...m, trialNote: m.trialNote.replace("{days}", String(settings?.trial_days ?? 14)) }}
-                  files={files}
-                  termsHref={localeHref(params.lang, "/terms")}
-                  language={params.lang}
-                />
-              ) : (
                 <>
-                  <h2 className="text-2xl font-semibold tracking-tight text-foreground">{m.downloadHeading}</h2>
-                  <p className="mt-6 leading-relaxed text-muted-foreground">{m.soon}</p>
+                  <p className="mt-4 leading-relaxed text-muted-foreground">
+                    {m.trialNote.replace("{days}", String(settings?.mizan_trial_days ?? 3))}
+                  </p>
+                  <div className="mt-6">
+                    <MizanDownloadButtons files={files} copy={m} />
+                  </div>
                 </>
+              ) : (
+                <p className="mt-6 leading-relaxed text-muted-foreground">{m.soon}</p>
               )}
             </div>
           </FadeIn>

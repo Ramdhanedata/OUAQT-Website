@@ -67,12 +67,10 @@ const PRICE_KEYS: Record<Plan, { launch: keyof PublicSettings | null; standard: 
 
 /*
  * Mizan, OUAQT's second product (0042, 0044), is paid for in the same
- * lengths as Diwan, each at its own price, with no launch offer. The first
- * payment after the free trial also carries the activation: the activation
- * price buys the first month (Elboumby, 2026-11-28: 2 400 MRU activates and
- * covers the first month, then 1 500 MRU a month), so a first payment of any
- * length costs that length plus the difference between activation and a
- * month. A Mizan company is a business whose pack is "mizan".
+ * lengths as Diwan, each at its own price, with no launch offer and no
+ * activation fee (Elboumby, 2026-11-30: a 3-day free trial, then 1 500 MRU a
+ * month, or two, three, six or twelve months at once). A Mizan company is a
+ * business whose pack is "mizan".
  */
 export const MIZAN_PACK = "mizan";
 
@@ -91,18 +89,9 @@ const MIZAN_KEYS: Record<LicencePlan, keyof PublicSettings> = {
   monthly: "price_mizan_monthly_mru",
 };
 
-/** What a first Mizan payment costs on top of the length bought: the activation, less the month it includes. */
-export function mizanActivationExtra(settings: PublicSettings): number {
-  const activation = settings.price_mizan_activation_mru ?? null;
-  const monthly = settings.price_mizan_monthly_mru ?? null;
-  if (activation == null || monthly == null) return 0;
-  return Math.max(0, activation - monthly);
-}
-
-function mizanPriceFor(plan: Plan, settings: PublicSettings, firstPayment: boolean): Price {
+function mizanPriceFor(plan: Plan, settings: PublicSettings): Price {
   const key = isLicencePlan(plan) ? MIZAN_KEYS[plan] : null;
-  const base = key ? ((settings[key] as number | null | undefined) ?? null) : null;
-  const amount = base == null ? null : base + (firstPayment ? mizanActivationExtra(settings) : 0);
+  const amount = key ? ((settings[key] as number | null | undefined) ?? null) : null;
   return { plan, amount, standard: amount, launch: false };
 }
 
@@ -118,7 +107,7 @@ export function priceFor(
   launchClient: boolean,
   shop?: Shop | null
 ): Price {
-  if (isMizan(shop)) return mizanPriceFor(plan, settings, Boolean(shop?.firstPayment));
+  if (isMizan(shop)) return mizanPriceFor(plan, settings);
   const keys = PRICE_KEYS[plan];
   const standard = (settings[keys.standard] as number | null | undefined) ?? null;
   const launch = keys.launch ? ((settings[keys.launch] as number | null | undefined) ?? null) : null;

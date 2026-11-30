@@ -22,7 +22,7 @@ export const en = {
       "What OUAQT does with personal information, on this website and inside the systems we build.",
     pricingTitle: "Business and POS software pricing in Mauritania | OUAQT",
     pricingDescription:
-      "OUAQT till and management software prices in ouguiya (MRU): by the month, the quarter or the year, after the free trial. And what custom projects cost.",
+      "Prices for Diwan (till and management) and Mizan (invoicing and accounting) in ouguiya (MRU): by the month, for 2, 3 or 6 months or by the year, after the free trial. And what custom projects cost.",
     productsTitle: "Diwan and Mizan, OUAQT's software | OUAQT",
     productsDescription: "Diwan sets up the till and management software of your trade in minutes. Mizan keeps a company's books, from the quote to the balance sheet. Both work offline.",
     mizanTitle: "Mizan, management and accounting software for companies in Mauritania | OUAQT",
@@ -91,7 +91,7 @@ export const en = {
       eyebrow: "Diwan",
       heading: "You build it yourself, you install it the same day",
       intro:
-        "You choose your business, you write its name, you download your software and you install it on the shop PC. Nobody travels to you, so there is no installation fee to pay: the licence alone is enough.",
+        "You choose your business, download your software and create your account inside it the first time it opens. It installs on the shop PC or opens on your phone. Nobody travels to you, so there is no installation fee to pay: the licence alone is enough.",
       soon: "Price coming soon",
       trial: "Free trial of {days} days before you pay anything.",
       devices: "{devices} devices included, computer or phone: for example the shop computer and your phone. Each works without internet, and what is entered on one appears on the other.",
@@ -122,6 +122,18 @@ export const en = {
         cadence: "Paid once",
       },
     },
+    mizanTrack: {
+      eyebrow: "Mizan",
+      heading: "Your company's accounting, from {monthly} a month",
+      intro:
+        "Download Mizan from ouaqt.com/mizan. The first time it opens, you create the company's account inside Mizan and the free trial starts. No activation fee.",
+      headingNoPrice: "Your company's accounting",
+      trial: "A {days}-day free trial, then the subscription you choose.",
+      devices: "One price for the whole company, with up to {devices} computers sharing the same books.",
+      licence: "Subscription",
+      note: "One month, two, three, six or a year: pick the length and the price follows.",
+      cta: "See and download Mizan",
+    },
     customTrack: {
       eyebrow: "Bespoke project",
       heading: "Or we come and install it, and build what is missing",
@@ -129,9 +141,9 @@ export const en = {
         "For the trades Diwan does not cover yet, and for businesses that want us to do the work on site.",
     },
     eyebrow: "Pricing",
-    heading: "Clear prices for every OUAQT program.",
+    heading: "Diwan for shops, Mizan for accounting, and custom work.",
     intro:
-      "Diwan for shops, Mizan for sales management and accounting, and the systems we install at your site. Every price is shown here in ouguiyas, and Diwan and Mizan start with a free trial. All of them run on your own devices, with no internet needed for daily work.",
+      "Diwan and Mizan are downloaded and installed the same day, with a free trial. Custom software we build and install at your site. Either way the software runs on your own devices and needs no internet connection for daily work.",
     freeVisit: "Before anything is agreed, our first visit to understand how you work is free.",
     scope: "These prices are the same for every ready-to-install OUAQT product.",
     launchScope:
@@ -240,10 +252,6 @@ export const en = {
           a: "Yes, at any time. We deduct the installation fee you already paid from the perpetual price, but not the licence years already paid.",
         },
       ],
-    },
-    mizanTrack: {
-      eyebrow: "Mizan",
-      heading: "Sales management and accounting, paid by the month",
     },
   },
 
@@ -1029,7 +1037,7 @@ export const en = {
     intro: "Diwan sets up the software of your trade in a few minutes. Mizan keeps the books of a company, from the quote to the balance sheet. Both run on your own computers, even without internet.",
     diwan: {
       tagline: "For shops and small businesses",
-      body: "Pharmacy, restaurant, bakery, shop, hotel, transport or stock. Choose your trade, answer a few questions and download your software with your name and your products already in it.",
+      body: "Pharmacy, restaurant, bakery, shop, hotel, transport or stock. Choose your trade and download your software. The first time it opens, you create your account and your shop inside it, with its name and logo.",
       discover: "Discover Diwan",
       download: "Download Diwan",
     },
@@ -1077,7 +1085,7 @@ export const en = {
       { q: "Can I bring in my clients and items?", a: "Yes, from an Excel file. You can also export your lists and reports to Excel." },
       { q: "Where is my data kept?", a: "On your computer and nowhere else. Mizan makes a backup copy you can keep on a USB stick." },
     ],
-    faqPrice: { q: "How much does Mizan cost?", a: "{activation} to activate, then {monthly} a month. One price for the whole company." },
+    faqPrice: { q: "How much does Mizan cost?", a: "A {trial} free trial, then {monthly} a month, with no activation fee. One price for the whole company." },
     ctaHeading: "Your accounts, simple at last.",
     ctaBody: "Download Mizan, or write to us and we will show you how it fits your company.",
     ctaWhatsapp: "Write on WhatsApp",
@@ -1098,9 +1106,9 @@ export const en = {
       { title: "Comptable mode", body: "For the accountant. The journals, the ledgers and the balance, fed by everything the company records." },
     ],
     priceHeading: "Price",
-    activation: "Activation, first month included",
+    activation: "Free trial",
     monthly: "Per month",
-    priceNote: "One price for the whole company, whatever its size. After the free trial, the activation is paid once and includes the first month, then the subscription is paid by the month, or for two, three, six months or a year.",
+    priceNote: "One price for the whole company, whatever its size, and no activation fee. After the free trial, the subscription is paid by the month, or for two, three, six months or a year.",
     priceSoon: "The price will be announced very soon.",
     downloadHeading: "Download Mizan",
     windows: "Download for Windows",
@@ -1117,8 +1125,8 @@ export const en = {
     soon: "The Mizan download opens very soon. Write to us on WhatsApp and we will send it to you as soon as it is out.",
     stepsHeading: "How to start",
     steps: [
-      "Create your company's account and download Mizan.",
-      "Install it: it opens with your company's name and the free trial starts.",
+      "Download Mizan for your computer and install it.",
+      "On first launch, create your account in Mizan: the company's name, your phone and a password. The free trial starts.",
       "When the trial ends, Mizan shows you how to pay by Bankily or another app, and opens again as soon as the payment is confirmed.",
     ],
     activate: "Activate Mizan on WhatsApp",
@@ -1180,7 +1188,7 @@ export const en = {
     pricingBody: "You try Mizan free first, then subscribe to keep going. One price whatever the size of the company, and nothing to install at your site: you download it and start.",
     pricingLabel: "Subscription",
     pricingPerMonth: "per month",
-    pricingActivation: "{amount} at activation, first month included",
+    pricingActivation: "No activation fee",
     pricingTrial: "Free trial of {days} days",
     pricingAll: "Sales management and accounting, everything included",
     pricingDevices: "Up to {devices} computers for the company",
@@ -1190,7 +1198,7 @@ export const en = {
     pricingCta: "See all prices",
     downloadEyebrow: "Download",
     downloadSectionHeading: "Try Mizan on your computer.",
-    downloadBody: "Create your company's account, download Mizan for Windows or Mac, and the free trial starts the first time it opens. Nothing to type again: it opens with your company's name.",
+    downloadBody: "Download Mizan for Windows or Mac. The first time it opens, you create the company's account in Mizan and the free trial starts.",
   },
 };
 

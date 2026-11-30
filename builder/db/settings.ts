@@ -111,6 +111,8 @@ const publicSettings = z.object({
   price_mizan_annual_mru: money.default(null),
   /* How many computers one Mizan company may run on, all its members together (0045). */
   mizan_max_devices: z.number().int().positive().default(5),
+  /* Mizan's own free trial, in days (0046). Diwan's is trial_days. */
+  mizan_trial_days: z.number().int().positive().default(3),
 });
 
 export type PublicSettings = z.infer<typeof publicSettings>;

@@ -20,7 +20,7 @@ export const fr: Dictionary = {
       "Ce qu'OUAQT fait des informations personnelles, sur ce site et dans les systèmes que nous construisons.",
     pricingTitle: "Prix du logiciel de gestion et de caisse en Mauritanie | OUAQT",
     pricingDescription:
-      "Le prix du logiciel de caisse et de gestion OUAQT en ouguiyas (MRU) : au mois, au trimestre ou à l'année, après l'essai gratuit. Et les tarifs du sur mesure.",
+      "Les prix de Diwan (caisse et gestion) et de Mizan (gestion commerciale et comptabilité) en ouguiyas (MRU) : au mois, pour 2, 3 ou 6 mois ou à l'année, après l'essai gratuit. Et les tarifs du sur mesure.",
     productsTitle: "Diwan et Mizan, les logiciels d'OUAQT | OUAQT",
     productsDescription: "Diwan installe le logiciel de caisse et de gestion de votre métier en quelques minutes. Mizan tient la comptabilité d'une entreprise, du devis au bilan. Les deux marchent sans internet.",
     mizanTitle: "Mizan, logiciel de gestion commerciale et de comptabilité en Mauritanie | OUAQT",
@@ -81,7 +81,7 @@ export const fr: Dictionary = {
       eyebrow: "Diwan",
       heading: "Vous le créez vous-même, vous l'installez le jour même",
       intro:
-        "Vous choisissez votre commerce, vous écrivez son nom, puis vous installez votre logiciel sur l'ordinateur de la boutique ou vous l'ouvrez sur votre téléphone. Personne ne se déplace, donc il n'y a pas de frais d'installation à payer : la licence seule suffit.",
+        "Vous choisissez votre commerce, vous téléchargez votre logiciel et vous créez votre compte dedans, au premier lancement. Il s'installe sur l'ordinateur de la boutique ou s'ouvre sur votre téléphone. Personne ne se déplace, donc il n'y a pas de frais d'installation à payer : la licence seule suffit.",
       soon: "Tarif bientôt disponible",
       trial: "Essai gratuit de {days} jours avant de payer quoi que ce soit.",
       devices: "{devices} appareils compris, ordinateur ou téléphone : par exemple l'ordinateur de la boutique et votre téléphone. Chacun fonctionne sans internet, et ce qui est saisi sur l'un apparaît sur l'autre.",
@@ -112,6 +112,18 @@ export const fr: Dictionary = {
         cadence: "Payée une fois",
       },
     },
+    mizanTrack: {
+      eyebrow: "Mizan",
+      heading: "La comptabilité de votre entreprise, à partir de {monthly} par mois",
+      intro:
+        "Mizan se télécharge sur ouaqt.com/mizan. Au premier lancement, vous créez le compte de l'entreprise dans Mizan et l'essai gratuit commence. Aucun frais d'activation.",
+      headingNoPrice: "La comptabilité de votre entreprise",
+      trial: "Essai gratuit de {days} jours, puis l'abonnement de votre choix.",
+      devices: "Un seul prix pour toute l'entreprise, jusqu'à {devices} ordinateurs qui partagent les mêmes comptes.",
+      licence: "Abonnement",
+      note: "Un mois, deux, trois, six ou un an : choisissez la durée, le prix suit.",
+      cta: "Découvrir et télécharger Mizan",
+    },
     customTrack: {
       eyebrow: "Projet sur mesure",
       heading: "Ou nous venons l'installer, et nous construisons ce qui manque",
@@ -119,9 +131,9 @@ export const fr: Dictionary = {
         "Pour les métiers que Diwan ne couvre pas encore, et pour les entreprises qui veulent que nous venions faire le travail sur place.",
     },
     eyebrow: "Tarifs",
-    heading: "Des tarifs clairs pour chaque logiciel OUAQT.",
+    heading: "Diwan pour les commerces, Mizan pour la comptabilité, et le sur mesure.",
     intro:
-      "Diwan pour les commerces, Mizan pour la gestion commerciale et la comptabilité, et les systèmes que nous installons chez vous. Chaque prix est affiché ici en ouguiyas, et Diwan comme Mizan commencent par un essai gratuit. Tous tournent sur vos propres appareils, sans internet pour le travail de tous les jours.",
+      "Diwan et Mizan se téléchargent et s'installent le jour même, avec un essai gratuit. Le sur mesure est construit et installé par nous, chez vous. Dans tous les cas le logiciel tourne sur vos propres appareils et n'a pas besoin d'internet pour le travail de tous les jours.",
     freeVisit: "Avant tout engagement, notre première visite pour comprendre votre fonctionnement est gratuite.",
     scope:
       "Ces tarifs sont les mêmes pour tous les logiciels OUAQT prêts à installer.",
@@ -231,10 +243,6 @@ export const fr: Dictionary = {
           a: "Oui, à tout moment. Nous déduisons du prix de la licence perpétuelle les frais d'installation déjà payés, mais pas les années de licence déjà réglées.",
         },
       ],
-    },
-    mizanTrack: {
-      eyebrow: "Mizan",
-      heading: "La gestion commerciale et la comptabilité, au mois",
     },
   },
 
@@ -1020,7 +1028,7 @@ export const fr: Dictionary = {
     intro: "Diwan installe le logiciel de votre métier en quelques minutes. Mizan tient la comptabilité d'une entreprise, du devis au bilan. Les deux tournent sur vos propres ordinateurs, même sans internet.",
     diwan: {
       tagline: "Pour les commerces et les petites entreprises",
-      body: "Pharmacie, restaurant, boulangerie, boutique, hôtel, transport ou stock. Choisissez votre métier, répondez à quelques questions et téléchargez votre logiciel avec votre nom et vos produits déjà dedans.",
+      body: "Pharmacie, restaurant, boulangerie, boutique, hôtel, transport ou stock. Choisissez votre métier et téléchargez votre logiciel. Au premier lancement, vous créez votre compte et votre boutique dedans, avec son nom et son logo.",
       discover: "Découvrir Diwan",
       download: "Télécharger Diwan",
     },
@@ -1068,7 +1076,7 @@ export const fr: Dictionary = {
       { q: "Puis-je reprendre mes clients et mes articles ?", a: "Oui, depuis un fichier Excel. Vous pouvez aussi exporter vos listes et vos états vers Excel." },
       { q: "Où sont gardées mes données ?", a: "Sur votre ordinateur, et nulle part ailleurs. Mizan fait une copie de sauvegarde que vous pouvez garder sur une clé USB." },
     ],
-    faqPrice: { q: "Combien coûte Mizan ?", a: "{activation} à l'activation, puis {monthly} par mois. Un seul prix pour toute l'entreprise." },
+    faqPrice: { q: "Combien coûte Mizan ?", a: "{trial} d'essai gratuit, puis {monthly} par mois, sans frais d'activation. Un seul prix pour toute l'entreprise." },
     ctaHeading: "Votre comptabilité, enfin simple.",
     ctaBody: "Téléchargez Mizan, ou écrivez-nous : nous vous montrons comment il s'adapte à votre entreprise.",
     ctaWhatsapp: "Écrire sur WhatsApp",
@@ -1089,9 +1097,9 @@ export const fr: Dictionary = {
       { title: "Mode Comptable", body: "Pour le comptable. Les journaux, les grands livres et la balance, alimentés par tout ce que l'entreprise enregistre." },
     ],
     priceHeading: "Tarif",
-    activation: "Activation, premier mois compris",
+    activation: "Essai gratuit",
     monthly: "Par mois",
-    priceNote: "Un seul prix pour toute l'entreprise, quelle que soit sa taille. Après l'essai gratuit, l'activation se paie une fois et comprend le premier mois, puis l'abonnement se paie au mois, ou pour deux, trois, six mois ou un an.",
+    priceNote: "Un seul prix pour toute l'entreprise, quelle que soit sa taille, et aucun frais d'activation. Après l'essai gratuit, l'abonnement se paie au mois, ou pour deux, trois, six mois ou un an.",
     priceSoon: "Le tarif sera annoncé très bientôt.",
     downloadHeading: "Télécharger Mizan",
     windows: "Télécharger pour Windows",
@@ -1108,8 +1116,8 @@ export const fr: Dictionary = {
     soon: "Le téléchargement de Mizan ouvre très bientôt. Écrivez-nous sur WhatsApp et nous vous l'enverrons dès sa sortie.",
     stepsHeading: "Pour commencer",
     steps: [
-      "Créez le compte de votre entreprise et téléchargez Mizan.",
-      "Installez-le : il s'ouvre avec le nom de votre entreprise et l'essai gratuit commence.",
+      "Téléchargez Mizan pour votre ordinateur et installez-le.",
+      "Au premier lancement, créez votre compte dans Mizan : le nom de l'entreprise, votre téléphone et un mot de passe. L'essai gratuit commence.",
       "À la fin de l'essai, Mizan vous montre comment payer par Bankily ou une autre application, et se rouvre dès que le paiement est confirmé.",
     ],
     activate: "Activer Mizan sur WhatsApp",
@@ -1171,7 +1179,7 @@ export const fr: Dictionary = {
     pricingBody: "Vous essayez Mizan gratuitement, puis vous vous abonnez pour continuer. Un seul prix quelle que soit la taille de l'entreprise, et rien à installer chez vous : vous le téléchargez et vous commencez.",
     pricingLabel: "Abonnement",
     pricingPerMonth: "par mois",
-    pricingActivation: "{amount} à l'activation, premier mois compris",
+    pricingActivation: "Sans frais d'activation",
     pricingTrial: "Essai gratuit de {days} jours",
     pricingAll: "Gestion commerciale et comptabilité, tout compris",
     pricingDevices: "Jusqu'à {devices} ordinateurs pour l'entreprise",
@@ -1181,6 +1189,6 @@ export const fr: Dictionary = {
     pricingCta: "Voir tous les tarifs",
     downloadEyebrow: "Télécharger",
     downloadSectionHeading: "Essayez Mizan sur votre ordinateur.",
-    downloadBody: "Créez le compte de votre entreprise, téléchargez Mizan pour Windows ou Mac, et l'essai gratuit commence au premier lancement. Rien à retaper : il s'ouvre avec le nom de votre entreprise.",
+    downloadBody: "Téléchargez Mizan pour Windows ou Mac. Au premier lancement, vous créez le compte de l'entreprise dans Mizan et l'essai gratuit commence.",
   },
 };

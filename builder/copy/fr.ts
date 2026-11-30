@@ -12,7 +12,7 @@ export const fr = {
   landing: {
     title: "Créez le logiciel de votre commerce",
     intro:
-      "Choisissez votre commerce, écrivez son nom, et votre logiciel est prêt, sur ordinateur ou sur téléphone.",
+      "Choisissez votre commerce et téléchargez son logiciel. Vous créez votre compte dans le logiciel, au premier lancement.",
   },
 
   shell: {
