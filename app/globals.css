@@ -5,7 +5,8 @@
 /*
   TODO(customize): This is the single source of truth for OUAQT's color system.
   Flip --background / --foreground to change the "quiet luxury" base palette,
-  or edit the `accent` color in tailwind.config.ts to rebrand.
+  or edit the `accent` color in tailwind.config.ts to rebrand. The same
+  six values are written out in tailwind.config.ts too: change both.
 */
 :root {
   /*

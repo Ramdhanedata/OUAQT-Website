@@ -121,10 +121,10 @@ export function Navbar({
               <ChevronDown className={cn("h-4 w-4 transition-transform", productsOpen && "rotate-180")} />
             </button>
             {productsOpen ? (
-              <div id="products-panel" className="absolute inset-x-0 top-full border-b border-border bg-background/95 shadow-card backdrop-blur-md">
+              <div id="products-panel" className="absolute inset-x-0 top-full border-b border-border bg-background shadow-card">
                 <Container className="grid gap-4 py-6 md:grid-cols-2">
                   {productCards.map(({ key, Mark, name, href, download, copy }) => (
-                    <div key={key} className="flex items-start gap-4 rounded-2xl border border-border bg-card p-5">
+                    <div key={key} className="flex items-start gap-4 rounded-2xl border border-border bg-surface p-5">
                       <Mark className="h-12 w-12" />
                       <div className="min-w-0 flex-1">
                         <Link href={href} className="text-lg font-semibold tracking-tight text-foreground hover:underline">
