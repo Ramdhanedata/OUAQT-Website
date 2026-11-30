@@ -123,8 +123,20 @@ export function ContactForm({
     try {
       if (!serverMailer) {
         // A bot filled the hidden field: look successful, send nothing.
-        if (!company && !(await sendViaFormSubmit(formSubmitFields(values, lang)))) {
-          throw new Error("formsubmit");
+        if (!company) {
+          /*
+           * FormSubmit takes the message straight away but can take a minute
+           * to say so. A refusal (wrong address, no connection) comes back
+           * within a second or two, so wait that long for one; past it, the
+           * message is on its way and the request finishes in the background
+           * (keepalive), even if the visitor leaves the page.
+           */
+          const sending = sendViaFormSubmit(formSubmitFields(values, lang));
+          const quick = await Promise.race([
+            sending,
+            new Promise<"pending">((resolve) => window.setTimeout(() => resolve("pending"), 2500)),
+          ]);
+          if (quick === false) throw new Error("formsubmit");
         }
         setStatus("sent");
         setValues(initialState);
