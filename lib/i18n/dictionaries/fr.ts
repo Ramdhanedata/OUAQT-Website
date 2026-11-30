@@ -90,7 +90,7 @@ export const fr: Dictionary = {
       launchCondition:
         "Le tarif de lancement s'applique à nos {clients} premiers clients. Au-delà, c'est le tarif standard.",
       payment: "Paiement par Bankily, Masrvi, BimBank, SEDAD ou Click. Vous voyez le montant avant de payer.",
-      cta: "Créer mon logiciel",
+      cta: "Télécharger Diwan",
       pay: "Déjà votre logiciel ? Payer mon abonnement",
       monthly: "soit {amount} par mois",
       licence: {
@@ -440,7 +440,7 @@ export const fr: Dictionary = {
     tools: "Ce qu'il contient",
     screenshotAlt: "capture d'écran du produit",
     /* Shown only on the case studies whose trade the builder covers. */
-    builderNote: "Ce genre de logiciel se crée maintenant en ligne, en une minute.",
+    builderNote: "Ce genre de logiciel se télécharge maintenant, prêt pour votre métier.",
     builderNoteLink: "Voir le logiciel pour ce métier",
   },
 
@@ -459,12 +459,12 @@ export const fr: Dictionary = {
     intro1:
       "OUAQT est une entreprise de logiciels basée à Nouakchott. Nous concevons des logiciels de gestion pour les petites et moyennes entreprises : ventes, stock, facturation, personnel, et les rapports que le patron consulte en fin de journée. Des pharmacies, des boutiques, des restaurants, des hôtels et des sociétés de transport s'en servent au quotidien.",
     intro2:
-      "Nous proposons deux logiciels et un service. Avec Diwan, les commerçants créent eux-mêmes leur logiciel sur notre site, en quelques minutes. Mizan tient la gestion commerciale et la comptabilité des entreprises. Et celles dont l'activité demande quelque chose de plus particulier reçoivent un système construit et installé pour elles par notre équipe.",
+      "Nous proposons deux logiciels et un service. Avec Diwan, les commerçants choisissent leur métier et téléchargent leur logiciel en quelques minutes. Mizan tient la gestion commerciale et la comptabilité des entreprises. Et celles dont l'activité demande quelque chose de plus particulier reçoivent un système construit et installé pour elles par notre équipe.",
     offerHeading: "Ce que nous proposons",
     offer: {
       builder: {
         title: "Diwan",
-        detail: "Choisissez votre métier, saisissez le nom de votre commerce et ajoutez votre logo. Votre logiciel est prêt à installer le jour même, sur ordinateur ou sur téléphone, réglé pour vos produits, vos employés et vos langues.",
+        detail: "Choisissez votre métier et téléchargez le logiciel qui va avec. Au premier lancement, vous créez votre compte et votre commerce dans le logiciel, avec son nom et son logo. Il marche sur ordinateur et sur téléphone, réglé pour vos produits, vos employés et vos langues.",
       },
       mizan: {
         title: "Mizan",
@@ -604,7 +604,7 @@ export const fr: Dictionary = {
     heroEyebrow: "Diwan, le logiciel des commerces",
     heroHeading: "Gérez votre entreprise sur ordinateur et sur téléphone.",
     heroBody: "Avec Diwan, vous choisissez votre commerce et vous repartez en quelques minutes avec votre caisse, votre stock et vos rapports. Le même logiciel sur l'ordinateur de la boutique et sur votre téléphone, même sans internet.",
-    heroPrimary: "Créer mon logiciel",
+    heroPrimary: "Télécharger Diwan",
     heroSecondary: "Essayer la démo",
     heroReassurance: "Téléphone ou ordinateur · Sans internet · Vos données restent chez vous · Essai gratuit {days} jours",
     heroReassuranceNoTrial: "Téléphone ou ordinateur · Sans internet · Vos données restent chez vous",
@@ -613,7 +613,7 @@ export const fr: Dictionary = {
     heroChipReady: "Encaissez même sans internet",
 
     impactMinutes: "Moins de 5 minutes",
-    impactMinutesLabel: "pour créer votre logiciel",
+    impactMinutesLabel: "pour installer et commencer",
     impactWhere: "Téléphone ou ordinateur",
     impactWhereLabel: "votre logiciel tourne sur les deux",
     impactOffline: "Sans internet",
@@ -628,12 +628,12 @@ export const fr: Dictionary = {
     builderHeading: "Diwan construit le logiciel de votre métier, à votre nom.",
     builderBody: "Le logiciel d'OUAQT pour les commerces. Au lieu d'un logiciel générique qu'il faut apprendre, Diwan assemble le vôtre : vos produits, vos prix, votre façon d'encaisser, votre équipe et vos reçus.",
     builderStep1: "Choisissez votre commerce",
-    builderStep1Body: "Pharmacie, boutique, restaurant, hôtel… Puis son nom, son téléphone, son adresse et son logo, pour vos reçus. C'est tout.",
-    builderStep2: "Voyez-le fonctionner",
-    builderStep2Body: "Le vrai logiciel tourne à côté, à votre nom, pendant que vous écrivez. Vous l'essayez avant de le télécharger.",
-    builderStep3: "Installez et commencez",
-    builderStep3Body: "Téléchargez-le pour Windows ou Mac, ou ouvrez-le sur votre téléphone. Il s'ouvre directement sur votre commerce, et votre essai gratuit commence.",
-    builderCta: "Créer mon logiciel",
+    builderStep1Body: "Pharmacie, boutique, restaurant, hôtel… Le logiciel de votre métier se télécharge tout de suite, pour Windows ou Mac.",
+    builderStep2: "Créez votre compte dans Diwan",
+    builderStep2Body: "Au premier lancement, vous créez votre compte et votre commerce dans le logiciel : son nom, son téléphone et son logo, pour vos reçus.",
+    builderStep3: "Commencez à vendre",
+    builderStep3Body: "Votre essai gratuit commence tout de suite. Diwan marche aussi sur votre téléphone, et ce qui est saisi sur l'un apparaît sur l'autre.",
+    builderCta: "Télécharger Diwan",
     builderPricing: "Voir les tarifs",
 
     demoEyebrow: "Démo en direct",
@@ -791,8 +791,8 @@ export const fr: Dictionary = {
     faq6Body: "Écrivez-nous sur WhatsApp. Nous répondons en général le jour même, en français ou en arabe.",
 
     ctaHeading: "Équipez votre entreprise dès aujourd'hui.",
-    ctaBody: "Votre commerce, son nom, et votre logiciel est prêt à installer. Pour un projet sur mesure, parlons-en d'abord.",
-    ctaButton: "Créer mon logiciel",
+    ctaBody: "Choisissez votre commerce, téléchargez Diwan, et vous vendez le jour même. Pour un projet sur mesure, parlons-en d'abord.",
+    ctaButton: "Télécharger Diwan",
     ctaTalk: "Parler à l'équipe",
     ctaWhatsapp: "Écrire sur WhatsApp",
   },

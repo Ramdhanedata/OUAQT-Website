@@ -6,7 +6,7 @@
  * grow to hundreds of strings without weighing those files down.
  */
 export const fr = {
-  nav: "Créer mon logiciel",
+  nav: "Télécharger Diwan",
 
   /* The page's title and description, for a search engine and a shared link. The page itself opens on the first step. */
   landing: {

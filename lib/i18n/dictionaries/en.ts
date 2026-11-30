@@ -100,7 +100,7 @@ export const en = {
       launchCondition:
         "The launch price applies to our first {clients} clients. After that, the standard price applies.",
       payment: "Payment by Bankily, Masrvi, BimBank, SEDAD or Click. You see the amount before you pay.",
-      cta: "Build my software",
+      cta: "Download Diwan",
       pay: "Already have your software? Pay my subscription",
       monthly: "{amount} a month",
       licence: {
@@ -449,7 +449,7 @@ export const en = {
     tools: "What's in it",
     screenshotAlt: "product screenshot",
     /* Shown only on the case studies whose trade the builder covers. */
-    builderNote: "Software like this is now built online, in a minute.",
+    builderNote: "Software like this is now a download away, ready for your trade.",
     builderNoteLink: "See the software for this trade",
   },
 
@@ -468,12 +468,12 @@ export const en = {
     intro1:
       "OUAQT is a software company based in Nouakchott. We make management software for small and medium-sized businesses: sales, stock, billing, staff, and the reports an owner reads at the end of the day. Pharmacies, shops, restaurants, hotels and transport companies rely on it for their daily work.",
     intro2:
-      "We offer two programs and one service. With Diwan, shop owners build their own software on our website in a few minutes. Mizan keeps a company's invoicing and accounting. And companies whose work needs something more specific get a system built and installed for them by our team.",
+      "We offer two programs and one service. With Diwan, shop owners pick their trade and download their software in a few minutes. Mizan keeps a company's invoicing and accounting. And companies whose work needs something more specific get a system built and installed for them by our team.",
     offerHeading: "What we provide",
     offer: {
       builder: {
         title: "Diwan",
-        detail: "Pick your trade, type your business name and add your logo. Your software is ready to install the same day, on a computer or a phone, set up for your products, your staff and your languages.",
+        detail: "Pick your trade and download the software that goes with it. The first time it opens, you create your account and your shop inside it, with its name and logo. It runs on a computer and a phone, set up for your products, your staff and your languages.",
       },
       mizan: {
         title: "Mizan",
@@ -609,7 +609,7 @@ export const en = {
     heroEyebrow: "Diwan, software for shops",
     heroHeading: "Run your business from your computer and your phone.",
     heroBody: "With Diwan, you choose your business and leave a few minutes later with your till, your stock and your reports. The same software on the shop computer and on your phone, even without internet.",
-    heroPrimary: "Build my software",
+    heroPrimary: "Download Diwan",
     heroSecondary: "Try the demo",
     heroReassurance: "Phone or computer · Works without internet · Your data stays with you · {days} day free trial",
     heroReassuranceNoTrial: "Phone or computer · Works without internet · Your data stays with you",
@@ -618,7 +618,7 @@ export const en = {
     heroChipReady: "Takes sales even without internet",
 
     impactMinutes: "Under 5 minutes",
-    impactMinutesLabel: "to build your software",
+    impactMinutesLabel: "to install and start",
     impactWhere: "Phone or computer",
     impactWhereLabel: "your software runs on both",
     impactOffline: "No internet",
@@ -633,12 +633,12 @@ export const en = {
     builderHeading: "Diwan makes the software for your trade, in your name.",
     builderBody: "OUAQT's software for shops. Instead of generic software you have to learn, Diwan puts together yours: your products, your prices, how you take payment, your staff and your receipts.",
     builderStep1: "Choose your business",
-    builderStep1Body: "Pharmacy, shop, restaurant, hotel… Then its name, phone, address and logo, for your receipts. That is all.",
-    builderStep2: "Watch it work",
-    builderStep2Body: "The real software runs beside the form, in your name, while you type. You try it before you download it.",
-    builderStep3: "Install and start",
-    builderStep3Body: "Download it for Windows or Mac, or open it on your phone. It opens straight on your shop, and your free trial begins.",
-    builderCta: "Build my software",
+    builderStep1Body: "Pharmacy, shop, restaurant, hotel… The software for your trade downloads straight away, for Windows or Mac.",
+    builderStep2: "Create your account in Diwan",
+    builderStep2Body: "The first time it opens, you create your account and your shop in the software: its name, phone and logo, for your receipts.",
+    builderStep3: "Start selling",
+    builderStep3Body: "Your free trial starts straight away. Diwan also works on your phone, and what is entered on one shows on the other.",
+    builderCta: "Download Diwan",
     builderPricing: "See the prices",
 
     demoEyebrow: "Live demo",
@@ -796,8 +796,8 @@ export const en = {
     faq6Body: "Write to us on WhatsApp. We usually answer the same day, in French or Arabic.",
 
     ctaHeading: "Equip your business today.",
-    ctaBody: "Your business, its name, and your software is ready to install. For a custom project, let us talk first.",
-    ctaButton: "Build my software",
+    ctaBody: "Choose your business, download Diwan and start selling the same day. For a custom project, let us talk first.",
+    ctaButton: "Download Diwan",
     ctaTalk: "Talk to the team",
     ctaWhatsapp: "Write on WhatsApp",
   },
