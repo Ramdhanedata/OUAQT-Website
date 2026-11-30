@@ -7,11 +7,14 @@ export const organization = {
 
   /*
    * Where the contact forms deliver through FormSubmit (lib/formsubmit.ts).
-   * FormSubmit is activated once per address: the first form sent here
-   * triggers an "Activate Form" email to this inbox, and nothing arrives
-   * until that link is clicked.
+   * FormSubmit refuses every submission to an address until that address
+   * has clicked its one-time activation link, so the forms post to the
+   * inbox that is already activated and copy the public address (_cc).
+   * Once contact@ouaqt.com is activated on FormSubmit, it can become
+   * formInbox and the copy can go.
    */
-  formInbox: "contact@ouaqt.com",
+  formInbox: "ouaqt.mrt@gmail.com",
+  formCopy: "contact@ouaqt.com",
 
   // Displayed as written; `whatsappUrl` strips the spaces and the plus so
   // wa.me accepts it (country code 222 + the local number).
