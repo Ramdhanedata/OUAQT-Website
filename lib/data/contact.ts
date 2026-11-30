@@ -3,7 +3,15 @@
  * Edit here and both update.
  */
 export const organization = {
-  email: "ouaqt.mrt@gmail.com",
+  email: "contact@ouaqt.com",
+
+  /*
+   * Where the contact forms' FormSubmit fallback delivers (lib/formsubmit.ts).
+   * FormSubmit is activated per address, and this is the one it was
+   * activated on: point it at contact@ouaqt.com only after sending one test
+   * form there and confirming FormSubmit's activation email.
+   */
+  formInbox: "ouaqt.mrt@gmail.com",
 
   // Displayed as written; `whatsappUrl` strips the spaces and the plus so
   // wa.me accepts it (country code 222 + the local number).

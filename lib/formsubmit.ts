@@ -13,7 +13,7 @@ import { organization } from "@/lib/data/contact";
 export async function sendViaFormSubmit(fields: Record<string, string>): Promise<boolean> {
   try {
     const response = await fetch(
-      `https://formsubmit.co/ajax/${encodeURIComponent(organization.email)}`,
+      `https://formsubmit.co/ajax/${encodeURIComponent(organization.formInbox)}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
