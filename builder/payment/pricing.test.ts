@@ -72,6 +72,7 @@ const settings = {
   price_mizan_semiannual_mru: null,
   price_mizan_annual_mru: 1800000,
   mizan_max_devices: 5,
+  mizan_trial_days: 3,
 } satisfies PublicSettings;
 
 describe("what an owner owes", () => {
@@ -261,17 +262,11 @@ describe("what a Mizan company owes", () => {
     expect(choices.every((one) => !one.launch)).toBe(true);
   });
 
-  it("charges the activation with the first payment, which includes the first month", () => {
-    expect(priceFor("monthly", mizan, false, { pack: "mizan", firstPayment: true }).amount).toBe(240000);
-    expect(priceFor("quarterly", mizan, false, { pack: "mizan", firstPayment: true }).amount).toBe(450000 + 90000);
-    expect(priceFor("monthly", mizan, false, { pack: "mizan", firstPayment: false }).amount).toBe(150000);
-  });
-
-  it("reads a first payment's length from its amount", () => {
+  it("charges no activation fee: the first payment is the length bought, like any other", () => {
+    expect(priceFor("monthly", mizan, false, { pack: "mizan", firstPayment: true }).amount).toBe(150000);
+    expect(priceFor("quarterly", mizan, false, { pack: "mizan", firstPayment: true }).amount).toBe(450000);
     const first = licenceChoices(mizan, false, { pack: "mizan", firstPayment: true });
-    expect(planPaidFor(240000, first)?.plan).toBe("monthly");
-    expect(planPaidFor(150000, first)).toBeNull();
-    expect(planPaidFor(390000, first)?.plan).toBe("bimonthly");
+    expect(planPaidFor(150000, first)?.plan).toBe("monthly");
   });
 
   it("leaves a Diwan shop's prices as they were", () => {

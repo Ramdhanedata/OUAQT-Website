@@ -2,7 +2,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { FadeIn } from "@/components/motion/fade-in";
 import { JsonLd } from "@/components/seo/json-ld";
-import { MizanStart as MizanAccountStart } from "@/components/mizan/start";
+import { MizanDownloadButtons } from "@/components/mizan/downloads";
 import { Faq } from "@/components/home/faq";
 import { Why } from "@/components/home/why";
 import { MizanCta, MizanDemo, MizanHero, MizanImpact, MizanStart } from "@/components/mizan/mizan-sections";
@@ -34,9 +34,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 /*
  * Mizan's own page: what it does, what it costs, and where to download it.
  *
- * A company makes its Mizan account here (phone, password, company name),
- * downloads, and the software opens by itself and starts its free trial, as
- * a Diwan shop does. When the trial ends the software asks for the
+ * A company downloads Mizan here and makes its account in Mizan itself on
+ * first launch (2026-11-30): the company's name, a phone and a password. When the trial ends the software asks for the
  * subscription: the first payment is the activation, which includes the
  * first month, then the month or a longer length (0042, 0044). Paid by
  * Bankily or another app on /payer, like Diwan. The WhatsApp button is for
@@ -119,7 +118,7 @@ export default async function MizanPage(props: Props) {
                     <div className="flex items-baseline justify-between gap-4 border-b border-border pb-4">
                       <dt className="text-muted-foreground">{m.activation}</dt>
                       <dd className="text-2xl font-semibold text-foreground">
-                        <bdi dir={dir}>{prices.activation}</bdi>
+                        <bdi dir={dir}>{prices.trial}</bdi>
                       </dd>
                     </div>
                     <div className="flex items-baseline justify-between gap-4">
@@ -138,13 +137,20 @@ export default async function MizanPage(props: Props) {
 
             <FadeIn>
               <div className="h-full rounded-2xl border border-border bg-card p-6 sm:p-8">
+                {/*
+                  * Straight to the download (2026-11-30): the company's account
+                  * is made in Mizan itself, on first launch.
+                  */}
                 {anyFile ? (
-                  <MizanAccountStart
-                    copy={{ ...m, trialNote: m.trialNote.replace("{days}", String(settings?.trial_days ?? 14)) }}
-                    files={files}
-                    termsHref={localeHref(params.lang, "/terms")}
-                    language={params.lang}
-                  />
+                  <>
+                    <h2 className="text-2xl font-semibold tracking-tight text-foreground">{m.downloadHeading}</h2>
+                    <p className="mt-4 leading-relaxed text-muted-foreground">
+                      {m.trialNote.replace("{days}", String(settings?.mizan_trial_days ?? 3))}
+                    </p>
+                    <div className="mt-6">
+                      <MizanDownloadButtons files={files} copy={m} />
+                    </div>
+                  </>
                 ) : (
                   <>
                     <h2 className="text-2xl font-semibold tracking-tight text-foreground">{m.downloadHeading}</h2>

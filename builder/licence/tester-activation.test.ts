@@ -128,7 +128,7 @@ vi.mock("@/builder/db/private-settings", () => ({
   }),
 }));
 vi.mock("@/builder/db/settings", () => ({
-  getPublicSettings: async () => ({ max_devices: 2, trial_days: 30, renewal_grace_days: 7, support_whatsapp: "22200000000" }),
+  getPublicSettings: async () => ({ max_devices: 2, mizan_max_devices: 5, mizan_trial_days: 3, trial_days: 30, renewal_grace_days: 7, support_whatsapp: "22200000000" }),
 }));
 vi.mock("@/builder/licence/sign", () => ({ signingKeyIsSet: () => true }));
 vi.mock("@/builder/licence/issue", () => ({ issueLicence: async () => "signed-licence" }));
