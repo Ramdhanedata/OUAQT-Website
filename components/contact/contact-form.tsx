@@ -82,6 +82,21 @@ export function ContactForm({
   const [company, setCompany] = useState("");
   const f = dict.contact.form;
 
+  /*
+   * FormSubmit can take several seconds to answer. No timeout cuts it off
+   * (a 20 s one did, and turned slow sends into failures): after a few
+   * seconds the button says it is still working instead.
+   */
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (status !== "sending") {
+      setSlow(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setSlow(true), 5000);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
   /* Open the connection to FormSubmit while the visitor is still typing. */
   useEffect(() => {
     if (!serverMailer) preconnect("https://formsubmit.co");
@@ -284,7 +299,7 @@ export function ContactForm({
         className="w-full sm:w-auto"
       >
         {sending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
-        {sending ? f.sending : f.submit}
+        {sending ? (slow ? f.sendingSlow : f.sending) : f.submit}
       </Button>
     </form>
   );

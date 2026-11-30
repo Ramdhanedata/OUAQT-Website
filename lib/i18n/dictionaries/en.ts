@@ -818,6 +818,7 @@ export const en = {
       hint: "Your name and a way to reach you is enough. Add a message only if you want to.",
       submit: "Send message",
       sending: "Sending…",
+      sendingSlow: "Almost there…",
       errorSend: "That didn't send. Please try again, or reach us directly by email or WhatsApp.",
       successTitle: "Message received.",
       successBody: "Thank you. We usually reply within one business day. If it's urgent, message us on WhatsApp.",

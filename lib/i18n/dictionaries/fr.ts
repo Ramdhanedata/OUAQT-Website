@@ -813,6 +813,7 @@ export const fr: Dictionary = {
       hint: "Votre nom et un moyen de vous joindre suffisent. Ajoutez un message seulement si vous le souhaitez.",
       submit: "Envoyer le message",
       sending: "Envoi…",
+      sendingSlow: "Encore un instant…",
       errorSend: "L'envoi a échoué. Réessayez, ou joignez-nous directement par e-mail ou sur WhatsApp.",
       successTitle: "Message bien reçu.",
       successBody: "Merci. Nous répondons en général sous un jour ouvré. Si c'est urgent, écrivez-nous sur WhatsApp.",
