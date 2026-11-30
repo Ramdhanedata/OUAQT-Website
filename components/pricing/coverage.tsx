@@ -13,7 +13,7 @@ export function Coverage({ dict, lang }: { dict: Dictionary; lang: Locale }) {
   const terms = pricingTerms(lang);
 
   return (
-    <Section className="border-t border-border bg-muted/40 py-16 sm:py-20">
+    <Section className="border-t border-border bg-surface/50">
       <Container>
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
           <FadeIn>

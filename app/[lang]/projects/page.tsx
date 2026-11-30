@@ -4,6 +4,7 @@ import { Section } from "@/components/ui/section";
 import { FadeIn } from "@/components/motion/fade-in";
 import { ProjectsGrid } from "@/components/projects/projects-grid";
 import { getAllCategories, projects } from "@/lib/data/projects";
+import { CompanyCta } from "@/components/company/company-home";
 import { getDictionary } from "@/lib/i18n";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbData } from "@/lib/seo/breadcrumbs";
@@ -29,7 +30,8 @@ export default async function ProjectsPage(props: Props) {
   const categories = getAllCategories();
 
   return (
-    <Section className="pt-32 sm:pt-40">
+    <>
+    <Section className="page-top">
       <JsonLd data={breadcrumbData(params.lang, dict, [{ name: dict.nav.projects, path: localeHref(params.lang, "/projects") }])} />
       <Container>
         <FadeIn>
@@ -54,5 +56,11 @@ export default async function ProjectsPage(props: Props) {
         </div>
       </Container>
     </Section>
+    <CompanyCta
+      dict={dict}
+      lang={params.lang}
+      primary={{ href: localeHref(params.lang, "/contact"), label: dict.companyHome.secondary }}
+    />
+    </>
   );
 }

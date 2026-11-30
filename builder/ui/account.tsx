@@ -98,7 +98,7 @@ export function AccountArea({
               </p>
               <a
                 href={localisedHref(lang, "builder")}
-                className="inline-flex min-h-[48px] items-center rounded-lg bg-accent px-5 text-base font-medium text-accent-foreground"
+                className="inline-flex min-h-[48px] items-center rounded-full bg-foreground px-5 text-base font-medium text-background"
               >
                 {copy.myAccount.start}
               </a>

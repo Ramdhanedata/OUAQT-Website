@@ -25,7 +25,7 @@ export function NotFoundMessage({ copy }: { copy: Record<Locale, Dictionary["not
       </h1>
       <p className="mt-4 max-w-sm text-muted-foreground">{text.body}</p>
       <div className="mt-8">
-        <Button href="/" variant="accent">
+        <Button href="/" variant="primary">
           {text.cta}
         </Button>
       </div>

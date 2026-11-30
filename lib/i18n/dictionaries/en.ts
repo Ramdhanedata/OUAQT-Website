@@ -129,9 +129,9 @@ export const en = {
         "For the trades Diwan does not cover yet, and for businesses that want us to do the work on site.",
     },
     eyebrow: "Pricing",
-    heading: "The software you build yourself, and the software we build for you.",
+    heading: "Clear prices for every OUAQT program.",
     intro:
-      "The first is built online, in a minute, and installed the same day. The second we build and install at your site. Either way the software runs on your own devices and needs no internet connection for daily work.",
+      "Diwan for shops, Mizan for sales management and accounting, and the systems we install at your site. Every price is shown here in ouguiyas, and Diwan and Mizan start with a free trial. All of them run on your own devices, with no internet needed for daily work.",
     freeVisit: "Before anything is agreed, our first visit to understand how you work is free.",
     scope: "These prices are the same for every ready-to-install OUAQT product.",
     launchScope:
@@ -240,6 +240,10 @@ export const en = {
           a: "Yes, at any time. We deduct the installation fee you already paid from the perpetual price, but not the licence years already paid.",
         },
       ],
+    },
+    mizanTrack: {
+      eyebrow: "Mizan",
+      heading: "Sales management and accounting, paid by the month",
     },
   },
 
@@ -575,6 +579,10 @@ export const en = {
         detail: "McKinsey.org's programme in problem solving, digital skills and leadership for early-career professionals.",
       },
     },
+    offerEyebrow: "What we do",
+    valuesEyebrow: "Our values",
+    youthEyebrow: "Social commitment",
+    whyEyebrow: "Why OUAQT",
   },
 
   packLabels: {
@@ -1007,6 +1015,13 @@ export const en = {
     ctaBody: "Tell us how you work today. We will tell you which software fits, or what we can build for you.",
     ctaPrimary: "See our products",
     ctaWhatsapp: "Write on WhatsApp",
+    stats: [
+      { value: "122", label: "systems in daily use" },
+      { value: "9", label: "trades ready to use in Diwan" },
+      { value: "3", label: "languages: Arabic, French, English" },
+      { value: "0", label: "internet connection needed day to day" },
+    ],
+    sectorsLabel: "Already in use in",
   },
   productsPage: {
     eyebrow: "Products",
@@ -1130,6 +1145,8 @@ export const en = {
     serialNote: "Keep it: it is used on another computer, to reinstall and to pay.",
     trialNote: "The free trial lasts {days} days from the first launch. At the end, Mizan offers the subscription to carry on: everything you entered stays there.",
     whatsappMessage: "Hello, I would like to activate Mizan.",
+    featuresEyebrow: "Features",
+    modesEyebrow: "Two modes",
   },
 };
 

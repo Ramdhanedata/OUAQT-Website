@@ -35,6 +35,9 @@ export const packPagesAr: PackPagesCopy = {
       wash: "برنامج مغسلة السيارات",
       general: "برنامج تسيير المحلات",
     },
+    doesEyebrow: "الوظائف",
+    previewEyebrow: "معاينة",
+    worriesEyebrow: "أسئلة",
   },
 
   pharmacy: {

@@ -35,6 +35,9 @@ export const packPagesFr: PackPagesCopy = {
       wash: "Logiciel de lavage auto",
       general: "Logiciel de gestion commerciale",
     },
+    doesEyebrow: "Fonctions",
+    previewEyebrow: "Aperçu",
+    worriesEyebrow: "Questions",
   },
 
   pharmacy: {

@@ -119,9 +119,9 @@ export const fr: Dictionary = {
         "Pour les métiers que Diwan ne couvre pas encore, et pour les entreprises qui veulent que nous venions faire le travail sur place.",
     },
     eyebrow: "Tarifs",
-    heading: "Le logiciel que vous créez vous-même, et celui que nous construisons.",
+    heading: "Des tarifs clairs pour chaque logiciel OUAQT.",
     intro:
-      "Le premier se crée en ligne, en une minute, et s'installe le jour même. Le second est construit et installé par nous, chez vous. Dans les deux cas le logiciel tourne sur vos propres appareils et n'a pas besoin d'internet pour le travail de tous les jours.",
+      "Diwan pour les commerces, Mizan pour la gestion commerciale et la comptabilité, et les systèmes que nous installons chez vous. Chaque prix est affiché ici en ouguiyas, et Diwan comme Mizan commencent par un essai gratuit. Tous tournent sur vos propres appareils, sans internet pour le travail de tous les jours.",
     freeVisit: "Avant tout engagement, notre première visite pour comprendre votre fonctionnement est gratuite.",
     scope:
       "Ces tarifs sont les mêmes pour tous les logiciels OUAQT prêts à installer.",
@@ -231,6 +231,10 @@ export const fr: Dictionary = {
           a: "Oui, à tout moment. Nous déduisons du prix de la licence perpétuelle les frais d'installation déjà payés, mais pas les années de licence déjà réglées.",
         },
       ],
+    },
+    mizanTrack: {
+      eyebrow: "Mizan",
+      heading: "La gestion commerciale et la comptabilité, au mois",
     },
   },
 
@@ -566,6 +570,10 @@ export const fr: Dictionary = {
         detail: "Le programme de McKinsey.org en résolution de problèmes, compétences numériques et leadership pour les jeunes professionnels.",
       },
     },
+    offerEyebrow: "Ce que nous faisons",
+    valuesEyebrow: "Nos valeurs",
+    youthEyebrow: "Engagement social",
+    whyEyebrow: "Pourquoi OUAQT",
   },
 
   /*
@@ -998,6 +1006,13 @@ export const fr: Dictionary = {
     ctaBody: "Dites-nous comment vous travaillez aujourd'hui. Nous vous dirons quel logiciel vous convient, ou ce que nous pouvons construire pour vous.",
     ctaPrimary: "Voir nos produits",
     ctaWhatsapp: "Écrire sur WhatsApp",
+    stats: [
+      { value: "122", label: "systèmes en service chaque jour" },
+      { value: "9", label: "métiers prêts à l'emploi dans Diwan" },
+      { value: "3", label: "langues : arabe, français, anglais" },
+      { value: "0", label: "connexion internet nécessaire au quotidien" },
+    ],
+    sectorsLabel: "Déjà en service dans",
   },
   productsPage: {
     eyebrow: "Produits",
@@ -1121,5 +1136,7 @@ export const fr: Dictionary = {
     serialNote: "Gardez-le : il sert sur un autre ordinateur, pour réinstaller et pour payer.",
     trialNote: "L'essai gratuit dure {days} jours à partir du premier lancement. À la fin, Mizan vous propose l'abonnement pour continuer : tout ce que vous avez saisi reste là.",
     whatsappMessage: "Bonjour, je souhaite activer Mizan.",
+    featuresEyebrow: "Fonctions",
+    modesEyebrow: "Deux modes",
   },
 };

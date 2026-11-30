@@ -38,7 +38,7 @@ export function Trades({
       <Container>
         <FadeIn className="max-w-2xl">
           <p className="eyebrow">{home.tradesEyebrow}</p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          <h2 className="section-title mt-4">
             {home.tradesHeading}
           </h2>
           <p className="mt-5 text-pretty text-lg leading-relaxed text-muted-foreground">{home.tradesBody}</p>
@@ -57,7 +57,7 @@ export function Trades({
             return (
               <li
                 key={pack}
-                className="flex flex-col rounded-2xl border border-border bg-surface p-4 transition-shadow duration-300 hover:shadow-card sm:rounded-3xl sm:p-6"
+                className="flex flex-col rounded-3xl border border-border bg-surface p-4 transition-shadow duration-300 hover:shadow-card sm:rounded-3xl sm:p-6"
               >
                 <div className="flex items-start justify-between gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-foreground text-background">

@@ -5,6 +5,8 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { ProductCards } from "@/components/products/product-card";
 import { breadcrumbData } from "@/lib/seo/breadcrumbs";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { CompanyCta } from "@/components/company/company-home";
+import { Why } from "@/components/home/why";
 import { getDictionary } from "@/lib/i18n";
 import { localeHref, type Locale } from "@/lib/i18n/config";
 import { alternatesFor } from "@/lib/i18n/metadata";
@@ -34,7 +36,7 @@ export default async function ProductsPage(props: Props) {
   return (
     <>
       <JsonLd data={breadcrumbData(params.lang, dict, [{ name: dict.nav.products, path: localeHref(params.lang, "/products") }])} />
-      <Section className="pb-10 pt-32 sm:pb-14 sm:pt-40">
+      <Section className="page-top pb-10 sm:pb-14">
         <Container>
           <FadeIn>
             <p className="eyebrow">{p.eyebrow}</p>
@@ -49,6 +51,13 @@ export default async function ProductsPage(props: Props) {
           <ProductCards dict={dict} lang={params.lang} />
         </Container>
       </Section>
+
+      <Why dict={dict} />
+      <CompanyCta
+        dict={dict}
+        lang={params.lang}
+        primary={{ href: localeHref(params.lang, "/contact"), label: dict.companyHome.secondary }}
+      />
     </>
   );
 }

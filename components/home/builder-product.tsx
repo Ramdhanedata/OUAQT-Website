@@ -38,7 +38,7 @@ export function BuilderProduct({
               <DiwanMark className="h-8 w-8" />
               {home.builderEyebrow}
             </p>
-            <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+            <h2 className="section-title mt-4">
               {home.builderHeading}
             </h2>
           </div>
@@ -82,7 +82,7 @@ export function BuilderProduct({
               </span>
               {home.demoEyebrow}
             </p>
-            <h3 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h3 className="section-title mt-4">
               {home.demoHeading}
             </h3>
             <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">{home.demoBody}</p>

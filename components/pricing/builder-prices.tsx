@@ -88,7 +88,7 @@ export function BuilderPrices({
           <p className="eyebrow">
             {b.eyebrow}
           </p>
-          <h2 className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="section-title mt-4 max-w-3xl">
             {b.heading}
           </h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
@@ -97,7 +97,7 @@ export function BuilderPrices({
         </FadeIn>
 
         <FadeIn>
-          <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-surface">
+          <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-surface">
             {note ? (
               <div className="border-b border-border px-6 py-5 sm:px-8">
                 <p className="text-sm leading-relaxed text-muted-foreground">{note}</p>
@@ -169,7 +169,7 @@ export function BuilderPrices({
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button
                   href={localisedHref(lang, "builder")}
-                  variant="accent"
+                  variant="primary"
                   className="justify-center"
                 >
                   {b.cta}

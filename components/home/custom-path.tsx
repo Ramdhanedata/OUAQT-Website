@@ -28,7 +28,7 @@ export function CustomPath({ dict, lang }: { dict: Dictionary; lang: Locale }) {
       <Container className="grid gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
         <FadeIn>
           <p className="eyebrow">{home.customEyebrow}</p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">{home.customHeading}</h2>
+          <h2 className="section-title mt-4">{home.customHeading}</h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{home.customBody}</p>
 
           <ol className="mt-10 space-y-5">

@@ -35,21 +35,21 @@ export function Faq({
           })),
         }}
       />
-      <Container>
-        <FadeIn className="max-w-2xl">
+      <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-16">
+        <FadeIn className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">
             {eyebrow}
           </p>
-          <h2 className="mt-6 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="section-title mt-4">
             {heading}
           </h2>
         </FadeIn>
 
-        <div className="mt-12 border-t border-border">
+        <div className="border-t border-border">
           {items.map((item, index) => (
             <FadeIn key={item.q} delay={Math.min(index, 4) * 0.05}>
               <details className="group border-b border-border">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-start marker:hidden [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-start justify-between gap-6 py-5 text-start marker:hidden [&::-webkit-details-marker]:hidden">
                   <span className="text-balance text-base font-medium tracking-tight text-foreground sm:text-lg">
                     {item.q}
                   </span>
@@ -59,7 +59,7 @@ export function Faq({
                     aria-hidden
                   />
                 </summary>
-                <p className="max-w-2xl pb-6 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                <p className="pb-6 text-sm leading-relaxed text-muted-foreground sm:text-base">
                   {item.a}
                 </p>
               </details>

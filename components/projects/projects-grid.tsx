@@ -42,7 +42,7 @@ export function ProjectsGrid({
             className={cn(
               "rounded-full border px-4 py-2 text-sm font-medium tracking-tight transition-colors",
               active === category
-                ? "border-accent bg-accent text-accent-foreground"
+                ? "border-foreground bg-foreground text-background"
                 : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"
             )}
           >

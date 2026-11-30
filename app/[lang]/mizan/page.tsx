@@ -77,12 +77,13 @@ export default async function MizanPage(props: Props) {
       <Section className="border-t border-border">
         <Container>
           <FadeIn>
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{m.featuresHeading}</h2>
+            <p className="eyebrow">{m.featuresEyebrow}</p>
+            <h2 className="section-title mt-4">{m.featuresHeading}</h2>
           </FadeIn>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {m.features.map((feature) => (
               <FadeIn key={feature.title}>
-                <div className="h-full rounded-2xl border border-border bg-card p-6">
+                <div className="h-full rounded-3xl border border-border bg-surface p-6">
                   <h3 className="text-lg font-semibold tracking-tight text-foreground">{feature.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{feature.body}</p>
                 </div>
@@ -90,13 +91,14 @@ export default async function MizanPage(props: Props) {
             ))}
           </div>
 
-          <FadeIn>
-            <h2 className="mt-16 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{m.modesHeading}</h2>
+          <FadeIn className="mt-20">
+            <p className="eyebrow">{m.modesEyebrow}</p>
+            <h2 className="mt-4 text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{m.modesHeading}</h2>
           </FadeIn>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5">
             {m.modes.map((mode) => (
               <FadeIn key={mode.title}>
-                <div className="h-full rounded-2xl border border-border bg-card p-6">
+                <div className="h-full rounded-3xl border border-border bg-surface p-6">
                   <h3 className="text-lg font-semibold tracking-tight text-foreground">{mode.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{mode.body}</p>
                 </div>
@@ -111,8 +113,8 @@ export default async function MizanPage(props: Props) {
       <Section id="telecharger" className="scroll-mt-24 border-t border-border">
         <Container>
           <div className="grid gap-6 lg:grid-cols-2">
-            <FadeIn>
-              <div className="h-full rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <FadeIn className="lg:sticky lg:top-28 lg:self-start">
+              <div className="rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
                 <h2 className="text-2xl font-semibold tracking-tight text-foreground">{m.priceHeading}</h2>
                 {prices ? (
                   <dl className="mt-6 space-y-4">
@@ -137,7 +139,7 @@ export default async function MizanPage(props: Props) {
             </FadeIn>
 
             <FadeIn>
-              <div className="h-full rounded-2xl border border-border bg-card p-6 sm:p-8">
+              <div className="h-full rounded-3xl border border-border bg-surface p-6 sm:p-8">
                 {anyFile ? (
                   <MizanAccountStart
                     copy={{ ...m, trialNote: m.trialNote.replace("{days}", String(settings?.trial_days ?? 14)) }}

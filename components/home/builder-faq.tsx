@@ -36,9 +36,9 @@ export function BuilderFaq({ dict }: { dict: Dictionary }) {
       />
 
       <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-16">
-        <div>
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">{home.faqEyebrow}</p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          <h2 className="section-title mt-4">
             {home.faqHeading}
           </h2>
         </div>

@@ -1,13 +1,13 @@
+import { CtaBand } from "@/components/ui/cta-band";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { FadeIn } from "@/components/motion/fade-in";
 import { Laptop } from "@/components/home/devices";
 import { MizanMark } from "@/components/product-logo";
 import { MizanShowcase } from "@/components/mizan/mizan-showcase";
-import { organization } from "@/lib/data/contact";
 import type { Dictionary } from "@/lib/i18n";
 import { localeHref, type Locale } from "@/lib/i18n/config";
-import { ArrowRight, Boxes, Check, Landmark, MessageCircle, Play, ShieldCheck, Wallet, WifiOff } from "lucide-react";
+import { ArrowRight, Boxes, Check, Landmark, Play, ShieldCheck, Wallet, WifiOff } from "lucide-react";
 import type { CSSProperties } from "react";
 
 /*
@@ -28,7 +28,7 @@ export function MizanHero({ dict, lang, hasDemo }: { dict: Dictionary; lang: Loc
         <div className="grid-fade absolute inset-0" />
         <div className="glow-gold absolute left-1/2 top-[60%] h-[40rem] w-[min(72rem,160vw)] -translate-x-1/2 opacity-70" />
       </div>
-      <Container className="pb-14 pt-32 text-center sm:pb-20 sm:pt-40">
+      <Container className="pb-14 pt-10 text-center sm:pb-16 sm:pt-16 lg:pt-20">
         <p className="hero-enter inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/80 py-1.5 pe-4 ps-1.5 text-sm text-foreground shadow-card backdrop-blur">
           <MizanMark className="h-6 w-6" />
           {m.eyebrow}
@@ -106,7 +106,7 @@ export function MizanStart({ dict }: { dict: Dictionary }) {
       <Container>
         <FadeIn className="max-w-3xl">
           <p className="eyebrow">{m.startEyebrow}</p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">{m.startHeading}</h2>
+          <h2 className="section-title mt-4">{m.startHeading}</h2>
         </FadeIn>
         <ol className="mt-12 grid gap-6 md:grid-cols-3">
           {m.startSteps.map((step, index) => (
@@ -139,7 +139,7 @@ export function MizanDemo({ dict, lang }: { dict: Dictionary; lang: Locale }) {
             <span className="h-2 w-2 rounded-full bg-app-success" aria-hidden />
             {m.demoEyebrow}
           </p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">{m.demoHeading}</h2>
+          <h2 className="section-title mt-4">{m.demoHeading}</h2>
           <p className="mt-5 text-pretty text-lg leading-relaxed text-muted-foreground">{m.demoBody}</p>
         </FadeIn>
         <div className="mx-auto mt-12 max-w-5xl">
@@ -163,29 +163,11 @@ export function MizanDemo({ dict, lang }: { dict: Dictionary; lang: Locale }) {
 export function MizanCta({ dict, lang }: { dict: Dictionary; lang: Locale }) {
   const m = dict.mizanPage;
   return (
-    <section className="py-16 sm:py-24">
-      <Container>
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-foreground px-6 py-16 text-center text-background sm:px-12 sm:py-20">
-          <div aria-hidden className="glow-gold absolute left-1/2 top-full -z-10 h-[34rem] w-[60rem] -translate-x-1/2 -translate-y-1/2 opacity-70" />
-          <h2 className="mx-auto max-w-3xl text-balance text-3xl font-semibold tracking-tight sm:text-5xl">{m.ctaHeading}</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-background/70">{m.ctaBody}</p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button href={`${localeHref(lang, "/mizan")}#telecharger`} variant="accent" className="min-h-[52px] px-7 text-base">
-              {m.download}
-              <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-            </Button>
-            <a
-              href={organization.whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-white/20 px-7 text-base font-medium text-background transition-colors hover:border-white/50"
-            >
-              <MessageCircle className="h-4 w-4" />
-              {m.ctaWhatsapp}
-            </a>
-          </div>
-        </div>
-      </Container>
-    </section>
+    <CtaBand
+      heading={m.ctaHeading}
+      body={m.ctaBody}
+      primary={{ href: `${localeHref(lang, "/mizan")}#telecharger`, label: m.download }}
+      whatsapp={m.ctaWhatsapp}
+    />
   );
 }

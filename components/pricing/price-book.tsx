@@ -47,7 +47,7 @@ export function PriceBook({ dict, lang }: { dict: Dictionary; lang: Locale }) {
     <Section className="pt-0 sm:pt-0">
       <Container>
         <FadeIn>
-          <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+          <div className="overflow-hidden rounded-3xl border border-border bg-surface">
             <div className="border-b border-border px-6 py-5 sm:px-8">
               <p className="text-sm font-medium text-foreground">{p.scope}</p>
               {launch ? (
@@ -111,7 +111,7 @@ export function PriceBook({ dict, lang }: { dict: Dictionary; lang: Locale }) {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <Button
                   href={localeHref(lang, "/contact")}
-                  variant="accent"
+                  variant="primary"
                   className="justify-center"
                 >
                   {p.contact}

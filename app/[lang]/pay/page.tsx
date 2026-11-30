@@ -35,12 +35,14 @@ export default async function PayPage(props: Props) {
   const params = await props.params;
   const copy = getBuilderCopy(params.lang);
   return (
-    <section className="py-12 sm:py-16" lang={params.lang}>
-      <Container className="max-w-2xl">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{copy.payBySerial.heading}</h1>
-        <p className="mt-3 text-base leading-relaxed text-muted-foreground">{copy.payBySerial.intro}</p>
-        <div className="mt-8 rounded-2xl border border-border bg-surface p-6 sm:p-8">
-          <PayBySerial copy={copy} lang={params.lang} />
+    <section className="page-top pb-20 sm:pb-28" lang={params.lang}>
+      <Container>
+        <div className="mx-auto max-w-2xl">
+          <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">{copy.payBySerial.heading}</h1>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{copy.payBySerial.intro}</p>
+          <div className="mt-10 rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
+            <PayBySerial copy={copy} lang={params.lang} />
+          </div>
         </div>
       </Container>
     </section>

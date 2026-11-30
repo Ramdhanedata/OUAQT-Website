@@ -189,7 +189,7 @@ export default async function RootLayout(props: Props) {
       className={`${sans.variable} ${serif.variable} ${arabic.variable}`}
     >
       <body
-        className={`${rtl ? "font-arabic" : "font-sans"} antialiased`}
+        className={`${rtl ? "font-arabic" : "font-sans"} flex min-h-screen flex-col antialiased`}
       >
         {/* Marks the page as scripted before anything paints, so the scroll
             reveals only hide content when JavaScript can bring it back. */}
@@ -214,7 +214,7 @@ export default async function RootLayout(props: Props) {
             mizan: { tagline: dict.productsPage.mizan.tagline, discover: dict.productsPage.mizan.discover, download: dict.productsPage.mizan.download },
           }}
         />
-        <main className="min-h-screen pt-16 sm:pt-20">
+        <main className="flex-1 pt-16 sm:pt-20">
           <PageTransition>{children}</PageTransition>
         </main>
         <Footer dict={dict} lang={lang} />
