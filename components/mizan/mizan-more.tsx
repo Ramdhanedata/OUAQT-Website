@@ -4,6 +4,8 @@ import { FadeIn } from "@/components/motion/fade-in";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { formatPrice, mizanExtraComputer } from "@/lib/data/pricing";
+import { mizanLengths } from "@/lib/data/products";
+import { perMonthOf } from "@/builder/payment/pricing";
 import type { Dictionary } from "@/lib/i18n";
 import { isRtl, localeHref, type Locale } from "@/lib/i18n/config";
 import { fill } from "@/lib/utils";
@@ -225,6 +227,10 @@ export function MizanPricing({
   const monthly = settings?.price_mizan_monthly_mru ?? null;
   const trialDays = settings?.mizan_trial_days ?? 3;
   const devices = settings?.mizan_max_devices ?? null;
+  /* Mizan's own lengths and prices (settings), never Diwan's. */
+  const longer = mizanLengths(settings).filter((one) => one.plan !== "monthly");
+  const lengthLabels = dict.pricingPage.builderTrack.lengths;
+  const perMonthLine = dict.pricingPage.builderTrack.monthly;
 
   const included = [
     fill(m.pricingTrial, { days: trialDays }),
@@ -232,7 +238,6 @@ export function MizanPricing({
     devices ? fill(m.pricingDevices, { devices, extra: formatPrice(mizanExtraComputer, lang) }) : null,
     m.pricingUsers,
     m.pricingPayment,
-    m.pricingLengths,
   ].filter((line): line is string => Boolean(line));
 
   return (
@@ -242,6 +247,14 @@ export function MizanPricing({
           <p className="eyebrow">{m.pricingEyebrow}</p>
           <h2 className="section-title mt-4">{m.pricingHeading}</h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{m.pricingBody}</p>
+          <ul className="mt-8 space-y-3">
+            {included.map((line) => (
+              <li key={line} className="flex items-start gap-3 text-base text-foreground">
+                <Check className="mt-0.5 h-5 w-5 shrink-0 text-app-gold-ink" />
+                {line}
+              </li>
+            ))}
+          </ul>
         </FadeIn>
 
         <FadeIn delay={0.08}>
@@ -262,21 +275,35 @@ export function MizanPricing({
               <p className="mt-4 text-2xl font-semibold tracking-tight text-foreground">{m.priceSoon}</p>
             )}
 
-            <ul className="mt-7 space-y-3 border-t border-border pt-7">
-              {included.map((line) => (
-                <li key={line} className="flex items-start gap-3 text-base text-foreground">
-                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-app-gold-ink" />
-                  {line}
-                </li>
-              ))}
-            </ul>
+            {longer.length ? (
+              <dl className="mt-7 divide-y divide-border border-y border-border">
+                {longer.map((one) => {
+                  const perMonth = perMonthOf(one.plan, one.amount);
+                  return (
+                    <div key={one.plan} className="flex items-baseline justify-between gap-6 py-4">
+                      <dt>
+                        <span className="block text-base font-medium text-foreground">{lengthLabels[one.plan].label}</span>
+                        {perMonth !== null && perMonth !== one.amount ? (
+                          <span className="mt-0.5 block text-sm text-muted-foreground">
+                            {fill(perMonthLine, { amount: formatPrice(toMajor(perMonth), lang) })}
+                          </span>
+                        ) : null}
+                      </dt>
+                      <dd className="shrink-0 text-lg font-semibold tracking-tight text-foreground">
+                        <bdi dir={dir}>{formatPrice(toMajor(one.amount), lang)}</bdi>
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            ) : null}
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               <Button href={`${localeHref(lang, "/mizan")}#telecharger`} variant="primary" className="min-h-[48px] justify-center text-base">
                 {m.download}
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </Button>
-              <Button href={localeHref(lang, "/pricing")} variant="outline" className="min-h-[48px] justify-center text-base">
+              <Button href={`${localeHref(lang, "/pricing")}#mizan`} variant="outline" className="min-h-[48px] justify-center text-base">
                 {m.pricingCta}
               </Button>
             </div>
