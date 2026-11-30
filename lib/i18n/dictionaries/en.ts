@@ -431,7 +431,7 @@ export const en = {
       },
       contact: {
         h: "Write to us",
-        b: "Any question about this policy, or about what we hold, to ouaqt.mrt@gmail.com.",
+        b: "Any question about this policy, or about what we hold, to contact@ouaqt.com.",
       },
     },
   },
