@@ -3,7 +3,15 @@
  * Edit here and both update.
  */
 export const organization = {
-  email: "ouaqt.mrt@gmail.com",
+  email: "contact@ouaqt.com",
+
+  /*
+   * Where FormSubmit delivers form messages when the server has no mailer
+   * (lib/formsubmit.ts). FormSubmit only delivers to an inbox that has been
+   * activated, and the Gmail one is. Switch this to contact@ouaqt.com once a
+   * test submission has been sent and the activation link clicked there.
+   */
+  formsInbox: "ouaqt.mrt@gmail.com",
 
   // Displayed as written; `whatsappUrl` strips the spaces and the plus so
   // wa.me accepts it (country code 222 + the local number).

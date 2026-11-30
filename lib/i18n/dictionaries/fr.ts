@@ -422,7 +422,7 @@ export const fr: Dictionary = {
       },
       contact: {
         h: "Nous écrire",
-        b: "Toute question sur cette politique, ou sur ce que nous détenons, à ouaqt.mrt@gmail.com.",
+        b: "Toute question sur cette politique, ou sur ce que nous détenons, à contact@ouaqt.com.",
       },
     },
   },
