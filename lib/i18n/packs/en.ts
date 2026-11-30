@@ -57,9 +57,9 @@ export const packPagesEn: PackPagesCopy = {
     previewBody:
       "These are the screens as they will come out at your place. The receipt carries your own name as soon as you type it.",
     worriesHeading: "What owners ask us",
-    closingHeading: "Start with your business name",
+    closingHeading: "Download the software for your business",
     closingBody:
-      "A minute is enough: you write its name, and your software is ready.",
+      "Pick your trade and download it. The first time it opens, you create your account and your shop inside it.",
     soonHeading: "This trade is not open yet",
     soonBody: "Leave your number and we will tell you the day it is.",
     pricing: "See the prices",
@@ -88,8 +88,8 @@ export const packPagesEn: PackPagesCopy = {
       "Pharmacy management software for Nouakchott and Mauritania: expiry dates, batch numbers, selling by box or by strip, customer credit. Works offline, free trial.",
     heading: "Your pharmacy's software, built around the way you work",
     intro:
-      "You write your pharmacy's name and you leave with the software that fits it: selling by the box or by the strip, expiry dates, batch numbers, and accounts for the customers who pay later. It installs on the counter PC and works with no internet.",
-    cta: "Build my pharmacy's software",
+      "You download the pharmacy software and you leave with everything that fits it: selling by the box or by the strip, expiry dates, batch numbers, and accounts for the customers who pay later. It installs on the counter PC and works with no internet.",
+    cta: "Download my pharmacy's software",
     does: [
       {
         title: "Sell by the box or by the strip",
@@ -147,7 +147,7 @@ export const packPagesEn: PackPagesCopy = {
     heading: "The till software for your restaurant",
     intro:
       "The tables in your room, orders that stay open while people eat, the ticket that goes to the kitchen, and the bill at the end. On the PC in the room, with no internet.",
-    cta: "Build my restaurant's software",
+    cta: "Download my restaurant's software",
     does: [
       {
         title: "Your room as it really is",
@@ -203,7 +203,7 @@ export const packPagesEn: PackPagesCopy = {
     heading: "Your bakery's software",
     intro:
       "What came out of the oven this morning, what was sold, what is left, and the orders your customers place ahead. On the shop PC, with no internet.",
-    cta: "Build my bakery's software",
+    cta: "Download my bakery's software",
     does: [
       {
         title: "The day's production",
@@ -259,7 +259,7 @@ export const packPagesEn: PackPagesCopy = {
     heading: "Stock management software for your warehouse",
     intro:
       "What comes in, what goes out, and what is left, location by location. Stock is never a number typed by hand: it comes from the movements. On your computer or phone, with no internet.",
-    cta: "Build my warehouse's software",
+    cta: "Download my warehouse's software",
     does: [
       {
         title: "Goods in and goods out",
@@ -314,7 +314,7 @@ export const packPagesEn: PackPagesCopy = {
     description: "POS software for shops and grocers in Nouakchott: sell by barcode or tiles, stock, customer credit, the evening count. Works offline, free trial.",
     heading: "Till software for your shop",
     intro: "You scan or tap the item, the customer pays, and the stock goes down by itself. Your regulars' credit and the evening count are in the same place. On your computer or phone, with no internet.",
-    cta: "Build my shop's software",
+    cta: "Download my shop's software",
     does: [
       {
         title: "Sell fast",
@@ -362,7 +362,7 @@ export const packPagesEn: PackPagesCopy = {
     description: "Hotel and guesthouse management software in Mauritania: the room board, bookings, check-in and check-out, extras on the bill. Works offline, free trial.",
     heading: "Management software for your hotel",
     intro: "Your rooms on one screen, free, occupied or to be cleaned. The booking, the arrival, the extras, and the bill at departure. On the front desk computer or your phone, with no internet.",
-    cta: "Build my hotel's software",
+    cta: "Download my hotel's software",
     does: [
       {
         title: "The room board",
@@ -410,7 +410,7 @@ export const packPagesEn: PackPagesCopy = {
     description: "Software for transport companies in Mauritania: departures, tickets by seat, parcels with their code, the passenger list. Works offline, free trial.",
     heading: "Software for your transport company",
     intro: "Today's departures, the seats sold, the parcels received and handed over. Every ticket and every parcel is paid and recorded. On the counter's computer or your phone, with no internet.",
-    cta: "Build my company's software",
+    cta: "Download my company's software",
     does: [
       {
         title: "Departures",
@@ -457,7 +457,7 @@ export const packPagesEn: PackPagesCopy = {
     description: "Car wash and upholstery cleaning software in Mauritania: cars in the queue, carpets left with you, the washers, advances, receipts and reports. Free trial.",
     heading: "The software for your wash",
     intro: "Cars, upholstery and carpets, or both: you choose. Every wash is noted, followed and paid, and you see what the day brought in. On your computer or your phone, with no internet.",
-    cta: "Build the software for my wash",
+    cta: "Download the software for my wash",
     does: [
       {
         title: "Cars, upholstery, or both",
@@ -505,7 +505,7 @@ export const packPagesEn: PackPagesCopy = {
     description: "Simple business software for any trade in Mauritania: sales, stock if you have any, expenses, and the day's and month's reports. Works offline, free trial.",
     heading: "Sales, stock and reports, for your business",
     intro: "A salon, a workshop, a service company, a small trader: you sell, you note your expenses, and you see what the day and the month brought in. You keep only what you use.",
-    cta: "Build my business's software",
+    cta: "Download my business's software",
     does: [
       {
         title: "Products and services",
@@ -535,7 +535,7 @@ export const packPagesEn: PackPagesCopy = {
     worries: [
       {
         question: "My business is on no list",
-        answer: "This is for it: you write its name, and you leave with software to sell, take payment and follow your customers.",
+        answer: "This is for it: you download Diwan, and you leave with software to sell, take payment and follow your customers.",
       },
       {
         question: "Do my figures go anywhere?",

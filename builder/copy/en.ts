@@ -2,7 +2,7 @@
 import type { BuilderCopy } from "./fr";
 
 export const en: BuilderCopy = {
-  nav: "Build my software",
+  nav: "Download Diwan",
 
   /* The page's title and description, for a search engine and a shared link. The page itself opens on the first step. */
   landing: {
