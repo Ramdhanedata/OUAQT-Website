@@ -425,7 +425,7 @@ export const ar: Dictionary = {
       },
       contact: {
         h: "راسلنا",
-        b: "أي سؤال عن هذه السياسة، أو عما نحتفظ به، إلى ouaqt.mrt@gmail.com.",
+        b: "أي سؤال عن هذه السياسة، أو عما نحتفظ به، إلى contact@ouaqt.com.",
       },
     },
   },

@@ -12,7 +12,7 @@ export const founder = {
 
   /*
    * Personal contact, shown only on the founder card in About.
-   * The company details (ouaqt.mrt@gmail.com, WhatsApp, the OUAQT LinkedIn
+   * The company details (contact@ouaqt.com, WhatsApp, the OUAQT LinkedIn
    * and Facebook pages) live in lib/data/contact.ts and are what the contact
    * page and footer use. These two are deliberately kept separate.
    */
