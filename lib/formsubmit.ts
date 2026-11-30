@@ -20,13 +20,14 @@ export async function sendViaFormSubmit(fields: Record<string, string>): Promise
         referrer: `${window.location.origin}/en/contact`,
         referrerPolicy: "no-referrer-when-downgrade",
         body: JSON.stringify({ _template: "table", _captcha: "false", _cc: organization.formCopy, ...fields }),
-        // Never leave the visitor on "Sending..." if FormSubmit hangs.
-        signal: AbortSignal.timeout(20_000),
       }
     );
     // FormSubmit answers 200 even when it refuses; the body says which.
-    const data = (await response.json().catch(() => null)) as { success?: string | boolean } | null;
-    return response.ok && String(data?.success) === "true";
+    const data = (await response.json().catch(() => null)) as { success?: string | boolean; message?: string } | null;
+    const ok = response.ok && String(data?.success) === "true";
+    // FormSubmit's own reason, for whoever opens the console after a failure.
+    if (!ok) console.warn("FormSubmit refused the form:", response.status, data?.message ?? data);
+    return ok;
   } catch {
     return false;
   }
