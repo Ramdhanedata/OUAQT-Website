@@ -91,7 +91,7 @@ export function PhoneApp({
           href={phoneAppLink(serial, testerPass)}
           className={
             lead
-              ? "flex min-h-[60px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-4 text-base font-semibold text-accent-foreground sm:text-lg"
+              ? "flex min-h-[60px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-foreground px-4 text-base font-semibold text-background sm:text-lg"
               : "inline-flex min-h-[52px] items-center gap-2 rounded-full bg-foreground px-6 text-base font-semibold text-background"
           }
         >

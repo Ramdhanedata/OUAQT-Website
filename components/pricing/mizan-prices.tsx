@@ -27,18 +27,18 @@ export function MizanPrices({ dict, lang, settings }: { dict: Dictionary; lang: 
   const money = (amount: number) => formatPrice(toMajor(amount), lang);
 
   return (
-    <Section className="pt-0 sm:pt-0">
+    <Section className="border-t border-border">
       <Container>
         <FadeIn>
           <p className="eyebrow">{m.eyebrow}</p>
-          <h2 className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="section-title mt-4 max-w-3xl">
             {monthly ? fill(m.heading, { monthly: money(monthly.amount) }) : m.headingNoPrice}
           </h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{m.intro}</p>
         </FadeIn>
 
         <FadeIn>
-          <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-surface">
+          <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-surface">
             <div className="border-b border-border px-6 py-5 sm:px-8">
               <p className="text-base font-medium tracking-tight text-foreground">{m.licence}</p>
               <p className="mt-1 text-sm text-muted-foreground">{m.note}</p>
@@ -78,7 +78,7 @@ export function MizanPrices({ dict, lang, settings }: { dict: Dictionary; lang: 
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.payment}</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Button href={`${localeHref(lang, "/mizan")}#telecharger`} variant="accent" className="justify-center">
+                <Button href={`${localeHref(lang, "/mizan")}#telecharger`} variant="primary" className="min-h-[48px] justify-center">
                   {m.cta}
                   <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                 </Button>

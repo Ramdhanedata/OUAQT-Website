@@ -3,10 +3,10 @@ import { Container } from "@/components/ui/container";
 import { FadeIn } from "@/components/motion/fade-in";
 import { DiwanMark, MizanMark } from "@/components/product-logo";
 import { ProductCards } from "@/components/products/product-card";
-import { organization } from "@/lib/data/contact";
+import { CtaBand, CtaBandLink } from "@/components/ui/cta-band";
 import type { Dictionary } from "@/lib/i18n";
 import { localeHref, type Locale } from "@/lib/i18n/config";
-import { ArrowRight, Check, MessageCircle } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import type { CSSProperties } from "react";
 
 /* Each line rises a moment after the one above (see .hero-enter in globals.css). */
@@ -28,7 +28,7 @@ export function CompanyHero({ dict, lang }: { dict: Dictionary; lang: Locale }) 
         <div className="glow-gold absolute left-1/2 top-[62%] h-[40rem] w-[min(72rem,160vw)] -translate-x-1/2 opacity-70" />
       </div>
 
-      <Container className="pb-20 pt-32 text-center sm:pb-28 sm:pt-44">
+      <Container className="pb-14 pt-10 text-center sm:pb-16 sm:pt-16 lg:pt-20">
         <p className="hero-enter inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/80 py-1.5 pe-4 ps-1.5 text-sm text-foreground shadow-card backdrop-blur">
           <span className="inline-flex items-center gap-1" aria-hidden>
             <DiwanMark className="h-6 w-6" />
@@ -67,7 +67,57 @@ export function CompanyHero({ dict, lang }: { dict: Dictionary; lang: Locale }) 
           ))}
         </ul>
       </Container>
+
+      <CompanyProof dict={dict} />
     </section>
+  );
+}
+
+/*
+ * What a visitor can check before trusting a young company: the systems
+ * already in use, the trades Diwan opens with, the languages, and a team in
+ * Nouakchott. The figures are the ones the site states on the projects and
+ * Diwan pages. Under them, the sectors those systems run in.
+ */
+function CompanyProof({ dict }: { dict: Dictionary }) {
+  const c = dict.companyHome;
+  const sectors = Object.values(dict.sectors);
+
+  return (
+    <Container className="pb-20 sm:pb-24">
+      <FadeIn>
+        <dl className="grid grid-cols-2 overflow-hidden rounded-3xl border border-border bg-surface/90 shadow-card backdrop-blur lg:grid-cols-4">
+          {c.stats.map((stat, index) => (
+            <div
+              key={stat.label}
+              className={[
+                "p-6 sm:p-7",
+                index % 2 === 1 ? "border-s border-border" : "",
+                index >= 2 ? "border-t border-border lg:border-t-0" : "",
+                index === 2 ? "lg:border-s" : "",
+              ].join(" ")}
+            >
+              <dt className="sr-only">{stat.label}</dt>
+              <dd>
+                <span className="block text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                  <bdi>{stat.value}</bdi>
+                </span>
+                <span className="mt-2 block text-sm leading-snug text-muted-foreground">{stat.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+          <span className="font-medium text-foreground">{c.sectorsLabel}</span>
+          {sectors.map((sector, index) => (
+            <span key={sector} className="inline-flex items-center gap-3">
+              {index > 0 ? <span aria-hidden className="h-1 w-1 rounded-full bg-accent" /> : null}
+              {sector}
+            </span>
+          ))}
+        </p>
+      </FadeIn>
+    </Container>
   );
 }
 
@@ -80,7 +130,7 @@ export function CompanyProducts({ dict, lang }: { dict: Dictionary; lang: Locale
       <Container>
         <FadeIn className="max-w-3xl">
           <p className="eyebrow">{c.productsEyebrow}</p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">{c.productsHeading}</h2>
+          <h2 className="section-title mt-4">{c.productsHeading}</h2>
           <p className="mt-5 text-pretty text-lg leading-relaxed text-muted-foreground">{c.productsBody}</p>
         </FadeIn>
         <div className="mt-12">
@@ -91,33 +141,29 @@ export function CompanyProducts({ dict, lang }: { dict: Dictionary; lang: Locale
   );
 }
 
-/* The last word, on the page's own background: see the products, or write to us. */
-export function CompanyCta({ dict, lang }: { dict: Dictionary; lang: Locale }) {
+/*
+ * The last word: the products, or a person. The dark closing panel every
+ * page ends on; the products page passes its own first button, since sending
+ * a visitor to the page he is on goes nowhere.
+ */
+export function CompanyCta({
+  dict,
+  lang,
+  primary,
+}: {
+  dict: Dictionary;
+  lang: Locale;
+  primary?: { href: string; label: string };
+}) {
   const c = dict.companyHome;
 
   return (
-    <section className="border-t border-border py-20 sm:py-28">
-      <Container className="text-center">
-        <FadeIn>
-          <h2 className="mx-auto max-w-3xl text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">{c.ctaHeading}</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">{c.ctaBody}</p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button href={localeHref(lang, "/products")} variant="primary" className="min-h-[52px] px-7 text-base">
-              {c.ctaPrimary}
-              <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-            </Button>
-            <a
-              href={organization.whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-border px-7 text-base font-medium text-foreground transition-colors hover:border-foreground"
-            >
-              <MessageCircle className="h-4 w-4" />
-              {c.ctaWhatsapp}
-            </a>
-          </div>
-        </FadeIn>
-      </Container>
-    </section>
+    <CtaBand
+      heading={c.ctaHeading}
+      body={c.ctaBody}
+      primary={primary ?? { href: localeHref(lang, "/products"), label: c.ctaPrimary }}
+      whatsapp={c.ctaWhatsapp}
+      footnote={primary ? undefined : <CtaBandLink href={localeHref(lang, "/contact")}>{c.secondary}</CtaBandLink>}
+    />
   );
 }

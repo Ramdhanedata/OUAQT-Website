@@ -377,7 +377,7 @@ export function SerialPanel({
           <a
             href={href}
             onClick={() => downloaded(target)}
-            className="flex min-h-[60px] w-full items-center justify-center gap-2 rounded-full bg-accent px-6 text-lg font-semibold text-accent-foreground"
+            className="flex min-h-[60px] w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 text-lg font-semibold text-background"
           >
             <Download className="h-5 w-5" />
             {target === "windows" ? copy.install.downloadWindows : copy.install.downloadMac}
@@ -500,7 +500,7 @@ function PhoneOrSoon({
                   registerDownload("windows");
                   onDownload?.();
                 }}
-                className="inline-flex min-h-[48px] items-center rounded-lg bg-accent px-5 text-base font-medium text-accent-foreground"
+                className="inline-flex min-h-[48px] items-center rounded-full bg-foreground px-5 text-base font-medium text-background"
               >
                 {copy.serial.windows}
               </a>

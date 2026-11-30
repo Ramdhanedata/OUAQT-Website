@@ -639,7 +639,7 @@ function Wizard({
                     type="button"
                     onClick={goNext}
                     disabled={issuing}
-                    className="flex h-[52px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 text-base font-semibold text-accent-foreground disabled:opacity-70"
+                    className="flex h-[52px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-foreground px-6 text-base font-semibold text-background disabled:opacity-70"
                   >
                     {nextLabel}
                     {issuing ? null : <ArrowRight className="h-4 w-4 rtl:rotate-180" />}

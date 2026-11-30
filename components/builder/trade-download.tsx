@@ -162,7 +162,7 @@ export function TradeDownload({
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
-        <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <div className="rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
           {onPhone ? (
             <>
               <p className="leading-relaxed text-muted-foreground">{w.phoneHint}</p>

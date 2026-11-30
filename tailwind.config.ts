@@ -21,12 +21,20 @@ const config: Config = {
         wizard: "900px",
       },
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-        muted: "var(--muted)",
-        "muted-foreground": "var(--muted-foreground)",
-        border: "var(--border)",
-        surface: "var(--surface)",
+        /*
+         * The same values as the CSS variables at the top of globals.css,
+         * written out here so Tailwind's /NN opacity modifier works on them.
+         * Pointed at var(--background) and friends, Tailwind had no way to
+         * apply an opacity, so bg-background/95, bg-surface/80 and the rest
+         * generated no CSS at all and the products menu under the top bar
+         * was see-through. Change a colour in both places.
+         */
+        background: "#f0eee6",
+        foreground: "#0a0a0a",
+        muted: "#f4f3ee",
+        "muted-foreground": "#6b6b68",
+        border: "#e0ddd3",
+        surface: "#faf9f5",
         accent: {
           DEFAULT: "#C9A961",
           foreground: "#0A0A0A",

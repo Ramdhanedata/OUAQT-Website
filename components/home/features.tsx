@@ -21,7 +21,7 @@ export function Features({ dict }: { dict: Dictionary }) {
       <Container>
         <FadeIn className="max-w-2xl">
           <p className="eyebrow">{home.featuresEyebrow}</p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          <h2 className="section-title mt-4">
             {home.featuresHeading}
           </h2>
         </FadeIn>

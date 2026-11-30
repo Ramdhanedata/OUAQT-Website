@@ -75,7 +75,7 @@ export function DeviceTour({ home, lang }: { home: TourCopy; lang: Locale }) {
       <Container>
         <FadeIn className="mx-auto max-w-3xl text-center">
           <p className="eyebrow">{home.tourEyebrow}</p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">{home.tourHeading}</h2>
+          <h2 className="section-title mt-4">{home.tourHeading}</h2>
           <p className="mx-auto mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">{home.tourBody}</p>
         </FadeIn>
 

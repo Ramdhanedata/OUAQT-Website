@@ -32,7 +32,7 @@ function ProductCard({
 }) {
   return (
     <FadeIn>
-      <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 sm:p-8">
+      <article className="flex h-full flex-col rounded-3xl border border-border bg-surface p-6 sm:p-8">
         <div className="flex items-center gap-4">
           {mark}
           <div>

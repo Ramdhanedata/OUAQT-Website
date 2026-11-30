@@ -34,7 +34,7 @@ export default async function ContactPage(props: Props) {
   const dict = getDictionary(params.lang);
 
   return (
-    <Section className="pt-32 sm:pt-40">
+    <Section className="page-top">
       <JsonLd data={breadcrumbData(params.lang, dict, [{ name: dict.nav.contact, path: localeHref(params.lang, "/contact") }])} />
       <Container>
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-5">

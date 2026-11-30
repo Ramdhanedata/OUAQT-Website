@@ -256,7 +256,7 @@ export function ContactForm({
 
       <Button
         type="submit"
-        variant="accent"
+        variant="primary"
         disabled={sending}
         className="w-full sm:w-auto"
       >

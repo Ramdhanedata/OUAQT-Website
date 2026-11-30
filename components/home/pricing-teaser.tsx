@@ -49,7 +49,7 @@ export function PricingTeaser({
       <Container className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
         <FadeIn>
           <p className="eyebrow">{home.pricingEyebrow}</p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          <h2 className="section-title mt-4">
             {home.pricingHeading}
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{home.pricingBody}</p>

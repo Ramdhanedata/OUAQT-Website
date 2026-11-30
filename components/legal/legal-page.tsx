@@ -30,7 +30,7 @@ export function LegalPage({
   sections: readonly LegalSection[];
 }) {
   return (
-    <Section>
+    <Section className="page-top">
       <Container className="max-w-2xl">
         <FadeIn>
           <p className="text-sm text-muted-foreground">
@@ -45,8 +45,8 @@ export function LegalPage({
         </FadeIn>
 
         <div className="mt-14 space-y-10 border-t border-border pt-10">
-          {sections.map((section) => (
-            <FadeIn key={section.h}>
+          {sections.map((section, index) => (
+            <FadeIn key={`${index}-${section.h}`}>
               <h2
                 className={
                   section.part

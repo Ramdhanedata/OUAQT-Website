@@ -16,9 +16,9 @@ export function Why({ dict }: { dict: Dictionary }) {
   return (
     <section className="border-t border-border py-20 sm:py-28">
       <Container className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-        <FadeIn>
+        <FadeIn className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">{home.whyEyebrow}</p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          <h2 className="section-title mt-4">
             {home.whyHeading}
           </h2>
         </FadeIn>
@@ -27,7 +27,7 @@ export function Why({ dict }: { dict: Dictionary }) {
           {home.why.map((item, index) => {
             const Icon = ICONS[index] ?? ShieldCheck;
             return (
-              <FadeIn key={item.title} delay={(index % 2) * 0.06} className="rounded-3xl border border-border bg-surface p-6">
+              <FadeIn key={item.title} delay={(index % 2) * 0.06} className="h-full rounded-3xl border border-border bg-surface p-6 sm:p-7">
                 <Icon className="h-5 w-5 text-app-gold-ink" strokeWidth={1.9} />
                 <dt className="mt-4 text-lg font-semibold tracking-tight text-foreground">{item.title}</dt>
                 <dd className="mt-2 text-base leading-relaxed text-muted-foreground">{item.body}</dd>

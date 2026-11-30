@@ -9,6 +9,7 @@ import { getDictionary } from "@/lib/i18n";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbData } from "@/lib/seo/breadcrumbs";
 import { localeHref, type Locale } from "@/lib/i18n/config";
+import { CtaBand } from "@/components/ui/cta-band";
 import { ArrowRight, Mail, MapPin } from "lucide-react";
 import { alternatesFor, siteUrl } from "@/lib/i18n/metadata";
 import type { Metadata } from "next";
@@ -25,7 +26,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   });
 }
 
-const h2 = "text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl";
+const h2 = "section-title";
 
 export default async function AboutPage(props: Props) {
   const params = await props.params;
@@ -90,14 +91,16 @@ export default async function AboutPage(props: Props) {
       <JsonLd data={founderData} />
 
       {/* Who we are. */}
-      <Section className="pt-32 sm:pt-40">
-        <Container>
-          <FadeIn className="max-w-3xl">
+      <Section className="page-top">
+        <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <FadeIn className="lg:col-span-7">
             <p className="eyebrow">{about.eyebrow}</p>
-            <h1 className="mt-6 text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+            <h1 className="mt-6 text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
               {about.heading}
             </h1>
-            <p className="mt-8 text-lg leading-relaxed text-muted-foreground">{about.intro1}</p>
+          </FadeIn>
+          <FadeIn delay={0.1} className="lg:col-span-5 lg:pt-12">
+            <p className="text-lg leading-relaxed text-muted-foreground">{about.intro1}</p>
             <p className="mt-6 leading-relaxed text-muted-foreground">{about.intro2}</p>
           </FadeIn>
         </Container>
@@ -107,21 +110,33 @@ export default async function AboutPage(props: Props) {
       <Section className="border-t border-border">
         <Container>
           <FadeIn>
-            <h2 className={`max-w-2xl ${h2}`}>{about.offerHeading}</h2>
+            <p className="eyebrow">{about.offerEyebrow}</p>
+            <h2 className={`mt-4 max-w-2xl ${h2}`}>{about.offerHeading}</h2>
           </FadeIn>
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {offer.map((item, index) => (
-              <FadeIn key={item.title} delay={(index % 2) * 0.08}>
-                <div className="h-full rounded-2xl border border-border p-6 sm:p-8">
-                  <h3 className="text-lg font-medium tracking-tight text-foreground">{item.title}</h3>
+          {/* The two products first and larger, then the three ways we work around them. */}
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+            {offer.slice(0, 2).map((item, index) => (
+              <FadeIn key={item.title} delay={index * 0.08}>
+                <div className="h-full rounded-3xl border border-border bg-surface p-6 sm:p-8">
+                  <h3 className="text-xl font-semibold tracking-tight text-foreground">{item.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{item.detail}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:mt-5 sm:grid-cols-3 sm:gap-5">
+            {offer.slice(2).map((item, index) => (
+              <FadeIn key={item.title} delay={index * 0.08}>
+                <div className="h-full rounded-3xl border border-border p-6">
+                  <h3 className="text-lg font-medium tracking-tight text-foreground">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">{item.detail}</p>
                 </div>
               </FadeIn>
             ))}
           </div>
           <FadeIn delay={0.2}>
             <div className="mt-10">
-              <Button href={localeHref(lang, "/products")} variant="accent">
+              <Button href={localeHref(lang, "/products")} variant="primary">
                 {dict.nav.productsButton}
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </Button>
@@ -135,7 +150,7 @@ export default async function AboutPage(props: Props) {
         <Container>
           <FadeIn className="max-w-3xl">
             <p className="eyebrow">{about.missionEyebrow}</p>
-            <h2 className={`mt-6 ${h2}`}>{about.missionHeading}</h2>
+            <h2 className={`mt-4 ${h2}`}>{about.missionHeading}</h2>
             <p className="mt-8 text-lg leading-relaxed text-muted-foreground">{about.missionBody1}</p>
             <p className="mt-6 leading-relaxed text-muted-foreground">{about.missionBody2}</p>
           </FadeIn>
@@ -160,7 +175,8 @@ export default async function AboutPage(props: Props) {
       <Section className="border-t border-border">
         <Container>
           <FadeIn>
-            <h2 className={`max-w-2xl ${h2}`}>{about.valuesHeading}</h2>
+            <p className="eyebrow">{about.valuesEyebrow}</p>
+            <h2 className={`mt-4 max-w-2xl ${h2}`}>{about.valuesHeading}</h2>
           </FadeIn>
           <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {values.map((item, index) => (
@@ -179,14 +195,19 @@ export default async function AboutPage(props: Props) {
       {/* Young people and entrepreneurs. */}
       <Section className="border-t border-border">
         <Container>
-          <FadeIn className="max-w-3xl">
-            <h2 className={h2}>{about.youthHeading}</h2>
-            <p className="mt-8 leading-relaxed text-muted-foreground">{about.youthBody1}</p>
-            <p className="mt-6 rounded-2xl border border-accent/40 bg-accent/5 p-6 leading-relaxed text-foreground">
-              {about.youthFree}
-            </p>
-            <p className="mt-6 leading-relaxed text-muted-foreground">{about.youthBody2}</p>
-          </FadeIn>
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <FadeIn>
+              <p className="eyebrow">{about.youthEyebrow}</p>
+              <h2 className={`mt-4 ${h2}`}>{about.youthHeading}</h2>
+              <p className="mt-8 leading-relaxed text-muted-foreground">{about.youthBody1}</p>
+              <p className="mt-6 leading-relaxed text-muted-foreground">{about.youthBody2}</p>
+            </FadeIn>
+            <FadeIn delay={0.1} className="lg:self-center">
+              <p className="rounded-3xl border border-accent/40 bg-accent/10 p-8 text-lg leading-relaxed text-foreground sm:p-10">
+                {about.youthFree}
+              </p>
+            </FadeIn>
+          </div>
         </Container>
       </Section>
 
@@ -194,7 +215,8 @@ export default async function AboutPage(props: Props) {
       <Section className="border-t border-border">
         <Container>
           <FadeIn>
-            <h2 className={`max-w-2xl ${h2}`}>{about.whyHeading}</h2>
+            <p className="eyebrow">{about.whyEyebrow}</p>
+            <h2 className={`mt-4 max-w-2xl ${h2}`}>{about.whyHeading}</h2>
           </FadeIn>
           <ul className="mt-12 divide-y divide-border border-y border-border">
             {why.map((item) => (
@@ -204,18 +226,6 @@ export default async function AboutPage(props: Props) {
               </li>
             ))}
           </ul>
-          <FadeIn className="mt-16 max-w-2xl">
-            <h2 className="text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-              {about.ctaHeading}
-            </h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">{about.ctaBody}</p>
-            <div className="mt-8">
-              <Button href={localeHref(lang, "/contact")} variant="accent">
-                {about.ctaButton}
-                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-              </Button>
-            </div>
-          </FadeIn>
         </Container>
       </Section>
 
@@ -225,7 +235,7 @@ export default async function AboutPage(props: Props) {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-16">
             <FadeIn>
               <p className="eyebrow">{about.founderEyebrow}</p>
-              <h2 className="mt-6 text-balance text-3xl font-semibold tracking-tight text-foreground">
+              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-foreground">
                 {dict.common.founderName}
               </h2>
               <p className="mt-2 text-accent">{about.founderRole}</p>
@@ -280,6 +290,13 @@ export default async function AboutPage(props: Props) {
           </div>
         </Container>
       </Section>
+
+      <CtaBand
+        heading={about.ctaHeading}
+        body={about.ctaBody}
+        primary={{ href: localeHref(lang, "/contact"), label: about.ctaButton }}
+        whatsapp={dict.companyHome.ctaWhatsapp}
+      />
     </>
   );
 }

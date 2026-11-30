@@ -26,6 +26,9 @@ export type PackPageCopy = {
 export type PackPagesCopy = {
   common: {
     doesHeading: string;
+    doesEyebrow: string;
+    previewEyebrow: string;
+    worriesEyebrow: string;
     previewHeading: string;
     previewBody: string;
     worriesHeading: string;
@@ -74,6 +77,9 @@ export const packPagesEn: PackPagesCopy = {
       wash: "Car wash software",
       general: "Small business software",
     },
+    doesEyebrow: "Features",
+    previewEyebrow: "Preview",
+    worriesEyebrow: "Questions",
   },
 
   pharmacy: {

@@ -42,7 +42,7 @@ export function StickyCta({ href, label }: { href: string; label: string }) {
       )}
     >
       <Container className="pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3">
-        <Button href={href} variant="accent" tabIndex={show ? 0 : -1} className="min-h-[52px] w-full text-base font-semibold">
+        <Button href={href} variant="primary" tabIndex={show ? 0 : -1} className="min-h-[52px] w-full text-base font-semibold">
           {label}
           <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
         </Button>

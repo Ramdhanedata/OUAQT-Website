@@ -5,7 +5,8 @@
 /*
   TODO(customize): This is the single source of truth for OUAQT's color system.
   Flip --background / --foreground to change the "quiet luxury" base palette,
-  or edit the `accent` color in tailwind.config.ts to rebrand.
+  or edit the `accent` color in tailwind.config.ts to rebrand. The same
+  six values are written out in tailwind.config.ts too: change both.
 */
 :root {
   /*
@@ -71,6 +72,29 @@ body {
   /* A label above a section heading: small, quiet, in the gold that reads on ivory. */
   .eyebrow {
     @apply inline-flex items-center gap-2 text-sm font-medium text-app-gold-ink;
+  }
+
+  /*
+   * One heading size for every section on every page, so a section reads at
+   * the same weight on the home page, a product page or the about page.
+   */
+  .section-title {
+    @apply text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-[2.75rem];
+  }
+
+  /* The first block under the navigation bar on an inner page. */
+  .page-top {
+    @apply pt-14 sm:pt-20;
+  }
+
+  /* The same faint grid as the hero, in light lines, inside the dark closing panel. */
+  .cta-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 60% 70% at 50% 0%, #000 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 0%, #000 20%, transparent 80%);
   }
 
   /* A soft warm light behind the device pictures. */

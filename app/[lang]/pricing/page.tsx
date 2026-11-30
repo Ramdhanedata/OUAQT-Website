@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbData } from "@/lib/seo/breadcrumbs";
 import { PriceBook } from "@/components/pricing/price-book";
 import { Bespoke } from "@/components/pricing/bespoke";
-import { Perpetual } from "@/components/pricing/perpetual";
+import { CompanyCta } from "@/components/company/company-home";
 import { Coverage } from "@/components/pricing/coverage";
 import { BuilderPrices } from "@/components/pricing/builder-prices";
 import { MizanPrices } from "@/components/pricing/mizan-prices";
@@ -51,7 +51,7 @@ export default async function PricingPage(props: Props) {
   return (
     <>
       <JsonLd data={breadcrumbData(params.lang, dict, [{ name: dict.nav.pricing, path: localeHref(params.lang, "/pricing") }])} />
-      <Section className="pb-12 pt-32 sm:pb-16 sm:pt-40">
+      <Section className="page-top pb-12 sm:pb-16">
         <Container>
           <FadeIn>
             <p className="eyebrow">
@@ -76,13 +76,13 @@ export default async function PricingPage(props: Props) {
 
       <MizanPrices dict={dict} lang={params.lang} settings={settings} />
 
-      <Section className="pb-0 sm:pb-0">
+      <Section className="border-t border-border pb-0 sm:pb-0">
         <Container>
           <FadeIn>
             <p className="eyebrow">
               {p.customTrack.eyebrow}
             </p>
-            <h2 className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="section-title mt-4 max-w-3xl">
               {p.customTrack.heading}
             </h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
@@ -97,7 +97,6 @@ export default async function PricingPage(props: Props) {
 
       <PriceBook dict={dict} lang={params.lang} />
       <Bespoke dict={dict} lang={params.lang} />
-      <Perpetual dict={dict} lang={params.lang} />
       <Coverage dict={dict} lang={params.lang} />
       <Faq
         eyebrow={p.faq.eyebrow}
@@ -107,6 +106,7 @@ export default async function PricingPage(props: Props) {
           a: fill(item.a, terms),
         }))}
       />
+      <CompanyCta dict={dict} lang={params.lang} />
     </>
   );
 }

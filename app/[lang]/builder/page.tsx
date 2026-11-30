@@ -77,7 +77,7 @@ export default async function BuilderPage(props: Props) {
       * download; the shop's details, the phone and the password are asked by
       * Diwan itself on first start (/api/builder/register).
       */}
-    <Section className="pb-16 pt-32 sm:pt-40">
+    <Section className="page-top pb-20 sm:pb-28">
       <Container>
         <TradeDownload
           lang={params.lang}

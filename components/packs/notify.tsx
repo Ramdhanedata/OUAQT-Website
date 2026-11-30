@@ -90,7 +90,7 @@ export function Notify({
 
       <Button
         type="button"
-        variant="accent"
+        variant="primary"
         className="min-h-[48px] text-base"
         disabled={!ready || state === "sending"}
         onClick={() => void send()}
