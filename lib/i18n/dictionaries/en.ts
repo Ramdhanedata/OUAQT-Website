@@ -22,7 +22,7 @@ export const en = {
       "What OUAQT does with personal information, on this website and inside the systems we build.",
     pricingTitle: "Business and POS software pricing in Mauritania | OUAQT",
     pricingDescription:
-      "OUAQT till and management software prices in ouguiya (MRU): by the month, the quarter or the year, after the free trial. And what custom projects cost.",
+      "Prices for Diwan (till and management) and Mizan (invoicing and accounting) in ouguiya (MRU): by the month, for 2, 3 or 6 months or by the year, after the free trial. And what custom projects cost.",
     productsTitle: "Diwan and Mizan, OUAQT's software | OUAQT",
     productsDescription: "Diwan sets up the till and management software of your trade in minutes. Mizan keeps a company's books, from the quote to the balance sheet. Both work offline.",
     mizanTitle: "Mizan, management and accounting software for companies in Mauritania | OUAQT",
@@ -91,7 +91,7 @@ export const en = {
       eyebrow: "Diwan",
       heading: "You build it yourself, you install it the same day",
       intro:
-        "You choose your business, you write its name, you download your software and you install it on the shop PC. Nobody travels to you, so there is no installation fee to pay: the licence alone is enough.",
+        "You choose your business, download your software and create your account inside it the first time it opens. It installs on the shop PC or opens on your phone. Nobody travels to you, so there is no installation fee to pay: the licence alone is enough.",
       soon: "Price coming soon",
       trial: "Free trial of {days} days before you pay anything.",
       devices: "{devices} devices included, computer or phone: for example the shop computer and your phone. Each works without internet, and what is entered on one appears on the other.",
@@ -122,6 +122,18 @@ export const en = {
         cadence: "Paid once",
       },
     },
+    mizanTrack: {
+      eyebrow: "Mizan",
+      heading: "Your company's accounting, from {monthly} a month",
+      intro:
+        "Download Mizan from ouaqt.com/mizan. The first time it opens, you create the company's account inside Mizan and the free trial starts. No activation fee.",
+      headingNoPrice: "Your company's accounting",
+      trial: "A {days}-day free trial, then the subscription you choose.",
+      devices: "One price for the whole company, with up to {devices} computers sharing the same books.",
+      licence: "Subscription",
+      note: "One month, two, three, six or a year: pick the length and the price follows.",
+      cta: "See and download Mizan",
+    },
     customTrack: {
       eyebrow: "Bespoke project",
       heading: "Or we come and install it, and build what is missing",
@@ -129,9 +141,9 @@ export const en = {
         "For the trades Diwan does not cover yet, and for businesses that want us to do the work on site.",
     },
     eyebrow: "Pricing",
-    heading: "The software you build yourself, and the software we build for you.",
+    heading: "Diwan for shops, Mizan for accounting, and custom work.",
     intro:
-      "The first is built online, in a minute, and installed the same day. The second we build and install at your site. Either way the software runs on your own devices and needs no internet connection for daily work.",
+      "Diwan and Mizan are downloaded and installed the same day, with a free trial. Custom software we build and install at your site. Either way the software runs on your own devices and needs no internet connection for daily work.",
     freeVisit: "Before anything is agreed, our first visit to understand how you work is free.",
     scope: "These prices are the same for every ready-to-install OUAQT product.",
     launchScope:
@@ -1014,7 +1026,7 @@ export const en = {
     intro: "Diwan sets up the software of your trade in a few minutes. Mizan keeps the books of a company, from the quote to the balance sheet. Both run on your own computers, even without internet.",
     diwan: {
       tagline: "For shops and small businesses",
-      body: "Pharmacy, restaurant, bakery, shop, hotel, transport or stock. Choose your trade, answer a few questions and download your software with your name and your products already in it.",
+      body: "Pharmacy, restaurant, bakery, shop, hotel, transport or stock. Choose your trade and download your software. The first time it opens, you create your account and your shop inside it, with its name and logo.",
       discover: "Discover Diwan",
       download: "Download Diwan",
     },

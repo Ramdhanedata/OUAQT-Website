@@ -11,7 +11,9 @@ import { join } from "node:path";
 import { fill } from "@/lib/utils";
 import { getPublicSettings } from "@/builder/db/settings";
 import { organization } from "@/lib/data/contact";
-import { mizanDownloads, mizanPrices } from "@/lib/data/products";
+import { mizanDownloads, mizanLengths, mizanPrices } from "@/lib/data/products";
+import { formatPrice } from "@/lib/data/pricing";
+import { toMajor } from "@/app-ui/money";
 import { breadcrumbData } from "@/lib/seo/breadcrumbs";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { getDictionary } from "@/lib/i18n";
@@ -35,9 +37,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
  * Mizan's own page: what it does, what it costs, and where to download it.
  *
  * A company downloads Mizan here and makes its account in Mizan itself on
- * first launch (2026-11-30): the company's name, a phone and a password. When the trial ends the software asks for the
- * subscription: the first payment is the activation, which includes the
- * first month, then the month or a longer length (0042, 0044). Paid by
+ * first launch (2026-11-30): the company's name, a phone and a password.
+ * A free trial, then the month or a longer length, with no activation fee
+ * (0046). Paid by
  * Bankily or another app on /payer, like Diwan. The WhatsApp button is for
  * questions. An installer address that is still empty shows "coming soon" in place of
  * its button, never a link that leads nowhere. There are three installers,
@@ -50,6 +52,8 @@ export default async function MizanPage(props: Props) {
   const m = dict.mizanPage;
   const settings = await getPublicSettings();
   const prices = mizanPrices(settings, params.lang);
+  const lengths = mizanLengths(settings);
+  const lengthLabels = dict.pricingPage.builderTrack.lengths;
   const files = mizanDownloads(settings);
   const anyFile = Boolean(files.windows || files.macApple || files.macIntel);
   const whatsappBase = settings?.support_whatsapp ? `https://wa.me/${settings.support_whatsapp.replace(/\D/g, "")}` : organization.whatsappUrl;
@@ -121,12 +125,17 @@ export default async function MizanPage(props: Props) {
                         <bdi dir={dir}>{prices.trial}</bdi>
                       </dd>
                     </div>
-                    <div className="flex items-baseline justify-between gap-4">
-                      <dt className="text-muted-foreground">{m.monthly}</dt>
-                      <dd className="text-2xl font-semibold text-foreground">
-                        <bdi dir={dir}>{prices.monthly}</bdi>
-                      </dd>
-                    </div>
+                    {lengths.map((one, index) => (
+                      <div
+                        key={one.plan}
+                        className={`flex items-baseline justify-between gap-4${index < lengths.length - 1 ? " border-b border-border pb-4" : ""}`}
+                      >
+                        <dt className="text-muted-foreground">{lengthLabels[one.plan].label}</dt>
+                        <dd className={`${one.plan === "monthly" ? "text-2xl" : "text-xl"} font-semibold text-foreground`}>
+                          <bdi dir={dir}>{formatPrice(toMajor(one.amount), params.lang)}</bdi>
+                        </dd>
+                      </div>
+                    ))}
                   </dl>
                 ) : (
                   <p className="mt-6 text-muted-foreground">{m.priceSoon}</p>
