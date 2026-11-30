@@ -39,7 +39,7 @@ const WORDS = {
     soonWhatsapp: "Ce métier arrive bientôt. Écrivez-nous sur WhatsApp et nous vous préviendrons.",
   },
   ar: {
-    title: "نزّل ديوان لمحلّك",
+    title: "تنزيل ديوان لمحلّك",
     intro: "اختر نشاطك: يُنزَّل البرنامج المناسب له فورا. تنشئ حسابك داخل ديوان عند أول تشغيل.",
     ready: "ديوان لـ",
     afterTitle: "بعد ذلك",

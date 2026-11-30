@@ -2,7 +2,7 @@
 import type { BuilderCopy } from "./fr";
 
 export const ar: BuilderCopy = {
-  nav: "نزِل ديوان",
+  nav: "تنزيل ديوان",
 
   /* The page's title and description, for a search engine and a shared link. The page itself opens on the first step. */
   landing: {
