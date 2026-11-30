@@ -122,7 +122,9 @@ export const fr: Dictionary = {
       devices: "Un seul prix pour toute l'entreprise, jusqu'à {devices} ordinateurs qui partagent les mêmes comptes. Chaque ordinateur en plus se paie {extra} par mois.",
       licence: "Abonnement",
       note: "Un mois, deux, trois, six ou un an : choisissez la durée, le prix suit.",
-      cta: "Découvrir et télécharger Mizan",
+      cta: "Télécharger Mizan",
+      extraComputer: "Ordinateur supplémentaire",
+      extraComputerCadence: "Par mois, au-delà des ordinateurs inclus",
     },
     customTrack: {
       eyebrow: "Projet sur mesure",
