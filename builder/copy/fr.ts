@@ -431,7 +431,7 @@ export const fr = {
   },
 
   link: {
-    unknown: "Ce lien ne mène à aucun logiciel. Créez le vôtre en une minute, ou écrivez-nous sur WhatsApp.",
+    unknown: "Ce lien ne mène à aucun logiciel. Téléchargez le vôtre depuis la page Diwan, ou écrivez-nous sur WhatsApp.",
     expired: "Ce lien n'a pas servi depuis trente jours et a expiré. Créez à nouveau votre logiciel, ou écrivez-nous sur WhatsApp.",
   },
 

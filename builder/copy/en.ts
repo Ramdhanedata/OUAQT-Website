@@ -414,7 +414,7 @@ export const en: BuilderCopy = {
   },
 
   link: {
-    unknown: "This link leads to no software. Build yours in a minute, or write to us on WhatsApp.",
+    unknown: "This link leads to no software. Download yours from the Diwan page, or write to us on WhatsApp.",
     expired: "This link has not been used for thirty days and has expired. Build your software again, or write to us on WhatsApp.",
   },
 

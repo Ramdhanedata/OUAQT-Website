@@ -21,10 +21,13 @@ export function ProjectCard({
   project,
   dict,
   lang,
+  priority = false,
 }: {
   project: Project;
   dict: Pick<Dictionary, "projects" | "projectDetail" | "sectors">;
   lang: Locale;
+  /** The first card's picture is the page's largest one: load it first. */
+  priority?: boolean;
 }) {
   const copy = dict.projects[project.slug];
 
@@ -42,6 +45,7 @@ export function ProjectCard({
               src={project.coverImage}
               alt={`${copy.title} ${dict.projectDetail.screenshotAlt}`}
               fill
+              priority={priority}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
