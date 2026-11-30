@@ -20,6 +20,8 @@ export async function sendViaFormSubmit(fields: Record<string, string>): Promise
         referrer: `${window.location.origin}/en/contact`,
         referrerPolicy: "no-referrer-when-downgrade",
         body: JSON.stringify({ _template: "table", _captcha: "false", _cc: organization.formCopy, ...fields }),
+        // Never leave the visitor on "Sending..." if FormSubmit hangs.
+        signal: AbortSignal.timeout(20_000),
       }
     );
     // FormSubmit answers 200 even when it refuses; the body says which.

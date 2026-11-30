@@ -99,7 +99,7 @@ export default async function ContactPage(props: Props) {
           </FadeIn>
 
           <FadeIn delay={0.1} className="lg:col-span-3">
-            <ContactForm dict={{ common: dict.common, contact: dict.contact }} lang={params.lang} />
+            <ContactForm dict={{ common: dict.common, contact: dict.contact }} lang={params.lang} serverMailer={Boolean(process.env.RESEND_API_KEY)} />
           </FadeIn>
         </div>
       </Container>

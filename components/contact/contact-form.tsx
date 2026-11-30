@@ -7,8 +7,9 @@ import type { Locale } from "@/lib/i18n/config";
 import { parseContact } from "@/lib/contact-channel";
 import { organization } from "@/lib/data/contact";
 import { sendViaFormSubmit } from "@/lib/formsubmit";
-import { CheckCircle2 } from "lucide-react";
-import { FormEvent, useState } from "react";
+import { CheckCircle2, Loader2 } from "lucide-react";
+import { FormEvent, useEffect, useState } from "react";
+import { preconnect } from "react-dom";
 
 type FormState = {
   name: string;
@@ -60,9 +61,17 @@ function validate(values: FormState, dict: Pick<Dictionary, "contact">): Errors 
 export function ContactForm({
   dict,
   lang,
+  serverMailer,
 }: {
   dict: Pick<Dictionary, "common" | "contact">;
   lang: Locale;
+  /*
+   * Whether the server can send mail itself (RESEND_API_KEY set). Without
+   * it the form goes straight to FormSubmit from the browser, instead of
+   * first waking a server function only to be told to do exactly that:
+   * that detour was most of the wait after "Send".
+   */
+  serverMailer: boolean;
 }) {
   const [values, setValues] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<Errors>({});
@@ -72,6 +81,11 @@ export function ContactForm({
   // Honeypot. Hidden from people, filled in by bots.
   const [company, setCompany] = useState("");
   const f = dict.contact.form;
+
+  /* Open the connection to FormSubmit while the visitor is still typing. */
+  useEffect(() => {
+    if (!serverMailer) preconnect("https://formsubmit.co");
+  }, [serverMailer]);
 
   function handleChange(field: keyof FormState, value: string) {
     setValues((prev) => ({ ...prev, [field]: value }));
@@ -92,6 +106,15 @@ export function ContactForm({
 
     setStatus("sending");
     try {
+      if (!serverMailer) {
+        // A bot filled the hidden field: look successful, send nothing.
+        if (!company && !(await sendViaFormSubmit(formSubmitFields(values, lang)))) {
+          throw new Error("formsubmit");
+        }
+        setStatus("sent");
+        setValues(initialState);
+        return;
+      }
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -118,7 +141,7 @@ export function ContactForm({
 
   if (status === "sent") {
     return (
-      <div className="flex flex-col items-start gap-3 rounded-2xl border border-border p-8">
+      <div role="status" className="flex animate-fade-up flex-col items-start gap-3 rounded-3xl border border-border bg-surface p-8 shadow-card">
         <CheckCircle2 className="h-6 w-6 text-accent" />
         <h3 className="text-lg font-medium tracking-tight text-foreground">
           {f.successTitle}
@@ -260,6 +283,7 @@ export function ContactForm({
         disabled={sending}
         className="w-full sm:w-auto"
       >
+        {sending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
         {sending ? f.sending : f.submit}
       </Button>
     </form>
