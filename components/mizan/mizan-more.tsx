@@ -127,9 +127,6 @@ export function MizanFlow({ dict }: { dict: Dictionary }) {
                     <span className="text-sm font-medium tabular-nums text-app-gold-ink">{String(index + 1).padStart(2, "0")}</span>
                   </div>
                   <h3 className="mt-5 text-lg font-semibold tracking-tight text-foreground">{step.title}</h3>
-                  <p className="mt-2 inline-flex w-fit rounded-lg border border-border bg-background px-2.5 py-1 font-mono text-xs text-foreground" dir="ltr">
-                    {step.doc}
-                  </p>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">{step.body}</p>
                 </li>
               </FadeIn>
