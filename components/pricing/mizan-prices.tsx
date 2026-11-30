@@ -5,7 +5,7 @@ import { FadeIn } from "@/components/motion/fade-in";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import { formatPrice } from "@/lib/data/pricing";
+import { formatPrice, mizanExtraComputer } from "@/lib/data/pricing";
 import { mizanLengths } from "@/lib/data/products";
 import type { Dictionary } from "@/lib/i18n";
 import { localeHref, type Locale } from "@/lib/i18n/config";
@@ -74,7 +74,7 @@ export function MizanPrices({ dict, lang, settings }: { dict: Dictionary; lang: 
                 {fill(m.trial, { days: settings?.mizan_trial_days ?? 3 })}
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {fill(m.devices, { devices: settings?.mizan_max_devices ?? 5 })}
+                {fill(m.devices, { devices: settings?.mizan_max_devices ?? 5, extra: formatPrice(mizanExtraComputer, lang) })}
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.payment}</p>
               <div className="mt-6 flex flex-wrap gap-3">

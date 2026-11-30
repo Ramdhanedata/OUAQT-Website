@@ -3,7 +3,7 @@ import type { PublicSettings } from "@/builder/db/settings";
 import { FadeIn } from "@/components/motion/fade-in";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { formatPrice } from "@/lib/data/pricing";
+import { formatPrice, mizanExtraComputer } from "@/lib/data/pricing";
 import type { Dictionary } from "@/lib/i18n";
 import { isRtl, localeHref, type Locale } from "@/lib/i18n/config";
 import { fill } from "@/lib/utils";
@@ -232,7 +232,7 @@ export function MizanPricing({
   const included = [
     fill(m.pricingTrial, { days: trialDays }),
     m.pricingAll,
-    devices ? fill(m.pricingDevices, { devices }) : null,
+    devices ? fill(m.pricingDevices, { devices, extra: formatPrice(mizanExtraComputer, lang) }) : null,
     m.pricingUsers,
     m.pricingPayment,
     m.pricingLengths,

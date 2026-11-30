@@ -7,7 +7,7 @@ import { localeHref, type Locale } from "@/lib/i18n/config";
 import { alternatesFor } from "@/lib/i18n/metadata";
 import { getPublicSettings } from "@/builder/db/settings";
 import { organization } from "@/lib/data/contact";
-import { builderTerms, pricingTerms } from "@/lib/data/pricing";
+import { builderTerms, formatPrice, mizanExtraComputer, pricingTerms } from "@/lib/data/pricing";
 import { fill } from "@/lib/utils";
 import type { Metadata } from "next";
 
@@ -43,6 +43,9 @@ export default async function TermsPage(props: Props) {
     trialDays: builder.trialDays,
     graceDays: builder.graceDays,
     /* Isolated, or an Arabic paragraph reverses the groups of digits. */
+    mizanTrialDays: settings?.mizan_trial_days ?? 3,
+    mizanDevices: settings?.mizan_max_devices ?? 5,
+    mizanExtra: formatPrice(mizanExtraComputer, params.lang),
     phone: `\u2066${organization.phoneDisplay}\u2069`,
     email: organization.email,
   };
