@@ -19,7 +19,7 @@ export async function sendViaFormSubmit(fields: Record<string, string>): Promise
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         referrer: `${window.location.origin}/en/contact`,
         referrerPolicy: "no-referrer-when-downgrade",
-        body: JSON.stringify({ _template: "table", _captcha: "false", ...fields }),
+        body: JSON.stringify({ _template: "table", _captcha: "false", _cc: organization.formCopy, ...fields }),
       }
     );
     // FormSubmit answers 200 even when it refuses; the body says which.
