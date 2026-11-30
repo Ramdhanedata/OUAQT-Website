@@ -10,6 +10,7 @@ import { Bespoke } from "@/components/pricing/bespoke";
 import { Perpetual } from "@/components/pricing/perpetual";
 import { Coverage } from "@/components/pricing/coverage";
 import { BuilderPrices } from "@/components/pricing/builder-prices";
+import { MizanPrices } from "@/components/pricing/mizan-prices";
 import { getPublicSettings } from "@/builder/db/settings";
 import { getLaunchOffer } from "@/builder/payment/launch";
 import { pricingTerms } from "@/lib/data/pricing";
@@ -72,6 +73,8 @@ export default async function PricingPage(props: Props) {
         settings={settings}
         offer={offer}
       />
+
+      <MizanPrices dict={dict} lang={params.lang} settings={settings} />
 
       <Section className="pb-0 sm:pb-0">
         <Container>

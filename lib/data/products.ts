@@ -32,3 +32,25 @@ export function mizanDownloads(settings: PublicSettings | null): MizanDownloads 
     macIntel: usable(settings?.mizan_installer_mac_intel_url),
   };
 }
+
+const MIZAN_LENGTH_KEYS = [
+  ["monthly", "price_mizan_monthly_mru"],
+  ["bimonthly", "price_mizan_bimonthly_mru"],
+  ["quarterly", "price_mizan_quarterly_mru"],
+  ["semiannual", "price_mizan_semiannual_mru"],
+  ["annual", "price_mizan_annual_mru"],
+] as const;
+
+export type MizanLength = { plan: (typeof MIZAN_LENGTH_KEYS)[number][0]; amount: number };
+
+/*
+ * Every length Mizan can be paid for, shortest first, with its price in the
+ * smallest unit. A length nobody has priced is left out, never shown as zero.
+ */
+export function mizanLengths(settings: PublicSettings | null): MizanLength[] {
+  if (!settings) return [];
+  return MIZAN_LENGTH_KEYS.flatMap(([plan, key]) => {
+    const amount = settings[key];
+    return typeof amount === "number" && amount > 0 ? [{ plan, amount }] : [];
+  });
+}

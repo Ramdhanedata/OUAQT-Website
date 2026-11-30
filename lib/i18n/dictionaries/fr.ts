@@ -20,7 +20,7 @@ export const fr: Dictionary = {
       "Ce qu'OUAQT fait des informations personnelles, sur ce site et dans les systèmes que nous construisons.",
     pricingTitle: "Prix du logiciel de gestion et de caisse en Mauritanie | OUAQT",
     pricingDescription:
-      "Le prix du logiciel de caisse et de gestion OUAQT en ouguiyas (MRU) : au mois, au trimestre ou à l'année, après l'essai gratuit. Et les tarifs du sur mesure.",
+      "Les prix de Diwan (caisse et gestion) et de Mizan (gestion commerciale et comptabilité) en ouguiyas (MRU) : au mois, pour 2, 3 ou 6 mois ou à l'année, après l'essai gratuit. Et les tarifs du sur mesure.",
     productsTitle: "Diwan et Mizan, les logiciels d'OUAQT | OUAQT",
     productsDescription: "Diwan installe le logiciel de caisse et de gestion de votre métier en quelques minutes. Mizan tient la comptabilité d'une entreprise, du devis au bilan. Les deux marchent sans internet.",
     mizanTitle: "Mizan, logiciel de gestion commerciale et de comptabilité en Mauritanie | OUAQT",
@@ -81,7 +81,7 @@ export const fr: Dictionary = {
       eyebrow: "Diwan",
       heading: "Vous le créez vous-même, vous l'installez le jour même",
       intro:
-        "Vous choisissez votre commerce, vous écrivez son nom, puis vous installez votre logiciel sur l'ordinateur de la boutique ou vous l'ouvrez sur votre téléphone. Personne ne se déplace, donc il n'y a pas de frais d'installation à payer : la licence seule suffit.",
+        "Vous choisissez votre commerce, vous téléchargez votre logiciel et vous créez votre compte dedans, au premier lancement. Il s'installe sur l'ordinateur de la boutique ou s'ouvre sur votre téléphone. Personne ne se déplace, donc il n'y a pas de frais d'installation à payer : la licence seule suffit.",
       soon: "Tarif bientôt disponible",
       trial: "Essai gratuit de {days} jours avant de payer quoi que ce soit.",
       devices: "{devices} appareils compris, ordinateur ou téléphone : par exemple l'ordinateur de la boutique et votre téléphone. Chacun fonctionne sans internet, et ce qui est saisi sur l'un apparaît sur l'autre.",
@@ -112,6 +112,18 @@ export const fr: Dictionary = {
         cadence: "Payée une fois",
       },
     },
+    mizanTrack: {
+      eyebrow: "Mizan",
+      heading: "La comptabilité de votre entreprise, à partir de {monthly} par mois",
+      intro:
+        "Mizan se télécharge sur ouaqt.com/mizan. Au premier lancement, vous créez le compte de l'entreprise dans Mizan et l'essai gratuit commence. Aucun frais d'activation.",
+      headingNoPrice: "La comptabilité de votre entreprise",
+      trial: "Essai gratuit de {days} jours, puis l'abonnement de votre choix.",
+      devices: "Un seul prix pour toute l'entreprise, jusqu'à {devices} ordinateurs qui partagent les mêmes comptes.",
+      licence: "Abonnement",
+      note: "Un mois, deux, trois, six ou un an : choisissez la durée, le prix suit.",
+      cta: "Découvrir et télécharger Mizan",
+    },
     customTrack: {
       eyebrow: "Projet sur mesure",
       heading: "Ou nous venons l'installer, et nous construisons ce qui manque",
@@ -119,9 +131,9 @@ export const fr: Dictionary = {
         "Pour les métiers que Diwan ne couvre pas encore, et pour les entreprises qui veulent que nous venions faire le travail sur place.",
     },
     eyebrow: "Tarifs",
-    heading: "Le logiciel que vous créez vous-même, et celui que nous construisons.",
+    heading: "Diwan pour les commerces, Mizan pour la comptabilité, et le sur mesure.",
     intro:
-      "Le premier se crée en ligne, en une minute, et s'installe le jour même. Le second est construit et installé par nous, chez vous. Dans les deux cas le logiciel tourne sur vos propres appareils et n'a pas besoin d'internet pour le travail de tous les jours.",
+      "Diwan et Mizan se téléchargent et s'installent le jour même, avec un essai gratuit. Le sur mesure est construit et installé par nous, chez vous. Dans tous les cas le logiciel tourne sur vos propres appareils et n'a pas besoin d'internet pour le travail de tous les jours.",
     freeVisit: "Avant tout engagement, notre première visite pour comprendre votre fonctionnement est gratuite.",
     scope:
       "Ces tarifs sont les mêmes pour tous les logiciels OUAQT prêts à installer.",
@@ -1005,7 +1017,7 @@ export const fr: Dictionary = {
     intro: "Diwan installe le logiciel de votre métier en quelques minutes. Mizan tient la comptabilité d'une entreprise, du devis au bilan. Les deux tournent sur vos propres ordinateurs, même sans internet.",
     diwan: {
       tagline: "Pour les commerces et les petites entreprises",
-      body: "Pharmacie, restaurant, boulangerie, boutique, hôtel, transport ou stock. Choisissez votre métier, répondez à quelques questions et téléchargez votre logiciel avec votre nom et vos produits déjà dedans.",
+      body: "Pharmacie, restaurant, boulangerie, boutique, hôtel, transport ou stock. Choisissez votre métier et téléchargez votre logiciel. Au premier lancement, vous créez votre compte et votre boutique dedans, avec son nom et son logo.",
       discover: "Découvrir Diwan",
       download: "Télécharger Diwan",
     },
