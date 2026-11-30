@@ -119,7 +119,7 @@ export const fr: Dictionary = {
         "Mizan se télécharge sur ouaqt.com/mizan. Au premier lancement, vous créez le compte de l'entreprise dans Mizan et l'essai gratuit commence. Aucun frais d'activation.",
       headingNoPrice: "La comptabilité de votre entreprise",
       trial: "Essai gratuit de {days} jours, puis l'abonnement de votre choix.",
-      devices: "Un seul prix pour toute l'entreprise, jusqu'à {devices} ordinateurs qui partagent les mêmes comptes.",
+      devices: "Un seul prix pour toute l'entreprise, jusqu'à {devices} ordinateurs qui partagent les mêmes comptes. Chaque ordinateur en plus se paie {extra} par mois.",
       licence: "Abonnement",
       note: "Un mois, deux, trois, six ou un an : choisissez la durée, le prix suit.",
       cta: "Découvrir et télécharger Mizan",
@@ -252,14 +252,14 @@ export const fr: Dictionary = {
     terms: {
       title: "Licence et conditions d'utilisation",
       intro:
-        "Ces conditions couvrent deux choses différentes. La première partie concerne Diwan, le logiciel que vous téléchargez sur ce site. La deuxième concerne les projets que nous construisons et installons chez vous. La troisième vaut dans les deux cas.",
+        "Ces conditions couvrent deux choses différentes. La première partie concerne Diwan et Mizan, les logiciels que vous téléchargez sur ce site. La deuxième concerne les projets que nous construisons et installons chez vous. La troisième vaut dans les deux cas.",
       selfServePart: {
-        h: "Première partie : Diwan, le logiciel que vous téléchargez",
-        b: "Cette partie s'applique dès que vous téléchargez et utilisez Diwan.",
+        h: "Première partie : Diwan et Mizan, les logiciels que vous téléchargez",
+        b: "Cette partie s'applique dès que vous téléchargez et utilisez Diwan ou Mizan. Les mêmes règles valent pour les deux, sauf la durée de l'essai et le nombre d'appareils, précisés ci-dessous.",
       },
       trial: {
         h: "L'essai gratuit",
-        b: "Votre logiciel s'essaie gratuitement pendant {trialDays} jours, avec toutes ses fonctions. L'essai commence la première fois que le logiciel s'ouvre sur l'un de vos appareils, pas le jour où vous le téléchargez, et chaque appareil a droit à un seul essai gratuit par métier : un appareil qui a essayé le logiciel d'un restaurant peut encore essayer celui d'une pharmacie, mais réinstaller le même ne donne pas un nouvel essai, et passer un commerce en cours d'essai à un métier déjà essayé sur l'un de ses appareils met fin à l'essai. Ajouter un appareil au même commerce ne relance pas l'essai. À la fin, tant qu'aucune licence n'est payée, le logiciel passe en lecture seule : tout ce que vous avez enregistré reste affiché et vous pouvez toujours en enregistrer une copie, mais aucune nouvelle vente ne peut être saisie. Rien n'est effacé, et tout se rouvre dès que le paiement est confirmé.",
+        b: "Votre logiciel s'essaie gratuitement pendant {trialDays} jours, avec toutes ses fonctions. L'essai commence la première fois que le logiciel s'ouvre sur l'un de vos appareils, pas le jour où vous le téléchargez, et chaque appareil a droit à un seul essai gratuit par métier : un appareil qui a essayé le logiciel d'un restaurant peut encore essayer celui d'une pharmacie, mais réinstaller le même ne donne pas un nouvel essai, et passer un commerce en cours d'essai à un métier déjà essayé sur l'un de ses appareils met fin à l'essai. Ajouter un appareil au même commerce ne relance pas l'essai. À la fin, tant qu'aucune licence n'est payée, le logiciel passe en lecture seule : tout ce que vous avez enregistré reste affiché et vous pouvez toujours en enregistrer une copie, mais aucune nouvelle vente ne peut être saisie. Rien n'est effacé, et tout se rouvre dès que le paiement est confirmé. Mizan s'essaie gratuitement pendant {mizanTrialDays} jours, aux mêmes conditions.",
       },
       selfLicence: {
         h: "Ce que vous achetez",
@@ -275,7 +275,7 @@ export const fr: Dictionary = {
       },
       devices: {
         h: "Vos appareils",
-        b: "Votre licence couvre {devices} appareils. Chaque ordinateur et chaque téléphone compte pour un appareil distinct, quel que soit le mélange : un ordinateur et un téléphone, deux ordinateurs ou deux téléphones. Chaque appareil fonctionne sans internet et garde toutes vos données. Dès qu'ils ont internet, ce qui est saisi sur l'un apparaît sur l'autre. Chacun garde sa propre caisse. Si vous changez d'appareil, vous libérez l'ancien depuis votre compte, dans la limite d'un nombre de libérations par an indiqué dans votre compte. Au-delà, écrivez-nous et nous le faisons pour vous. Réinstaller le logiciel sur le même ordinateur ne consomme pas d'appareil.",
+        b: "Votre licence couvre {devices} appareils. Chaque ordinateur et chaque téléphone compte pour un appareil distinct, quel que soit le mélange : un ordinateur et un téléphone, deux ordinateurs ou deux téléphones. Chaque appareil fonctionne sans internet et garde toutes vos données. Dès qu'ils ont internet, ce qui est saisi sur l'un apparaît sur l'autre. Chacun garde sa propre caisse. Si vous changez d'appareil, vous libérez l'ancien depuis votre compte, dans la limite d'un nombre de libérations par an indiqué dans votre compte. Au-delà, écrivez-nous et nous le faisons pour vous. Réinstaller le logiciel sur le même ordinateur ne consomme pas d'appareil. Pour Mizan, la licence couvre toute l'entreprise sur {mizanDevices} ordinateurs au maximum. Chaque ordinateur en plus se paie {mizanExtra} par mois.",
       },
       refunds: {
         h: "Remboursement",
@@ -375,13 +375,13 @@ export const fr: Dictionary = {
     privacy: {
       title: "Politique de confidentialité",
       intro:
-        "Ce qu'OUAQT détient à votre sujet, et ce qu'il n'a jamais. Cette page couvre ce site, Diwan qui s'y trouve, et les systèmes que nous installons chez vous.",
+        "Ce qu'OUAQT détient à votre sujet, et ce qu'il n'a jamais. Cette page couvre ce site, Diwan et Mizan, et les systèmes que nous installons chez vous.",
       collect: {
         h: "Ce que ce site collecte",
         b: "Sur les pages ordinaires, ce que vous saisissez dans le formulaire de contact : votre nom, votre adresse e-mail ou votre téléphone, votre message et la langue que vous lisiez. Pour savoir combien de personnes le visitent, chaque page affichée est comptée avec un numéro tiré au hasard par l'onglet de votre navigateur, oublié à sa fermeture, la page et le type d'appareil, téléphone ou ordinateur ; un clic sur un bouton de téléchargement est compté de la même façon, avec le système choisi. Ni adresse IP, ni cookie, rien qui dise qui vous êtes. Si vous arrivez par le lien ou le code QR d'un de nos commerciaux, un cookie garde son code pendant 30 jours, pour que nous sachions qui vous a présenté OUAQT ; il ne contient rien d'autre. Ce site ne comporte ni traceur publicitaire ni outil d'analyse tiers.",
       },
       builder: {
-        h: "Quand vous utilisez Diwan",
+        h: "Quand vous utilisez Diwan ou Mizan",
         b: "Pour préparer votre logiciel et gérer votre licence, nous conservons : le compte que vous ouvrez, le métier que vous choisissez, la configuration qui en résulte, le nom et les coordonnées de votre commerce tels qu'ils apparaîtront sur vos reçus, votre logo, la liste de produits que vous importez au départ, les noms de vos employés si vous les saisissez, vos numéros de série, les appareils que vous activez et vos paiements. Quand vous téléchargez le logiciel, nous gardons aussi, pendant quelques heures, une marque brouillée de votre connexion à internet (jamais l'adresse elle-même) et le système choisi, pour que le logiciel reconnaisse son téléchargement et s'ouvre sans vous demander votre numéro. Cette marque est effacée dès qu'elle a servi.",
       },
       neverReceived: {
@@ -390,7 +390,7 @@ export const fr: Dictionary = {
       },
       ai: {
         h: "L'intelligence artificielle",
-        b: "Quand vous décrivez votre façon de travailler avec vos propres mots, cette phrase peut être envoyée à un service d'intelligence artificielle pour être traduite en réglages, et sa proposition est ensuite vérifiée par nos règles avant d'être appliquée. La capture de votre paiement lui est aussi envoyée pour en relever le montant, la date et le numéro de la transaction. Ce service peut conserver ce qu'il reçoit et s'en servir pour améliorer ses produits. Rien d'autre ne lui est transmis : ni votre liste de produits, ni vos employés. Diwan fonctionne entièrement sans cette fonction, et vos réponses par boutons ne passent jamais par elle.",
+        b: "Quand vous décrivez votre façon de travailler avec vos propres mots, cette phrase peut être envoyée à un service d'intelligence artificielle pour être traduite en réglages, et sa proposition est ensuite vérifiée par nos règles avant d'être appliquée. La capture de votre paiement lui est aussi envoyée pour en relever le montant, la date et le numéro de la transaction. Ce service peut conserver ce qu'il reçoit et s'en servir pour améliorer ses produits. Rien d'autre ne lui est transmis : ni votre liste de produits, ni vos employés. Diwan et Mizan fonctionnent entièrement sans cette fonction, et vos réponses par boutons ne passent jamais par elle.",
       },
       payments: {
         h: "Les paiements",
@@ -1183,7 +1183,7 @@ export const fr: Dictionary = {
     pricingActivation: "Sans frais d'activation",
     pricingTrial: "Essai gratuit de {days} jours",
     pricingAll: "Gestion commerciale et comptabilité, tout compris",
-    pricingDevices: "Jusqu'à {devices} ordinateurs pour l'entreprise",
+    pricingDevices: "Jusqu'à {devices} ordinateurs, puis {extra} par mois pour chaque ordinateur en plus",
     pricingUsers: "Chaque personne avec son compte et son rôle",
     pricingPayment: "Paiement par Bankily, Masrvi, Sedad ou une autre application",
     pricingLengths: "Payez pour 1, 2, 3 ou 6 mois, ou pour un an",

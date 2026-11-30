@@ -55,6 +55,13 @@ type PriceBook = {
   }[];
 };
 
+/*
+ * Mizan: each computer beyond the subscription's limit (mizan_max_devices in
+ * settings) is paid on top, in whole ouguiyas a month. Adel's figure of
+ * 30 November 2026.
+ */
+export const mizanExtraComputer = 700;
+
 export const pricing: PriceBook = {
   currency: "MRU",
   launchOffer: {

@@ -129,7 +129,7 @@ export const en = {
         "Download Mizan from ouaqt.com/mizan. The first time it opens, you create the company's account inside Mizan and the free trial starts. No activation fee.",
       headingNoPrice: "Your company's accounting",
       trial: "A {days}-day free trial, then the subscription you choose.",
-      devices: "One price for the whole company, with up to {devices} computers sharing the same books.",
+      devices: "One price for the whole company, with up to {devices} computers sharing the same books. Each extra computer costs {extra} a month.",
       licence: "Subscription",
       note: "One month, two, three, six or a year: pick the length and the price follows.",
       cta: "See and download Mizan",
@@ -261,14 +261,14 @@ export const en = {
     terms: {
       title: "Licence and terms of use",
       intro:
-        "These terms cover two different things. Part one is about Diwan, the software you download from this site. Part two is about the projects we build and install at your premises. Part three applies to both.",
+        "These terms cover two different things. Part one is about Diwan and Mizan, the software you download from this site. Part two is about the projects we build and install at your premises. Part three applies to both.",
       selfServePart: {
-        h: "Part one: Diwan, the software you download",
-        b: "This part applies as soon as you download and use Diwan.",
+        h: "Part one: Diwan and Mizan, the software you download",
+        b: "This part applies as soon as you download and use Diwan or Mizan. The same rules apply to both, except the length of the trial and the number of devices, given below.",
       },
       trial: {
         h: "The free trial",
-        b: "Your software can be tried free for {trialDays} days, with every feature. The trial starts the first time the software opens on one of your devices, not the day you download it, and each device has one free trial per trade: a device that tried the restaurant software can still try the pharmacy one, but reinstalling the same one does not give a new trial, and switching a business during its trial to a trade already tried on one of its devices ends the trial. Adding a device to the same business does not restart the trial. At the end, until a licence is paid, the software turns read-only: everything you recorded stays on screen and you can still save a copy of it, but no new sale can be entered. Nothing is erased, and everything opens again as soon as the payment is confirmed.",
+        b: "Your software can be tried free for {trialDays} days, with every feature. The trial starts the first time the software opens on one of your devices, not the day you download it, and each device has one free trial per trade: a device that tried the restaurant software can still try the pharmacy one, but reinstalling the same one does not give a new trial, and switching a business during its trial to a trade already tried on one of its devices ends the trial. Adding a device to the same business does not restart the trial. At the end, until a licence is paid, the software turns read-only: everything you recorded stays on screen and you can still save a copy of it, but no new sale can be entered. Nothing is erased, and everything opens again as soon as the payment is confirmed. Mizan can be tried free for {mizanTrialDays} days, on the same terms.",
       },
       selfLicence: {
         h: "What you are buying",
@@ -284,7 +284,7 @@ export const en = {
       },
       devices: {
         h: "Your devices",
-        b: "Your licence covers {devices} devices. Each computer and each phone counts as one separate device, in any mix: one computer and one phone, two computers or two phones. Each device works without internet and keeps all your data. As soon as they have internet, what is entered on one appears on the other. Each keeps its own till. If you change device, you release the old one from your account, up to the number of releases a year shown in your account. Beyond that, write to us and we will do it for you. Reinstalling the software on the same computer does not use up a device.",
+        b: "Your licence covers {devices} devices. Each computer and each phone counts as one separate device, in any mix: one computer and one phone, two computers or two phones. Each device works without internet and keeps all your data. As soon as they have internet, what is entered on one appears on the other. Each keeps its own till. If you change device, you release the old one from your account, up to the number of releases a year shown in your account. Beyond that, write to us and we will do it for you. Reinstalling the software on the same computer does not use up a device. For Mizan, the licence covers the whole company on up to {mizanDevices} computers. Each extra computer costs {mizanExtra} a month.",
       },
       refunds: {
         h: "Refunds",
@@ -384,13 +384,13 @@ export const en = {
     privacy: {
       title: "Privacy policy",
       intro:
-        "What OUAQT holds about you, and what it never has. This page covers this site, Diwan on it, and the systems we install at your premises.",
+        "What OUAQT holds about you, and what it never has. This page covers this site, Diwan and Mizan, and the systems we install at your premises.",
       collect: {
         h: "What this site collects",
         b: "On ordinary pages, what you type into the contact form: your name, your email address or phone, your message and the language you were reading. To know how many people visit, each page shown is counted with a random number your browser tab makes up and forgets when it closes, the page and whether it is a phone or a computer; a press on a download button is counted the same way, with the system it is for. No IP address, no cookie, nothing that says who you are. If you arrive through the link or QR code of one of our sales representatives, a cookie keeps their code for 30 days, so we know who introduced you to OUAQT; it holds nothing else. This site carries no advertising tracker and no third-party analytics.",
       },
       builder: {
-        h: "When you use Diwan",
+        h: "When you use Diwan or Mizan",
         b: "To prepare your software and manage your licence, we keep: the account you open, the trade you choose, the configuration that comes out of it, your business name and details as they will appear on your receipts, your logo, the product list you import at the start, your staff names if you enter them, your serial numbers, the devices you activate and your payments. When you download the software, we also keep, for a few hours, a scrambled mark of your internet connection (never the address itself) and the system you chose, so the software recognises its download and opens without asking for your number. The mark is erased as soon as it has been used.",
       },
       neverReceived: {
@@ -399,7 +399,7 @@ export const en = {
       },
       ai: {
         h: "Artificial intelligence",
-        b: "When you describe the way you work in your own words, that sentence may be sent to an artificial intelligence service to be turned into settings, and what it proposes is then checked against our own rules before anything is applied. The screenshot of your payment is also sent to it to take down the amount, the date and the transaction number. That service may keep what it receives and use it to improve its products. Nothing else is sent to it: not your product list, not your staff. Diwan works entirely without this feature, and your tap answers never go through it.",
+        b: "When you describe the way you work in your own words, that sentence may be sent to an artificial intelligence service to be turned into settings, and what it proposes is then checked against our own rules before anything is applied. The screenshot of your payment is also sent to it to take down the amount, the date and the transaction number. That service may keep what it receives and use it to improve its products. Nothing else is sent to it: not your product list, not your staff. Diwan and Mizan work entirely without this feature, and your tap answers never go through it.",
       },
       payments: {
         h: "Payments",
@@ -1192,7 +1192,7 @@ export const en = {
     pricingActivation: "No activation fee",
     pricingTrial: "Free trial of {days} days",
     pricingAll: "Sales management and accounting, everything included",
-    pricingDevices: "Up to {devices} computers for the company",
+    pricingDevices: "Up to {devices} computers, then {extra} a month for each extra computer",
     pricingUsers: "Each person with their own account and role",
     pricingPayment: "Pay with Bankily, Masrvi, Sedad or another app",
     pricingLengths: "Pay for 1, 2, 3 or 6 months, or for a year",
