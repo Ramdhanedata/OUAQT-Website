@@ -55,7 +55,14 @@ export function MizanHero({ dict, lang, hasDemo }: { dict: Dictionary; lang: Loc
               <Play className="h-4 w-4 fill-current rtl:rotate-180" />
               {m.demo}
             </a>
-          ) : null}
+          ) : (
+            <a
+              href="#tarifs"
+              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-border bg-surface/80 px-7 text-base font-medium text-foreground backdrop-blur transition-colors hover:border-foreground/40"
+            >
+              {m.heroPrices}
+            </a>
+          )}
         </div>
         <ul style={rise(0.28)} className="hero-enter mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
           {m.reassurance.map((line) => (
@@ -102,7 +109,7 @@ export function MizanImpact({ dict }: { dict: Dictionary }) {
 export function MizanStart({ dict }: { dict: Dictionary }) {
   const m = dict.mizanPage;
   return (
-    <section className="py-20 sm:py-28">
+    <section className="border-t border-border py-20 sm:py-28">
       <Container>
         <FadeIn className="max-w-3xl">
           <p className="eyebrow">{m.startEyebrow}</p>
