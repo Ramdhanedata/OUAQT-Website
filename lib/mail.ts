@@ -10,19 +10,21 @@ import "server-only";
  * Environment variables (set these in Vercel, and in .env.local for local
  * testing):
  *   RESEND_API_KEY      from resend.com/api-keys
- *   CONTACT_TO_EMAIL    defaults to ouaqt.mrt@gmail.com
+ *   CONTACT_TO_EMAIL    defaults to contact@ouaqt.com
  *   CONTACT_FROM_EMAIL  optional. Until a domain is verified with Resend this
  *                       must stay on their shared sender, onboarding@resend.dev.
  *
  * With no verified domain, Resend only delivers to the address that owns the
- * account. Sign up with ouaqt.mrt@gmail.com and delivery works. Verifying a
- * domain later lifts that and lets mail come from, say, hello@ouaqt.com.
+ * account. Verify ouaqt.com in Resend so it can deliver to contact@ouaqt.com
+ * (and send from, say, hello@ouaqt.com). If Resend refuses, the route answers
+ * 502 and the browser falls back to FormSubmit, which also delivers to
+ * contact@ouaqt.com.
  *
  * With no key at all, the routes say so and the browser sends through
  * FormSubmit instead (lib/formsubmit.ts), so nothing is lost either way.
  */
 
-const TO = process.env.CONTACT_TO_EMAIL || "ouaqt.mrt@gmail.com";
+const TO = process.env.CONTACT_TO_EMAIL || "contact@ouaqt.com";
 const FROM = process.env.CONTACT_FROM_EMAIL || "OUAQT Website <onboarding@resend.dev>";
 
 export type MailResult = "sent" | "no_mailer" | "failed";
