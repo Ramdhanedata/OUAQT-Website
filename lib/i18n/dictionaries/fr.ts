@@ -455,7 +455,7 @@ export const fr: Dictionary = {
 
   about: {
     eyebrow: "À propos d'OUAQT",
-    heading: "Des logiciels de gestion pour les entreprises qui font tourner la Mauritanie.",
+    heading: "Des logiciels de gestion pour les entreprises qui font tourner l'économie.",
     intro1:
       "OUAQT est une entreprise de logiciels basée à Nouakchott. Nous concevons des logiciels de gestion pour les petites et moyennes entreprises : ventes, stock, facturation, personnel, et les rapports que le patron consulte en fin de journée. Des pharmacies, des boutiques, des restaurants, des hôtels et des sociétés de transport s'en servent au quotidien.",
     intro2:
@@ -824,7 +824,7 @@ export const fr: Dictionary = {
   },
 
   footer: {
-    tagline: "Les logiciels de gestion des entreprises mauritaniennes : Diwan pour les commerces, Mizan pour la comptabilité, et du sur-mesure quand votre activité sort du cadre.",
+    tagline: "Les logiciels de gestion des entreprises : Diwan pour les commerces, Mizan pour la comptabilité, et du sur-mesure quand votre activité sort du cadre.",
     product: "Produit",
     company: "Entreprise",
     connect: "Nous joindre",
@@ -1002,7 +1002,7 @@ export const fr: Dictionary = {
 
   companyHome: {
     eyebrow: "Diwan · Mizan",
-    heading: "Les logiciels de gestion des entreprises mauritaniennes, du petit commerce à la grande société.",
+    heading: "Les logiciels de gestion des entreprises, du petit commerce à la grande société.",
     body: "Nos logiciels tournent sur vos propres ordinateurs, même sans internet, en français et en arabe, avec les moyens de paiement d'ici. Diwan pour les commerces, Mizan pour la gestion commerciale et la comptabilité, et des systèmes sur mesure quand votre activité sort du cadre.",
     primary: "Nos produits",
     secondary: "Parler à notre équipe",

@@ -464,7 +464,7 @@ export const en = {
 
   about: {
     eyebrow: "About OUAQT",
-    heading: "Management software for the businesses that keep Mauritania running.",
+    heading: "Management software for the businesses that keep the economy running.",
     intro1:
       "OUAQT is a software company based in Nouakchott. We make management software for small and medium-sized businesses: sales, stock, billing, staff, and the reports an owner reads at the end of the day. Pharmacies, shops, restaurants, hotels and transport companies rely on it for their daily work.",
     intro2:
@@ -829,7 +829,7 @@ export const en = {
   },
 
   footer: {
-    tagline: "Management software for Mauritanian businesses: Diwan for shops, Mizan for accounting, and custom work when your business is outside the usual.",
+    tagline: "Management software for businesses: Diwan for shops, Mizan for accounting, and custom work when your business is outside the usual.",
     product: "Product",
     company: "Company",
     connect: "Connect",
@@ -1011,7 +1011,7 @@ export const en = {
 
   companyHome: {
     eyebrow: "Diwan · Mizan",
-    heading: "Management software for Mauritanian businesses, from the corner shop to the large company.",
+    heading: "Management software for businesses, from the corner shop to the large company.",
     body: "Our software runs on your own computers, even without internet, in French and Arabic, with the payment methods used here. Diwan for shops, Mizan for invoicing and accounting, and custom systems when your business is outside the usual.",
     primary: "Our products",
     secondary: "Talk to our team",
