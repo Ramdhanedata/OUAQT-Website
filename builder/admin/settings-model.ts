@@ -25,6 +25,8 @@ type Known = [group: SettingGroup, kind: SettingKind, unit: SettingUnit | null, 
 
 const KNOWN: Record<string, Known> = {
   trial_days: ["trial", "whole", "days"],
+  mizan_trial_days: ["trial", "whole", "days"],
+  mizan_max_devices: ["licence", "whole", null],
   trial_summary_days: ["trial", "whole", "days"],
   trial_one_per_fingerprint: ["trial", "switch", null],
   trial_one_per_phone: ["trial", "switch", null],
