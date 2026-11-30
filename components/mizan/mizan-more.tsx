@@ -283,7 +283,8 @@ export function MizanPricing({
                     <div key={one.plan} className="flex items-baseline justify-between gap-6 py-4">
                       <dt>
                         <span className="block text-base font-medium text-foreground">{lengthLabels[one.plan].label}</span>
-                        {perMonth !== null && perMonth !== one.amount ? (
+                        {/* Only when the length is cheaper than paying month by month. */}
+                        {perMonth !== null && perMonth !== one.amount && perMonth !== monthly ? (
                           <span className="mt-0.5 block text-sm text-muted-foreground">
                             {fill(perMonthLine, { amount: formatPrice(toMajor(perMonth), lang) })}
                           </span>
