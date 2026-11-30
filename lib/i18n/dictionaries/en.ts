@@ -132,7 +132,9 @@ export const en = {
       devices: "One price for the whole company, with up to {devices} computers sharing the same books. Each extra computer costs {extra} a month.",
       licence: "Subscription",
       note: "One month, two, three, six or a year: pick the length and the price follows.",
-      cta: "See and download Mizan",
+      cta: "Download Mizan",
+      extraComputer: "Extra computer",
+      extraComputerCadence: "A month, beyond the computers included",
     },
     customTrack: {
       eyebrow: "Bespoke project",
