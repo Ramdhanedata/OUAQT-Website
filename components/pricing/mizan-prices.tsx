@@ -27,7 +27,7 @@ export function MizanPrices({ dict, lang, settings }: { dict: Dictionary; lang: 
   const money = (amount: number) => formatPrice(toMajor(amount), lang);
 
   return (
-    <Section className="border-t border-border">
+    <Section id="mizan" className="scroll-mt-24 border-t border-border">
       <Container>
         <FadeIn>
           <p className="eyebrow">{m.eyebrow}</p>
