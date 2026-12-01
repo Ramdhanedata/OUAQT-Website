@@ -3,15 +3,15 @@ import type { Dictionary } from "./en";
 export const fr: Dictionary = {
   meta: {
     siteTitle: "Logiciels de gestion et de comptabilité en Mauritanie : Diwan et Mizan | OUAQT",
-    siteDescription: "OUAQT conçoit les logiciels de gestion des entreprises mauritaniennes : Diwan pour les commerces, Mizan pour la gestion commerciale et la comptabilité, et des systèmes sur mesure. Hors ligne, en français et en arabe.",
+    siteDescription: "OUAQT conçoit les logiciels de gestion des entreprises mauritaniennes : Diwan pour les commerces, Mizan pour la gestion commerciale et la comptabilité, et des systèmes sur mesure. Hors ligne, en arabe, en français et en anglais.",
     diwanTitle: "Logiciel de caisse et de gestion en Mauritanie | OUAQT",
     diwanDescription: "Logiciel de caisse et de gestion de stock pour commerces et PME en Mauritanie : pharmacie, boutique, restaurant, hôtel. Téléchargé et installé en quelques minutes, il marche sans internet.",
-    projectsTitle: "Logiciels sur mesure en Mauritanie : 122 systèmes en service | OUAQT",
-    projectsDescription: "Mines, pharmacies, hôtels, transport, restaurants et écoles : les systèmes que nous avons construits sur mesure, et ce que chacun a changé.",
+    projectsTitle: "Logiciels sur mesure en Mauritanie : des systèmes construits sur commande | OUAQT",
+    projectsDescription: "Mines, pharmacies, hôtels, transport et restaurants : les systèmes que nous avons construits sur mesure, et ce que chacun a changé.",
     aboutTitle: "À propos d'OUAQT : logiciels de gestion conçus à Nouakchott, Mauritanie",
     aboutDescription: "OUAQT conçoit des logiciels de gestion pour les entreprises en Mauritanie : Diwan, Mizan et des systèmes sur mesure qui marchent hors ligne. Mission, valeurs, fondateur.",
     contactTitle: "Contact : logiciel de gestion à Nouakchott | OUAQT",
-    contactDescription: "Une question sur Diwan, une démonstration ou un projet sur mesure : écrivez-nous. Réponse en général sous un jour ouvré, par e-mail ou sur WhatsApp.",
+    contactDescription: "Une question sur Diwan ou Mizan, une démonstration ou un projet sur mesure : écrivez-nous. Réponse en général le jour même sur WhatsApp, et sous un jour ouvré par e-mail.",
     termsTitle: "Licence et conditions d'utilisation | OUAQT",
     termsDescription:
       "À qui appartient un logiciel OUAQT, ce que couvre votre licence et comment elle se renouvelle.",
@@ -70,8 +70,8 @@ export const fr: Dictionary = {
 
   projectsPage: {
     eyebrow: "Réalisations sur mesure",
-    heading: "122 systèmes construits sur mesure, utilisés chaque jour.",
-    body: "Avant Diwan, il y a eu ces projets, et il y en a encore. Chacun commence par une visite : nous apprenons comment l'entreprise fonctionne, nous reprenons ses anciens registres, et nous installons le logiciel pour ce client seul. Mines, pharmacies, hôtels, transport, restaurants et écoles : en voici une sélection.",
+    heading: "Des systèmes construits sur mesure, utilisés chaque jour.",
+    body: "Avant Diwan, il y a eu ces projets, et il y en a encore. Chacun commence par une visite : nous apprenons comment l'entreprise fonctionne, nous reprenons ses anciens registres, et nous installons le logiciel pour ce client seul. Mines, pharmacies, hôtels, transport et restaurants : en voici une sélection.",
     all: "Tous",
   },
 
@@ -138,7 +138,7 @@ export const fr: Dictionary = {
       "Diwan et Mizan se téléchargent et s'installent le jour même, avec un essai gratuit. Le sur mesure est construit et installé par nous, chez vous. Dans tous les cas le logiciel tourne sur vos propres appareils et n'a pas besoin d'internet pour le travail de tous les jours.",
     freeVisit: "Avant tout engagement, notre première visite pour comprendre votre fonctionnement est gratuite.",
     scope:
-      "Ces tarifs sont les mêmes pour tous les logiciels OUAQT prêts à installer.",
+      "Ces tarifs valent pour les systèmes que nous installons chez vous. Diwan et Mizan ont leurs propres prix, plus haut.",
     launchScope:
       "Le tarif de lancement est réservé à nos {clients} premiers clients. Le montant barré est le tarif standard, celui que paieront tous les clients suivants.",
     standardLabel: "Tarif standard",
@@ -187,7 +187,7 @@ export const fr: Dictionary = {
     },
     included: {
       heading: "Compris dans la licence",
-      lead: "Tant que la licence est renouvelée. Les nouveaux modules n'en font pas partie.",
+      lead: "Pour un système que nous installons, tant que la licence est renouvelée. Les nouveaux modules n'en font pas partie.",
       items: [
         "L'installation sur {devices} postes au maximum, sur le même site",
         "Le transfert du logiciel sur une machine de remplacement après une panne, un vol ou un changement de matériel, sans frais tant que le total ne dépasse pas {devices} postes",
@@ -200,13 +200,13 @@ export const fr: Dictionary = {
     },
     quoted: {
       heading: "Sur devis séparé",
-      lead: "Un nouveau module, c'est un écran ou un processus qui n'existe pas encore.",
+      lead: "Pour un système que nous installons, un nouveau module, c'est un écran ou un processus qui n'existe pas encore.",
       items: [
-        "La comptabilité",
+        "La comptabilité dans votre système",
         "La paie",
         "Une deuxième agence",
         "Les livraisons",
-        "Une application mobile",
+        "Une version téléphone de votre système",
         "La connexion à un autre système",
       ],
     },
@@ -226,15 +226,15 @@ export const fr: Dictionary = {
         },
         {
           q: "Où sont stockées mes données ?",
-          a: "Sur vos propres appareils, et la sauvegarde se fait sur vos propres supports. Quand vous avez deux appareils, ce qui est saisi sur l'un passe par nos serveurs, chiffré, pour arriver sur l'autre, puis en est effacé : la page Confidentialité explique comment.",
+          a: "Sur vos propres appareils, et la sauvegarde se fait sur vos propres supports. Quand vous avez deux appareils, ce qui est saisi sur l'un passe par nos serveurs, chiffré, pour arriver sur l'autre, puis en est effacé : la page Confidentialité explique comment. Mizan fonctionne autrement : ses ordinateurs partagent les comptes par le réseau de votre bureau, jamais par nos serveurs.",
         },
         {
           q: "Que se passe-t-il si je ne renouvelle pas ?",
-          a: "La saisie de nouvelles données est suspendue, et les mises à jour et l'assistance s'arrêtent. Vous pouvez toujours consulter et exporter tout ce qui est déjà enregistré.",
+          a: "Pour un système que nous installons, la saisie de nouvelles données est suspendue jusqu'au paiement, et les mises à jour et l'assistance s'arrêtent. Diwan et Mizan continuent d'abord de fonctionner normalement pendant le délai de grâce prévu dans les conditions, puis passent en lecture seule. Dans tous les cas, vous pouvez toujours consulter et exporter tout ce qui est déjà enregistré.",
         },
         {
           q: "Puis-je payer en plusieurs fois ?",
-          a: "Oui pour l'installation, en deux versements, le premier à la signature et le second à la mise en service. La licence perpétuelle se règle en une fois, et la licence annuelle une fois par an. Le logiciel que vous créez vous-même se paie pour un mois, deux mois, trois, six ou un an, au choix.",
+          a: "Oui pour l'installation, en deux versements, le premier à la signature et le second à la mise en service. La licence perpétuelle se règle en une fois, et la licence annuelle une fois par an. Diwan et Mizan se paient pour un mois, deux mois, trois, six ou un an, au choix.",
         },
         {
           q: "Quelle est la différence entre une modification et un nouveau module ?",
@@ -265,7 +265,7 @@ export const fr: Dictionary = {
       },
       selfLicence: {
         h: "Ce que vous achetez",
-        b: "Vous n'achetez pas le logiciel, vous achetez le droit de l'utiliser dans votre entreprise, sur {devices} appareils au maximum, chaque ordinateur et chaque téléphone comptant pour un. La licence annuelle se renouvelle chaque année par tacite reconduction et reste résiliable avant la date de renouvellement. Vous pouvez aussi la payer pour un mois, deux mois, trois ou six mois : elle se renouvelle alors de la même façon, à la fin de chaque durée payée. La licence perpétuelle se paie une fois et ne se renouvelle pas.",
+        b: "Vous n'achetez pas le logiciel, vous achetez le droit de l'utiliser dans votre entreprise, sur {devices} appareils au maximum, chaque ordinateur et chaque téléphone comptant pour un. La licence annuelle se renouvelle chaque année par tacite reconduction et reste résiliable avant la date de renouvellement. Vous pouvez aussi la payer pour un mois, deux mois, trois ou six mois : elle se renouvelle alors de la même façon, à la fin de chaque durée payée. La licence perpétuelle n'est proposée que pour les systèmes que nous installons, dans la deuxième partie.",
       },
       payment: {
         h: "Le paiement",
@@ -293,7 +293,7 @@ export const fr: Dictionary = {
       },
       selfData: {
         h: "Vos données restent les vôtres",
-        b: "Vos ventes, votre stock, vos mouvements et les comptes de vos clients sont gardés sur vos appareils. Quand vous avez plusieurs appareils, ils se les échangent par internet : ces données passent par nos serveurs chiffrées, avec une clé tirée de votre numéro de série. Nous ne les lisons pas, nous ne les utilisons pas, et elles sont effacées dès que vos autres appareils les ont reçues, au plus tard après 45 jours. Comme nous conservons vos numéros de série, nous pourrions techniquement les déchiffrer ; nous ne le faisons pas. Par ailleurs, ce que nous détenons se limite à ce qu'il faut pour préparer votre logiciel et gérer votre licence : votre compte, le métier que vous avez choisi, la configuration qui en sort, votre logo, la liste de produits que vous avez importée au départ, vos numéros de série, vos appareils et vos paiements.",
+        b: "Vos ventes, votre stock, vos mouvements et les comptes de vos clients sont gardés sur vos appareils. Quand vous avez plusieurs appareils, ils se les échangent par internet : ces données passent par nos serveurs chiffrées, avec une clé tirée de votre numéro de série. Nous ne les lisons pas, nous ne les utilisons pas, et elles sont effacées dès que vos autres appareils les ont reçues, au plus tard après 45 jours. Comme nous conservons vos numéros de série, nous pourrions techniquement les déchiffrer ; nous ne le faisons pas. Mizan fonctionne autrement : ses ordinateurs partagent les comptes par le réseau de votre bureau, et rien ne passe par nos serveurs. Par ailleurs, ce que nous détenons se limite à ce qu'il faut pour préparer votre logiciel et gérer votre licence : votre compte, le métier que vous avez choisi, la configuration qui en sort, votre logo, la liste de produits que vous avez importée au départ, vos numéros de série, vos appareils et vos paiements.",
       },
       selfSupport: {
         h: "Ce que la licence comprend",
@@ -380,7 +380,7 @@ export const fr: Dictionary = {
         "Ce qu'OUAQT détient à votre sujet, et ce qu'il n'a jamais. Cette page couvre ce site, Diwan et Mizan, et les systèmes que nous installons chez vous.",
       collect: {
         h: "Ce que ce site collecte",
-        b: "Sur les pages ordinaires, ce que vous saisissez dans le formulaire de contact : votre nom, votre adresse e-mail ou votre téléphone, votre message et la langue que vous lisiez. Pour savoir combien de personnes le visitent, chaque page affichée est comptée avec un numéro tiré au hasard par l'onglet de votre navigateur, oublié à sa fermeture, la page et le type d'appareil, téléphone ou ordinateur ; un clic sur un bouton de téléchargement est compté de la même façon, avec le système choisi. Ni adresse IP, ni cookie, rien qui dise qui vous êtes. Si vous arrivez par le lien ou le code QR d'un de nos commerciaux, un cookie garde son code pendant 30 jours, pour que nous sachions qui vous a présenté OUAQT ; il ne contient rien d'autre. Ce site ne comporte ni traceur publicitaire ni outil d'analyse tiers.",
+        b: "Sur les pages ordinaires, ce que vous saisissez dans le formulaire de contact : votre nom, votre adresse e-mail ou votre téléphone, votre message et la langue que vous lisiez. Pour savoir combien de personnes le visitent, chaque page affichée est comptée avec un numéro tiré au hasard par l'onglet de votre navigateur, oublié à sa fermeture, la page et le type d'appareil, téléphone ou ordinateur ; un clic sur un bouton de téléchargement est compté de la même façon, avec le système choisi. Ni adresse IP, ni rien qui dise qui vous êtes, et aucun cookie lors d'une visite ordinaire. Si vous arrivez par le lien ou le code QR d'un de nos commerciaux, un cookie garde son code pendant 30 jours, pour que nous sachions qui vous a présenté OUAQT ; il ne contient rien d'autre. Ce site ne comporte ni traceur publicitaire ni outil d'analyse tiers.",
       },
       builder: {
         h: "Quand vous utilisez Diwan ou Mizan",
@@ -388,7 +388,7 @@ export const fr: Dictionary = {
       },
       neverReceived: {
         h: "Vos ventes et vos clients",
-        b: "Une fois le logiciel installé, vos ventes, votre stock, vos mouvements et les comptes de vos clients sont gardés sur vos appareils. Quand vous avez plusieurs appareils, ils se les échangent par internet : ces données passent par nos serveurs chiffrées, avec une clé tirée de votre numéro de série. Nous ne les lisons pas, nous ne les utilisons pas, et elles sont effacées dès que vos autres appareils les ont reçues, au plus tard après 45 jours. Comme nous conservons vos numéros de série, nous pourrions techniquement les déchiffrer ; nous ne le faisons pas. La liste de produits que vous importez au départ sert à préparer votre logiciel.",
+        b: "Une fois le logiciel installé, vos ventes, votre stock, vos mouvements et les comptes de vos clients sont gardés sur vos appareils. Quand vous avez plusieurs appareils, ils se les échangent par internet : ces données passent par nos serveurs chiffrées, avec une clé tirée de votre numéro de série. Nous ne les lisons pas, nous ne les utilisons pas, et elles sont effacées dès que vos autres appareils les ont reçues, au plus tard après 45 jours. Comme nous conservons vos numéros de série, nous pourrions techniquement les déchiffrer ; nous ne le faisons pas. Mizan fonctionne autrement : ses ordinateurs partagent les comptes par le réseau de votre bureau, et rien ne passe par nos serveurs. La liste de produits que vous importez au départ sert à préparer votre logiciel.",
       },
       ai: {
         h: "L'intelligence artificielle",
@@ -408,7 +408,7 @@ export const fr: Dictionary = {
       },
       sharing: {
         h: "Qui d'autre y a accès",
-        b: "Personne d'autre. Votre message de contact transite par le service qui achemine nos e-mails pour arriver dans notre boîte. Nous ne vendons jamais vos informations et nous ne les transmettons à personne à des fins commerciales.",
+        b: "Personne en dehors des services cités sur cette page : notre hébergeur de base de données et Vercel, le service d'intelligence artificielle décrit plus haut, et le service qui achemine nos e-mails, par lequel votre message de contact arrive dans notre boîte. Nous ne vendons jamais vos informations et nous ne les transmettons à personne à des fins commerciales.",
       },
       retention: {
         h: "Combien de temps nous les gardons",
@@ -459,7 +459,7 @@ export const fr: Dictionary = {
     eyebrow: "À propos d'OUAQT",
     heading: "Des logiciels de gestion pour les entreprises qui font tourner l'économie.",
     intro1:
-      "OUAQT est une entreprise de logiciels basée à Nouakchott. Nous concevons des logiciels de gestion pour les petites et moyennes entreprises : ventes, stock, facturation, personnel, et les rapports que le patron consulte en fin de journée. Des pharmacies, des boutiques, des restaurants, des hôtels et des sociétés de transport s'en servent au quotidien.",
+      "OUAQT est une entreprise de logiciels basée à Nouakchott. Nous concevons des logiciels de gestion pour les petites et moyennes entreprises : ventes, stock, facturation, personnel, et les rapports que le patron consulte en fin de journée. Ils sont faits pour les pharmacies, les boutiques, les restaurants, les hôtels et les sociétés de transport.",
     intro2:
       "Nous proposons deux logiciels et un service. Avec Diwan, les commerçants choisissent leur métier et téléchargent leur logiciel en quelques minutes. Mizan tient la gestion commerciale et la comptabilité des entreprises. Et celles dont l'activité demande quelque chose de plus particulier reçoivent un système construit et installé pour elles par notre équipe.",
     offerHeading: "Ce que nous proposons",
@@ -482,7 +482,7 @@ export const fr: Dictionary = {
       },
       support: {
         title: "Installation, formation et suivi",
-        detail: "Nous vous aidons à l'installer, nous formons votre équipe, puis nous restons joignables sur WhatsApp, en arabe, en français ou en anglais.",
+        detail: "Diwan et Mizan s'installent seuls en quelques minutes. Si vous préférez que nous le fassions, nous venons installer et former votre équipe, lors d'une visite d'installation payante. Ensuite, nous restons joignables sur WhatsApp, en arabe, en français ou en anglais.",
       },
     },
     missionEyebrow: "Notre mission",
@@ -530,8 +530,8 @@ export const fr: Dictionary = {
     whyHeading: "Pourquoi choisir OUAQT",
     why: {
       proven: {
-        title: "122 systèmes en service",
-        detail: "Dans les mines, la pharmacie, l'hôtellerie, le transport, la restauration et l'éducation, chacun construit autour de la façon de travailler de son client.",
+        title: "Né de vrais projets clients",
+        detail: "Nos logiciels viennent de systèmes que nous avons construits et installés pour des clients dans les mines, la pharmacie, l'hôtellerie, le transport et la restauration, chacun autour de la façon de travailler de son client.",
       },
       offline: {
         title: "Il continue de marcher quand internet s'arrête",
@@ -568,8 +568,8 @@ export const fr: Dictionary = {
         detail: "Travail produit et données sur la façon dont les organisations collectent leurs données et s'en servent.",
       },
       snim: {
-        title: "Automatisation des processus à la SNIM",
-        detail: "Un processus qui prenait trois jours, ramené à huit heures, dans l'une des plus grandes entreprises industrielles de Mauritanie.",
+        title: "Stage en analyse de données à la SNIM",
+        detail: "Un travail sur les données dans l'une des plus grandes entreprises industrielles de Mauritanie.",
       },
       undp: {
         title: "Lauréat de la Knowledge Future Skills Academy du PNUD, 2025",
@@ -706,7 +706,7 @@ export const fr: Dictionary = {
       { title: "La clôture de caisse", body: "Le soir, vous comptez et l'écart s'affiche. Aucun fond de caisse à saisir : la caisse du lendemain s'ouvre toute seule." },
       { title: "Des reçus à votre métier", body: "La table pour un restaurant, la chambre et les dates pour un hôtel, la place et le départ pour un billet." },
       { title: "Sur votre téléphone aussi", body: "Votre logiciel s'ouvre sur un ordinateur ou sur un téléphone, sans passer par un store. Chacun compte pour un appareil, et ce que vous faites sur l'un apparaît sur l'autre." },
-      { title: "Français et arabe", body: "Le logiciel parle la langue de votre équipe, reçus compris." },
+      { title: "Arabe, français et anglais", body: "Le logiciel parle la langue de votre équipe, reçus compris." },
     ],
 
     tradesEyebrow: "Métiers",
@@ -745,9 +745,9 @@ export const fr: Dictionary = {
     whyHeading: "Pensé pour les PME et pour leur façon de travailler.",
     why: [
       { title: "Sans internet", body: "Le logiciel travaille sur vos appareils. Internet ne sert qu'à l'installation, aux mises à jour et au paiement de la licence." },
-      { title: "Vos données restent chez vous", body: "Vos ventes, votre stock et les comptes de vos clients sont gardés sur vos appareils. Entre eux, ils voyagent chiffrés, et nous ne les lisons pas." },
+      { title: "Vos données restent chez vous", body: "Vos ventes, votre stock et les comptes de vos clients sont gardés sur vos appareils, pas sur les nôtres. Quand Diwan les fait passer d'un appareil à l'autre, ils voyagent chiffrés et nous ne les lisons pas." },
       { title: "Un paiement d'ici", body: "Par Bankily, Masrvi, BimBank, SEDAD ou Click, pour un mois, deux mois, trois, six ou un an. Vous voyez le montant avant de payer." },
-      { title: "Une équipe qui répond", body: "Une question, un souci : écrivez-nous sur WhatsApp. Nous répondons en général le jour même, en français ou en arabe." },
+      { title: "Une équipe qui répond", body: "Une question, un souci : écrivez-nous sur WhatsApp. Nous répondons en général le jour même, en arabe, en français ou en anglais." },
     ],
 
     pricingEyebrow: "Tarifs",
@@ -782,15 +782,15 @@ export const fr: Dictionary = {
     faq1: "Le logiciel marche-t-il sans internet ?",
     faq1Body: "Oui. Il s'installe sur l'ordinateur de l'entreprise ou s'ouvre sur votre téléphone, et travaille là. Internet ne sert qu'à l'installation, aux mises à jour et au paiement.",
     faq2: "Qui voit mes ventes et mes clients ?",
-    faq2Body: "Vous seul. Vos ventes, votre stock et les comptes de vos clients sont gardés sur vos appareils. Entre vos appareils, ils passent chiffrés par nos serveurs, qui ne les lisent pas et les effacent après livraison.",
+    faq2Body: "Vous, et les personnes à qui vous donnez accès. Vos ventes, votre stock et les comptes de vos clients sont gardés sur vos appareils. Entre vos appareils, ils passent chiffrés par nos serveurs, qui ne les lisent pas et les effacent après livraison, au plus tard après 45 jours.",
     faq3: "Sur combien d'appareils puis-je l'utiliser ?",
     faq3Body: "Deux, ordinateurs ou téléphones : par exemple l'ordinateur de la boutique et votre téléphone. Chacun compte pour un appareil et fonctionne sans internet. Dès qu'ils ont internet, ce qui est saisi sur l'un apparaît sur l'autre.",
     faq4: "Que se passe-t-il à la fin de l'essai gratuit ?",
-    faq4Body: "Le logiciel s'arrête et affiche la fenêtre de paiement. Vos données restent sur votre appareil, et vous pouvez en enregistrer une copie depuis cette fenêtre. Dès que la licence est payée, il se rouvre tout seul.",
+    faq4Body: "Le logiciel passe en lecture seule et affiche la fenêtre de paiement. Tout ce que vous avez saisi reste à l'écran et vous pouvez en enregistrer une copie, mais aucune nouvelle vente ne peut être saisie. Dès que la licence est payée, il se rouvre tout seul.",
     faq5: "Et si mon métier n'est pas dans la liste ?",
     faq5Body: "Dites-le-nous depuis la liste des métiers, avec votre numéro. D'autres métiers arrivent, et si votre besoin est particulier, nous pouvons le construire sur mesure.",
     faq6: "Et si j'ai besoin d'aide ?",
-    faq6Body: "Écrivez-nous sur WhatsApp. Nous répondons en général le jour même, en français ou en arabe.",
+    faq6Body: "Écrivez-nous sur WhatsApp. Nous répondons en général le jour même, en arabe, en français ou en anglais.",
 
     ctaHeading: "Équipez votre entreprise dès aujourd'hui.",
     ctaBody: "Choisissez votre commerce, téléchargez Diwan, et vous vendez le jour même. Pour un projet sur mesure, parlons-en d'abord.",
@@ -802,7 +802,7 @@ export const fr: Dictionary = {
   contact: {
     eyebrow: "Contact",
     heading: "Parlons de votre entreprise.",
-    body: "Une question sur Diwan, besoin d'aide pour l'installer, ou un projet sur mesure en tête : écrivez-nous avec vos mots. Nous répondons en général sous un jour ouvré. Pour un projet sur mesure, la première visite est gratuite.",
+    body: "Une question sur Diwan ou Mizan, besoin d'aide pour les installer, ou un projet sur mesure en tête : écrivez-nous avec vos mots. Nous répondons en général le jour même sur WhatsApp, et sous un jour ouvré par e-mail. Pour un projet sur mesure, la première visite est gratuite.",
     whatsapp: "WhatsApp",
     form: {
       name: "Nom",
@@ -891,9 +891,8 @@ export const fr: Dictionary = {
         "Installé pour cette pharmacie seule",
       ],
       results: [
-        "Deux à trois heures de saisie gagnées chaque jour, plus de 60 heures par mois",
-        "Plus de 90 % d'erreurs de saisie en moins",
         "Registres remplis à partir de l'historique de la pharmacie",
+        "Le personnel traite les cas particuliers au lieu de retaper les mêmes informations",
       ],
     },
     "hotel-operations": {
@@ -917,9 +916,8 @@ export const fr: Dictionary = {
         "Installé pour cet hôtel seul",
       ],
       results: [
-        "Plus de 90 % d'erreurs de facturation en moins",
-        "Environ deux heures de calcul en moins par jour à la réception, près de 50 heures par mois",
         "Taxes et commissions appliquées de la même façon sur chaque ligne",
+        "La réception ne calcule plus chaque facture à la main",
       ],
     },
     "transport-manifests": {
@@ -943,40 +941,13 @@ export const fr: Dictionary = {
         "Installé pour cette société seule",
       ],
       results: [
-        "Paperasse avant départ ramenée d'une heure par voyage à quelques minutes",
-        "Plus de 90 % d'erreurs de paperasse en moins aux points de contrôle",
         "Manifestes construits à partir des informations déjà dans le système",
-      ],
-    },
-    "school-operations": {
-      metaTitle: "SchoolOS : élèves, frais et présences au même endroit",
-      metaDescription: "Un seul système pour les élèves, les enseignants, les frais, les présences et la boutique de l'école, qui fonctionne sans internet.",
-      title: "SchoolOS, dossiers élèves et scolarité",
-      summary: "Un seul système pour les élèves, les enseignants, les frais, les présences et la boutique de l'école, qui fonctionne sans internet sur les ordinateurs de l'école.",
-      description: "Un groupe scolaire privé suivait les inscriptions, les frais, les présences et les ventes de la boutique dans des registres et des tableurs séparés. SchoolOS réunit tout au même endroit, sur les ordinateurs que le personnel utilise déjà.",
-      client: "Écoles Al-Baraka · Éducation",
-      problem: "Les dossiers des élèves, les frais, les présences et la caisse de la boutique étaient chacun tenus ailleurs. Pour répondre à une question simple, comme savoir quelles familles devaient encore des frais, il fallait recouper plusieurs registres à la main. Et les présences n'étaient à jour que jusqu'à la dernière recopie.",
-      solution: "Un seul système pour les élèves, les enseignants, les frais, les présences, les finances et la caisse de la boutique. Il s'installe sur les ordinateurs de l'école et y garde ses données, donc il continue de fonctionner quand internet coupe. Sur un campus où l'on ne peut pas compter sur la connexion, ça compte.",
-      tags: [
-        "Dossiers élèves",
-        "Frais de scolarité",
-        "Présences",
-      ],
-      tools: [
-        "Installé sur les ordinateurs de l'école",
-        "Données gardées dans l'école",
-        "Fonctionne sans internet",
-        "Installé pour ce groupe scolaire seul",
-      ],
-      results: [
-        "Deux à trois heures d'administratif gagnées chaque jour, plus de 60 heures par mois",
-        "Plus de 90 % d'erreurs en moins sur les frais et les présences",
-        "Fonctionne sans internet sur les ordinateurs de l'école",
+        "Le personnel vérifie les papiers du départ au lieu de les écrire à la main",
       ],
     },
     "restaurant-pos": {
       metaTitle: "Caisse restaurant, café et boulangerie",
-      metaDescription: "Une caisse pensée pour le vrai rythme de la salle, au service à table comme au comptoir. Bientôt disponible dans Diwan, d'OUAQT.",
+      metaDescription: "Une caisse pensée pour le vrai rythme de la salle, au service à table comme au comptoir. Disponible maintenant dans Diwan, d'OUAQT.",
       title: "Caisse restaurant & café",
       summary: "Une caisse pensée pour le vrai rythme de la salle, au service à table comme au comptoir de la boulangerie.",
       description: "Les commandes, la cuisine et la recette du jour étaient suivies à trois endroits différents. La caisse réunit tout et s'adapte au rythme de chaque établissement.",
@@ -995,9 +966,8 @@ export const fr: Dictionary = {
         "Installé pour cette entreprise seule",
       ],
       results: [
-        "Comptage de fermeture ramené de plus d'une heure à quelques minutes chaque soir",
-        "La recette correspond à la caisse sans vérification à la main, plus de 90 % d'erreurs en moins",
         "Commandes, cuisine et rapports du jour dans un seul système",
+        "Le comptage de fermeture se lit dans la caisse au lieu d'être refait à la main",
       ],
     },
   },
@@ -1006,10 +976,10 @@ export const fr: Dictionary = {
   companyHome: {
     eyebrow: "Diwan · Mizan",
     heading: "Les logiciels de gestion des entreprises, du petit commerce à la grande société.",
-    body: "Nos logiciels tournent sur vos propres ordinateurs, même sans internet, en français et en arabe, avec les moyens de paiement d'ici. Diwan pour les commerces, Mizan pour la gestion commerciale et la comptabilité, et des systèmes sur mesure quand votre activité sort du cadre.",
+    body: "Nos logiciels tournent sur vos propres ordinateurs, même sans internet, en arabe, en français et en anglais, avec les moyens de paiement d'ici. Diwan pour les commerces, Mizan pour la gestion commerciale et la comptabilité, et des systèmes sur mesure quand votre activité sort du cadre.",
     primary: "Nos produits",
     secondary: "Parler à notre équipe",
-    facts: ["Essai gratuit", "Téléphone ou ordinateur", "Fonctionne sans internet", "Vos données restent chez vous"],
+    facts: ["Essai gratuit", "Windows et Mac", "Fonctionne sans internet", "Vos données restent chez vous"],
     productsEyebrow: "Nos produits",
     productsHeading: "Un logiciel pour chaque type d'entreprise.",
     productsBody: "Un commerce a besoin d'une caisse et d'un stock. Une société a besoin de factures et d'une comptabilité. Chacun a son logiciel, conçu ici et soutenu par la même équipe.",
@@ -1018,7 +988,7 @@ export const fr: Dictionary = {
     ctaPrimary: "Voir nos produits",
     ctaWhatsapp: "Écrire sur WhatsApp",
     stats: [
-      { value: "122", label: "systèmes en service chaque jour" },
+      { value: "2", label: "logiciels : Diwan et Mizan" },
       { value: "9", label: "métiers prêts à l'emploi dans Diwan" },
       { value: "3", label: "langues : arabe, français, anglais" },
       { value: "0", label: "connexion internet nécessaire au quotidien" },
@@ -1047,16 +1017,16 @@ export const fr: Dictionary = {
     chip: "Écritures comptables automatiques",
     eyebrow: "Mizan, le logiciel des entreprises",
     heading: "Gérez vos ventes et vos comptes, sans être comptable.",
-    intro: "Avec Mizan, vous faites vos devis, vos factures et vos achats, vous suivez votre stock et votre trésorerie, et la comptabilité se tient toute seule derrière. Votre comptable y retrouve les états qu'il connaît. Tout reste sur votre ordinateur, même sans internet.",
+    intro: "Avec Mizan, vous faites vos devis, vos factures et vos achats, vous suivez votre stock et votre trésorerie, et la comptabilité se tient toute seule derrière. Votre comptable y retrouve les états qu'il connaît. Tout reste sur les ordinateurs de votre entreprise, même sans internet.",
     download: "Télécharger Mizan",
     demo: "Essayer la démo",
     reassurance: ["Windows et Mac", "Fonctionne sans internet", "Vos données restent chez vous", "Français, arabe et anglais"],
     impact: [
       { value: "Un seul logiciel", label: "Ventes, achats, stock, trésorerie et comptabilité" },
       { value: "Sans internet", label: "Tout tourne sur votre ordinateur" },
-      { value: "Chez vous", label: "Vos chiffres ne quittent pas votre ordinateur" },
+      { value: "Au bureau", label: "Vos comptes restent sur vos ordinateurs, jamais sur nos serveurs" },
       { value: "Deux modes", label: "Gestion pour le patron, Comptable pour le comptable" },
-      { value: "Paiements d'ici", label: "Bankily, Masrvi, Sedad et les autres" },
+      { value: "Paiements d'ici", label: "Bankily, Masrvi, BimBank, SEDAD et Click" },
     ],
     startEyebrow: "Pour commencer",
     startHeading: "Prêt à facturer le jour même.",
@@ -1072,12 +1042,12 @@ export const fr: Dictionary = {
     faqEyebrow: "Questions",
     faqHeading: "Ce qu'on nous demande sur Mizan.",
     faq: [
-      { q: "Mizan a-t-il besoin d'internet ?", a: "Non. Mizan tourne entièrement sur votre ordinateur. Internet ne sert qu'à le télécharger et à l'activer." },
+      { q: "Mizan a-t-il besoin d'internet ?", a: "Non. Mizan tourne entièrement sur votre ordinateur. Internet ne sert qu'à l'installer, le mettre à jour et payer l'abonnement." },
       { q: "Sur quels ordinateurs marche-t-il ?", a: "Sur Windows et sur Mac. Le même logiciel, avec les mêmes écrans." },
       { q: "Mon comptable peut-il travailler dessus ?", a: "Oui. Le mode Comptable lui ouvre les journaux, le grand livre, la balance, le bilan et le compte de résultat, alimentés par tout ce que l'entreprise enregistre." },
-      { q: "Puis-je gérer plusieurs entreprises ?", a: "Oui. Un même ordinateur peut tenir plusieurs entreprises, chacune avec ses propres comptes." },
+      { q: "Puis-je gérer plusieurs entreprises ?", a: "Oui. Un même ordinateur peut tenir plusieurs entreprises, chacune avec ses propres comptes et son propre abonnement." },
       { q: "Puis-je reprendre mes clients et mes articles ?", a: "Oui, depuis un fichier Excel. Vous pouvez aussi exporter vos listes et vos états vers Excel." },
-      { q: "Où sont gardées mes données ?", a: "Sur votre ordinateur, et nulle part ailleurs. Mizan fait une copie de sauvegarde que vous pouvez garder sur une clé USB." },
+      { q: "Où sont gardées mes données ?", a: "Sur les ordinateurs de votre entreprise, et nulle part ailleurs. Quand plusieurs ordinateurs partagent les comptes, ils le font par le réseau de votre bureau, jamais par nos serveurs. Mizan fait aussi une copie de sauvegarde que vous pouvez garder sur une clé USB." },
     ],
     faqPrice: { q: "Combien coûte Mizan ?", a: "{trial} d'essai gratuit, puis {monthly} par mois, sans frais d'activation. Un seul prix pour toute l'entreprise." },
     ctaHeading: "Votre comptabilité, enfin simple.",
@@ -1088,7 +1058,7 @@ export const fr: Dictionary = {
       { title: "Ventes et achats", body: "Devis, bon de commande, bon de livraison, facture et avoir, chacun transformé dans le suivant en un clic. La même chaîne côté fournisseurs." },
       { title: "Clients et fournisseurs", body: "Conditions de paiement, plafond de crédit, soldes, factures en retard et relevés, avec une relance envoyée sur WhatsApp." },
       { title: "Stock", body: "Biens et services, prix et TVA, stock minimum, mouvements et inventaire. Les bons de livraison et de réception font bouger le stock pour vous." },
-      { title: "Caisse, banque et applications de paiement", body: "La caisse, la banque et chaque application comme un compte à part : Bankily, Masrvi, Sedad et les autres. Un règlement peut solder plusieurs factures." },
+      { title: "Caisse, banque et applications de paiement", body: "La caisse, la banque et chaque application comme un compte à part : Bankily, Masrvi, BimBank, SEDAD, Click et d'autres. Un règlement peut solder plusieurs factures." },
       { title: "Comptabilité", body: "Journaux, grand livre, balance, bilan et compte de résultat simplifiés. Chaque facture passe son écriture, et une écriture ne se modifie jamais : elle se contre-passe." },
       { title: "Fait pour ici", body: "L'ouguiya, le plan comptable mauritanien et le SYSCOHADA pour le Sénégal et le Mali. Français, arabe et anglais, import et export Excel." },
       { title: "Utilisateurs et rôles", body: "Chaque personne a son compte : administrateur, comptable, commercial ou caissier. Chacun voit ce qui le concerne." },
@@ -1110,7 +1080,7 @@ export const fr: Dictionary = {
     macApple: "Mac avec puce Apple",
     macIntel: "Mac Intel",
     macAppleHint: "M1, M2, M3, M4, depuis fin 2020",
-    macIntelHint: "Les Mac d'avant 2020",
+    macIntelHint: "Les Mac à processeur Intel",
     windowsHint: "Windows 10 et 11, 64 bits",
     forThisComputer: "Pour cet ordinateur",
     otherVersions: "Les autres versions",
@@ -1162,7 +1132,7 @@ export const fr: Dictionary = {
       { title: "Services et cabinets", body: "Devis puis factures de prestations, sans stock à gérer, et ce que chaque client vous doit." },
       { title: "Import et export", body: "Commandes et réceptions chez les fournisseurs, stock à l'arrivée, ventes et règlements dans leurs comptes." },
       { title: "Industrie et ateliers", body: "Achats de matières, mouvements de stock et inventaire, factures et comptabilité sans ressaisie." },
-      { title: "Plusieurs sociétés", body: "Plusieurs entreprises sur le même ordinateur, chacune avec ses comptes, ses documents et ses utilisateurs." },
+      { title: "Plusieurs sociétés", body: "Plusieurs entreprises sur le même ordinateur, chacune avec ses comptes, ses documents, ses utilisateurs et son abonnement." },
     ],
     flowEyebrow: "Comment il travaille",
     flowHeading: "Du devis au bilan, sans rien ressaisir.",
@@ -1179,7 +1149,7 @@ export const fr: Dictionary = {
     flowAccountsBody: "L'administrateur, le comptable, le commercial et le caissier ont chacun leur accès, sur leur ordinateur ou sur un poste partagé.",
     pricingEyebrow: "Tarifs",
     pricingHeading: "Un prix clair pour toute l'entreprise.",
-    pricingBody: "Vous essayez Mizan gratuitement, puis vous vous abonnez pour continuer. Un seul prix quelle que soit la taille de l'entreprise, et rien à installer chez vous : vous le téléchargez et vous commencez.",
+    pricingBody: "Vous essayez Mizan gratuitement, puis vous vous abonnez pour continuer. Un seul prix quelle que soit la taille de l'entreprise, et aucune visite d'installation : vous le téléchargez, vous l'installez et vous commencez.",
     pricingLabel: "Abonnement",
     pricingPerMonth: "par mois",
     pricingActivation: "Sans frais d'activation",
@@ -1187,7 +1157,7 @@ export const fr: Dictionary = {
     pricingAll: "Gestion commerciale et comptabilité, tout compris",
     pricingDevices: "Jusqu'à {devices} ordinateurs, puis {extra} par mois pour chaque ordinateur en plus",
     pricingUsers: "Chaque personne avec son compte et son rôle",
-    pricingPayment: "Paiement par Bankily, Masrvi, Sedad ou une autre application",
+    pricingPayment: "Paiement par Bankily, Masrvi, BimBank, SEDAD ou Click",
     pricingLengths: "Payez pour 1, 2, 3 ou 6 mois, ou pour un an",
     pricingCta: "Voir tous les tarifs",
     downloadEyebrow: "Télécharger",

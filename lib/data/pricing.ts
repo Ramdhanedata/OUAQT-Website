@@ -98,17 +98,20 @@ export const pricing: PriceBook = {
  * the pricing pages never fall back to "price coming soon" for a price that
  * has in fact been decided. The payment page does not read it.
  *
- * The month (1 300), two months (2 600), three months (3 900), an extra
- * device (3 000, one price) and the setup visit (5 000) are Adel's figures of
- * 2026-11-06 (migrations 0035, 0036, 0038). Two months at 2 300 and three
- * at 3 500 are the launch prices he set in the admin settings by 2026-11-13.
+ * The extra device (3 000, one price) and the setup visit (5 000) are Adel's
+ * figures of 2026-11-06 (migrations 0035, 0036, 0038).
+ *
+ * The month, two months and three months were repriced on 2026-12-01
+ * (website audit) so that a longer length never costs more a month than a
+ * shorter one. Launch: 1 500, 2 800, 4 000, 7 500, 15 000. Standard: 1 800,
+ * 3 500, 5 100, 9 000, 18 000. The same figures go into the admin settings.
  */
 const builderList: Record<Plan, { standard: number | null; launch: number | null }> = {
   annual: pricing.annualLicence,
   semiannual: { standard: 9_000, launch: 7_500 },
-  quarterly: { standard: 3_900, launch: 3_500 },
-  bimonthly: { standard: 2_600, launch: 2_300 },
-  monthly: { standard: 1_300, launch: null },
+  quarterly: { standard: 5_100, launch: 4_000 },
+  bimonthly: { standard: 3_500, launch: 2_800 },
+  monthly: { standard: 1_800, launch: 1_500 },
   perpetual: pricing.perpetualLicence,
   extra_device: { standard: 3_000, launch: null },
   setup_visit: { standard: 5_000, launch: null },

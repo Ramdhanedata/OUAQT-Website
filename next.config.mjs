@@ -88,6 +88,19 @@ const nextConfig = {
    * /app/ send to its page, /app/index.html, from middleware.ts (phoneAppDoor),
    * which also hands a test iPhone its pass on the way.
    */
+  /*
+   * The school case study came off the site on 2026-12-01 (website audit).
+   * Anyone holding its old address lands on the list of our work instead.
+   */
+  async redirects() {
+    return [
+      {
+        source: "/:lang(fr|en|ar)/projects/school-operations",
+        destination: "/:lang/projects",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: security },

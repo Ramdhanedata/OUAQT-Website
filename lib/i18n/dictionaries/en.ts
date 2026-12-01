@@ -5,15 +5,15 @@
 export const en = {
   meta: {
     siteTitle: "Management and accounting software in Mauritania: Diwan and Mizan | OUAQT",
-    siteDescription: "OUAQT makes management software for Mauritanian businesses: Diwan for shops, Mizan for invoicing and accounting, and custom systems. Offline, in French and Arabic.",
+    siteDescription: "OUAQT makes management software for Mauritanian businesses: Diwan for shops, Mizan for invoicing and accounting, and custom systems. Offline, in Arabic, French and English.",
     diwanTitle: "POS and business management software in Mauritania | OUAQT",
     diwanDescription: "Till, stock and business management software for shops and SMEs in Mauritania: pharmacy, shop, restaurant, hotel. Downloaded and installed in minutes, works offline.",
-    projectsTitle: "Custom software in Mauritania: 122 systems in daily use | OUAQT",
-    projectsDescription: "Mines, pharmacies, hotels, transport, restaurants and schools: the systems we built to order, and what each one changed.",
+    projectsTitle: "Custom software in Mauritania: systems built to order | OUAQT",
+    projectsDescription: "Mines, pharmacies, hotels, transport and restaurants: the systems we built to order, and what each one changed.",
     aboutTitle: "About OUAQT: business management software made in Nouakchott, Mauritania",
     aboutDescription: "OUAQT makes management software for businesses in Mauritania: Diwan, Mizan and custom systems that work offline. Our mission, values and founder.",
     contactTitle: "Contact: business software in Nouakchott | OUAQT",
-    contactDescription: "A question about Diwan, a demo or a custom project: write to us. We usually reply within one business day, by email or on WhatsApp.",
+    contactDescription: "A question about Diwan or Mizan, a demo or a custom project: write to us. We usually answer the same day on WhatsApp, and within one business day by email.",
     termsTitle: "Licence and terms of use | OUAQT",
     termsDescription:
       "Who owns an OUAQT system, what your licence covers, and how it renews.",
@@ -76,8 +76,8 @@ export const en = {
 
   projectsPage: {
     eyebrow: "Custom work",
-    heading: "122 systems built to order, in use every day.",
-    body: "Before Diwan there were these projects, and there still are. Each one starts with a visit: we learn how the business runs, bring its old records across, and set the software up for that client alone. Mines, pharmacies, hotels, transport, restaurants and schools: here is a selection.",
+    heading: "Systems built to order, in use every day.",
+    body: "Before Diwan there were these projects, and there still are. Each one starts with a visit: we learn how the business runs, bring its old records across, and set the software up for that client alone. Mines, pharmacies, hotels, transport and restaurants: here is a selection.",
     all: "All",
   },
 
@@ -147,7 +147,7 @@ export const en = {
     intro:
       "Diwan and Mizan are downloaded and installed the same day, with a free trial. Custom software we build and install at your site. Either way the software runs on your own devices and needs no internet connection for daily work.",
     freeVisit: "Before anything is agreed, our first visit to understand how you work is free.",
-    scope: "These prices are the same for every ready-to-install OUAQT product.",
+    scope: "These prices apply to the systems we install at your site. Diwan and Mizan have their own prices, above.",
     launchScope:
       "Launch pricing is for our first {clients} clients. The struck-through figure is the standard price, and it is what every client after them pays.",
     standardLabel: "Standard price",
@@ -196,7 +196,7 @@ export const en = {
     },
     included: {
       heading: "Included in the licence",
-      lead: "For as long as the licence is renewed it covers everything below, and new modules are not part of it.",
+      lead: "For a system we install, as long as the licence is renewed it covers everything below, and new modules are not part of it.",
       items: [
         "Installation on up to {devices} devices at the same site",
         "Moving the software to a replacement machine after a breakdown, a theft or an upgrade, at no charge while the total stays within {devices}",
@@ -209,13 +209,13 @@ export const en = {
     },
     quoted: {
       heading: "Quoted separately",
-      lead: "A new module is a screen or a process that does not exist yet, and it is always quoted separately.",
+      lead: "For a system we install, a new module is a screen or a process that does not exist yet, and it is always quoted separately.",
       items: [
-        "Accounting",
+        "Accounting inside your system",
         "Payroll",
         "A second branch",
         "Deliveries",
-        "A mobile app",
+        "A phone version of your system",
         "A connection to another system",
       ],
     },
@@ -235,15 +235,15 @@ export const en = {
         },
         {
           q: "Where is my data stored?",
-          a: "On your own devices, and backing them up happens on your own media. When you have two devices, what is entered on one passes through our servers, encrypted, to reach the other, and is then deleted from them: the privacy page explains how.",
+          a: "On your own devices, and backing them up happens on your own media. When you have two devices, what is entered on one passes through our servers, encrypted, to reach the other, and is then deleted from them: the privacy page explains how. Mizan is different: its computers share the books over your own office network, never through our servers.",
         },
         {
           q: "What happens if I do not renew?",
-          a: "Entering new data is suspended, and updates and support stop. You can always read and export everything already recorded.",
+          a: "For a system we install, entering new data is suspended until payment, and updates and support stop. Diwan and Mizan first keep working normally during the grace period set out in the terms, then turn read-only. Either way, you can always read and export everything already recorded.",
         },
         {
           q: "Can I pay in instalments?",
-          a: "Yes for installation, in two payments, the first at signature and the second when the software goes live. The perpetual licence is paid in one go, and the annual licence once a year. Software you build yourself is paid for one month, two months, three, six or a year, as you choose.",
+          a: "Yes for installation, in two payments, the first at signature and the second when the software goes live. The perpetual licence is paid in one go, and the annual licence once a year. Diwan and Mizan are paid for one month, two months, three, six or a year, as you choose.",
         },
         {
           q: "What is the difference between a modification and a new module?",
@@ -274,7 +274,7 @@ export const en = {
       },
       selfLicence: {
         h: "What you are buying",
-        b: "You are not buying the software, you are buying the right to use it in your business, on at most {devices} devices. The annual licence renews each year and can be cancelled before the renewal date. You can also pay for one, two, three or six months: it then renews the same way, at the end of each length paid for. The perpetual licence is paid once and does not renew.",
+        b: "You are not buying the software, you are buying the right to use it in your business, on at most {devices} devices. The annual licence renews each year and can be cancelled before the renewal date. You can also pay for one, two, three or six months: it then renews the same way, at the end of each length paid for. The perpetual licence is only offered for the systems we install, in part two.",
       },
       payment: {
         h: "Payment",
@@ -302,7 +302,7 @@ export const en = {
       },
       selfData: {
         h: "Your data stays yours",
-        b: "Your sales, your stock, your movements and your customers' accounts are kept on your devices. When you have several devices, they exchange them over the internet: this data passes through our servers encrypted, with a key derived from your serial number. We do not read it or use it, and it is deleted as soon as your other devices have received it, after 45 days at most. Because we keep your serial numbers, we could technically decrypt it; we do not. Beyond that, what we hold is limited to what it takes to prepare your software and manage your licence: your account, the trade you chose, the configuration that comes out of it, your logo, the product list you imported at the start, your serial numbers, your devices and your payments.",
+        b: "Your sales, your stock, your movements and your customers' accounts are kept on your devices. When you have several devices, they exchange them over the internet: this data passes through our servers encrypted, with a key derived from your serial number. We do not read it or use it, and it is deleted as soon as your other devices have received it, after 45 days at most. Because we keep your serial numbers, we could technically decrypt it; we do not. Mizan works differently: its computers share the books over your own office network, and none of it passes through our servers. Beyond that, what we hold is limited to what it takes to prepare your software and manage your licence: your account, the trade you chose, the configuration that comes out of it, your logo, the product list you imported at the start, your serial numbers, your devices and your payments.",
       },
       selfSupport: {
         h: "What the licence includes",
@@ -389,7 +389,7 @@ export const en = {
         "What OUAQT holds about you, and what it never has. This page covers this site, Diwan and Mizan, and the systems we install at your premises.",
       collect: {
         h: "What this site collects",
-        b: "On ordinary pages, what you type into the contact form: your name, your email address or phone, your message and the language you were reading. To know how many people visit, each page shown is counted with a random number your browser tab makes up and forgets when it closes, the page and whether it is a phone or a computer; a press on a download button is counted the same way, with the system it is for. No IP address, no cookie, nothing that says who you are. If you arrive through the link or QR code of one of our sales representatives, a cookie keeps their code for 30 days, so we know who introduced you to OUAQT; it holds nothing else. This site carries no advertising tracker and no third-party analytics.",
+        b: "On ordinary pages, what you type into the contact form: your name, your email address or phone, your message and the language you were reading. To know how many people visit, each page shown is counted with a random number your browser tab makes up and forgets when it closes, the page and whether it is a phone or a computer; a press on a download button is counted the same way, with the system it is for. No IP address, nothing that says who you are, and no cookie on an ordinary visit. If you arrive through the link or QR code of one of our sales representatives, a cookie keeps their code for 30 days, so we know who introduced you to OUAQT; it holds nothing else. This site carries no advertising tracker and no third-party analytics.",
       },
       builder: {
         h: "When you use Diwan or Mizan",
@@ -397,7 +397,7 @@ export const en = {
       },
       neverReceived: {
         h: "Your sales and your customers",
-        b: "Once the software is installed, your sales, your stock, your movements and your customers' accounts are kept on your devices. When you have several devices, they exchange them over the internet: this data passes through our servers encrypted, with a key derived from your serial number. We do not read it or use it, and it is deleted as soon as your other devices have received it, after 45 days at most. Because we keep your serial numbers, we could technically decrypt it; we do not. The product list you import at the start is there to prepare your software.",
+        b: "Once the software is installed, your sales, your stock, your movements and your customers' accounts are kept on your devices. When you have several devices, they exchange them over the internet: this data passes through our servers encrypted, with a key derived from your serial number. We do not read it or use it, and it is deleted as soon as your other devices have received it, after 45 days at most. Because we keep your serial numbers, we could technically decrypt it; we do not. Mizan works differently: its computers share the books over your own office network, and none of it passes through our servers. The product list you import at the start is there to prepare your software.",
       },
       ai: {
         h: "Artificial intelligence",
@@ -417,7 +417,7 @@ export const en = {
       },
       sharing: {
         h: "Who else has access",
-        b: "Nobody else. Your contact message passes through the service that carries our email so it can reach our inbox. We never sell your information and we pass it to nobody for commercial purposes.",
+        b: "Nobody beyond the services named on this page: our database host and Vercel, the artificial intelligence service described above, and the service that carries our email, through which your contact message reaches our inbox. We never sell your information and we pass it to nobody for commercial purposes.",
       },
       retention: {
         h: "How long we keep it",
@@ -468,7 +468,7 @@ export const en = {
     eyebrow: "About OUAQT",
     heading: "Management software for the businesses that keep the economy running.",
     intro1:
-      "OUAQT is a software company based in Nouakchott. We make management software for small and medium-sized businesses: sales, stock, billing, staff, and the reports an owner reads at the end of the day. Pharmacies, shops, restaurants, hotels and transport companies rely on it for their daily work.",
+      "OUAQT is a software company based in Nouakchott. We make management software for small and medium-sized businesses: sales, stock, billing, staff, and the reports an owner reads at the end of the day. It is made for pharmacies, shops, restaurants, hotels and transport companies.",
     intro2:
       "We offer two programs and one service. With Diwan, shop owners pick their trade and download their software in a few minutes. Mizan keeps a company's invoicing and accounting. And companies whose work needs something more specific get a system built and installed for them by our team.",
     offerHeading: "What we provide",
@@ -491,7 +491,7 @@ export const en = {
       },
       support: {
         title: "Setup, training and support",
-        detail: "We help you install it, train your staff, and stay reachable on WhatsApp afterwards, in Arabic, French or English.",
+        detail: "Diwan and Mizan install in a few minutes on your own. If you would rather we did it, we come to install and train your staff, as a paid installation visit. Afterwards we stay reachable on WhatsApp, in Arabic, French or English.",
       },
     },
     missionEyebrow: "Our mission",
@@ -539,8 +539,8 @@ export const en = {
     whyHeading: "Why businesses choose OUAQT",
     why: {
       proven: {
-        title: "122 systems in daily use",
-        detail: "Across mining, pharmacy, hotels, transport, food service and education, each one built around the way its client works.",
+        title: "Built from real client work",
+        detail: "Our software grew out of systems we built and installed for mining, pharmacy, hotel, transport and food service clients, each around the way its client works.",
       },
       offline: {
         title: "It keeps working when the internet doesn't",
@@ -577,8 +577,8 @@ export const en = {
         detail: "Product and data work on how organisations collect their data and put it to use.",
       },
       snim: {
-        title: "Process automation at SNIM",
-        detail: "Took a process that ran for three days and got it done in eight hours, at one of Mauritania's largest industrial companies.",
+        title: "Data analysis internship at SNIM",
+        detail: "Data work at one of Mauritania's largest industrial companies.",
       },
       undp: {
         title: "UNDP Knowledge Future Skills Academy winner, 2025",
@@ -711,7 +711,7 @@ export const en = {
       { title: "Closing the till", body: "At night you count and the difference shows. No float to type: the next day's till opens by itself." },
       { title: "Receipts for your trade", body: "The table for a restaurant, the room and dates for a hotel, the seat and departure for a ticket." },
       { title: "On your phone too", body: "Your software opens on a computer or on a phone, with no app store. Each counts as one device, and what you do on one appears on the other." },
-      { title: "French and Arabic", body: "The software speaks your staff's language, receipts included." },
+      { title: "Arabic, French and English", body: "The software speaks your staff's language, receipts included." },
     ],
 
     tradesEyebrow: "Trades",
@@ -750,9 +750,9 @@ export const en = {
     whyHeading: "Made for small and medium businesses, and for the way they work.",
     why: [
       { title: "No internet needed", body: "The software works on your devices. Internet is only for installing, updating and paying for the licence." },
-      { title: "Your data stays with you", body: "Your sales, your stock and your customers' accounts are kept on your devices. Between them they travel encrypted, and we do not read them." },
+      { title: "Your data stays with you", body: "Your sales, your stock and your customers' accounts are kept on your devices, not on ours. When Diwan passes them from one device to another, they travel encrypted and we do not read them." },
       { title: "Local payment", body: "By Bankily, Masrvi, BimBank, SEDAD or Click, for one month, two months, three, six or a year. You see the amount before you pay." },
-      { title: "A team that answers", body: "A question or a problem: write to us on WhatsApp. We usually answer the same day, in French or Arabic." },
+      { title: "A team that answers", body: "A question or a problem: write to us on WhatsApp. We usually answer the same day, in Arabic, French or English." },
     ],
 
     pricingEyebrow: "Prices",
@@ -787,15 +787,15 @@ export const en = {
     faq1: "Does the software work without internet?",
     faq1Body: "Yes. It installs on the business computer or opens on your phone, and works there. Internet is only for installing, updating and paying.",
     faq2: "Who sees my sales and my customers?",
-    faq2Body: "Only you. Your sales, your stock and your customers' accounts are kept on your devices. Between your devices they pass encrypted through our servers, which do not read them and delete them once delivered.",
+    faq2Body: "You, and the people you give access to. Your sales, your stock and your customers' accounts are kept on your devices. Between your devices they pass encrypted through our servers, which do not read them and delete them once delivered, after 45 days at most.",
     faq3: "How many devices can I use it on?",
     faq3Body: "Two, computers or phones: for example the shop computer and your phone. Each counts as one device and works without internet. As soon as they have internet, what is entered on one appears on the other.",
     faq4: "What happens when the free trial ends?",
-    faq4Body: "The software stops and shows the payment window. Your data stays on your device, and you can save a copy of it from that window. As soon as the licence is paid, it opens again by itself.",
+    faq4Body: "The software turns read-only and shows the payment window. Everything you recorded stays on screen and you can save a copy of it, but no new sale can be entered. As soon as the licence is paid, it opens again by itself.",
     faq5: "What if my trade is not on the list?",
     faq5Body: "Tell us from the list of trades, with your number. More trades are on the way, and if your need is particular we can build it to order.",
     faq6: "What if I need help?",
-    faq6Body: "Write to us on WhatsApp. We usually answer the same day, in French or Arabic.",
+    faq6Body: "Write to us on WhatsApp. We usually answer the same day, in Arabic, French or English.",
 
     ctaHeading: "Equip your business today.",
     ctaBody: "Choose your business, download Diwan and start selling the same day. For a custom project, let us talk first.",
@@ -807,7 +807,7 @@ export const en = {
   contact: {
     eyebrow: "Contact",
     heading: "Let us talk about your business.",
-    body: "A question about Diwan, help installing it, or a custom project in mind: write to us in your own words. We usually reply within one business day. For a custom project, the first visit is free.",
+    body: "A question about Diwan or Mizan, help installing them, or a custom project in mind: write to us in your own words. We usually answer the same day on WhatsApp, and within one business day by email. For a custom project, the first visit is free.",
     whatsapp: "WhatsApp",
     form: {
       name: "Name",
@@ -855,7 +855,7 @@ export const en = {
   projects: {
     "gmm-mining": {
       metaTitle: "GMM: daily reconciliation from 4 hours to 25 minutes",
-      metaDescription: "Block tracking in three languages that brought the daily reconciliation down from four hours to twenty five minutes, on the mine site.",
+      metaDescription: "Bloc tracking in three languages that brought the daily reconciliation down from four hours to twenty-five minutes, on the mine site.",
       title: "GMM Bloc Tracking & Reconciliation",
       summary: "Bloc tracking in three languages that cut daily reconciliation from four hours to twenty-five minutes.",
       description: "Every day, GMM spent four hours reconciling bloc movements by hand. We replaced that with a system built around how the field crews already work, in the three languages they use.",
@@ -900,9 +900,8 @@ export const en = {
         "Set up for this pharmacy alone",
       ],
       results: [
-        "Two to three hours of typing saved every day, more than 60 hours a month",
-        "More than 90% fewer entry errors",
         "Medicine records filled in from the pharmacy's own history",
+        "Staff handle the exceptions instead of retyping the same details",
       ],
     },
     "hotel-operations": {
@@ -926,9 +925,8 @@ export const en = {
         "Set up for this hotel alone",
       ],
       results: [
-        "More than 90% fewer billing errors",
-        "About two hours of calculation a day taken off the front desk, roughly 50 hours a month",
         "Taxes and commissions applied the same way on every line",
+        "The front desk no longer works out each bill by hand",
       ],
     },
     "transport-manifests": {
@@ -952,40 +950,13 @@ export const en = {
         "Set up for this company alone",
       ],
       results: [
-        "Departure paperwork cut from an hour a trip to a few minutes",
-        "More than 90% fewer paperwork errors at checkpoints",
         "Manifests built from trip and cargo details already in the system",
-      ],
-    },
-    "school-operations": {
-      metaTitle: "SchoolOS: pupils, fees and attendance in one place",
-      metaDescription: "One system for pupils, teachers, fees, attendance and the school shop, running without internet on the school's own computers.",
-      title: "SchoolOS Student Records & Tuition",
-      summary: "One system for students, teachers, fees, attendance and the school shop, working without internet on the school's own computers.",
-      description: "A private school group kept enrolments, fees, attendance and shop sales in separate books and spreadsheets. SchoolOS brings it all together, on the computers the staff already use.",
-      client: "Écoles Al-Baraka · Education",
-      problem: "Student files, fees, attendance and the shop till were each kept somewhere different. Answering a simple question, like which families still owed fees, meant checking several books by hand. Attendance was only as up to date as the last person who copied it out.",
-      solution: "One system for students, teachers, fees, attendance, finances and the shop till. It installs on the school's computers and keeps its data there, so it carries on working when the internet drops. On a campus where the connection can't be relied on, that matters.",
-      tags: [
-        "Student records",
-        "Fees",
-        "Attendance",
-      ],
-      tools: [
-        "Installed on the school's own computers",
-        "Data kept at the school",
-        "Works without internet",
-        "Set up for this school group alone",
-      ],
-      results: [
-        "Two to three hours of admin saved every day, more than 60 hours a month",
-        "More than 90% fewer errors in fees and attendance",
-        "Runs without internet on the school's own computers",
+        "Staff check the departure papers instead of writing them from scratch",
       ],
     },
     "restaurant-pos": {
       metaTitle: "Restaurant, cafe and bakery till",
-      metaDescription: "A till built for the real rhythm of the room, at the table and at the counter. Coming soon in Diwan by OUAQT.",
+      metaDescription: "A till built for the real rhythm of the room, at the table and at the counter. Now available in Diwan by OUAQT.",
       title: "Restaurant & Café Till",
       summary: "A till built around how the room really runs, for table service and the bakery counter.",
       description: "Orders, the kitchen and the day's takings were tracked in three different places. The till brings them together and adapts to the pace of each site.",
@@ -1004,9 +975,8 @@ export const en = {
         "Set up for this business alone",
       ],
       results: [
-        "Closing count cut from over an hour to a few minutes each night",
-        "Takings match the till without checking by hand, more than 90% fewer errors",
         "Orders, kitchen and daily reports in one system",
+        "The closing count is read from the till instead of rebuilt by hand",
       ],
     },
   },
@@ -1015,10 +985,10 @@ export const en = {
   companyHome: {
     eyebrow: "Diwan · Mizan",
     heading: "Management software for businesses, from the corner shop to the large company.",
-    body: "Our software runs on your own computers, even without internet, in French and Arabic, with the payment methods used here. Diwan for shops, Mizan for invoicing and accounting, and custom systems when your business is outside the usual.",
+    body: "Our software runs on your own computers, even without internet, in Arabic, French and English, with the payment methods used here. Diwan for shops, Mizan for invoicing and accounting, and custom systems when your business is outside the usual.",
     primary: "Our products",
     secondary: "Talk to our team",
-    facts: ["Free trial", "Phone or computer", "Works without internet", "Your data stays with you"],
+    facts: ["Free trial", "Windows and Mac", "Works without internet", "Your data stays with you"],
     productsEyebrow: "Our products",
     productsHeading: "Software for each kind of business.",
     productsBody: "A shop needs a till and a stock. A company needs invoices and accounts. Each has its own software, made here and backed by the same team.",
@@ -1027,7 +997,7 @@ export const en = {
     ctaPrimary: "See our products",
     ctaWhatsapp: "Write on WhatsApp",
     stats: [
-      { value: "122", label: "systems in daily use" },
+      { value: "2", label: "programs: Diwan and Mizan" },
       { value: "9", label: "trades ready to use in Diwan" },
       { value: "3", label: "languages: Arabic, French, English" },
       { value: "0", label: "internet connection needed day to day" },
@@ -1056,16 +1026,16 @@ export const en = {
     chip: "Accounting entries written for you",
     eyebrow: "Mizan, the software for companies",
     heading: "Run your sales and your books, without being an accountant.",
-    intro: "With Mizan you make your quotes, invoices and purchases, you follow your stock and your cash, and the accounting keeps itself behind them. Your accountant finds the statements he already knows. Everything stays on your computer, even without internet.",
+    intro: "With Mizan you make your quotes, invoices and purchases, you follow your stock and your cash, and the accounting keeps itself behind them. Your accountant finds the statements he already knows. Everything stays on your company's computers, even without internet.",
     download: "Download Mizan",
     demo: "Try the demo",
     reassurance: ["Windows and Mac", "Works without internet", "Your data stays with you", "French, Arabic and English"],
     impact: [
       { value: "One program", label: "Sales, purchases, stock, cash and accounting" },
       { value: "No internet", label: "Everything runs on your computer" },
-      { value: "At home", label: "Your figures never leave your computer" },
+      { value: "In your office", label: "Your books stay on your computers, never on our servers" },
       { value: "Two modes", label: "Gestion for the owner, Comptable for the accountant" },
-      { value: "Local payments", label: "Bankily, Masrvi, Sedad and the others" },
+      { value: "Local payments", label: "Bankily, Masrvi, BimBank, SEDAD and Click" },
     ],
     startEyebrow: "Getting started",
     startHeading: "Ready to invoice the same day.",
@@ -1081,12 +1051,12 @@ export const en = {
     faqEyebrow: "Questions",
     faqHeading: "What people ask us about Mizan.",
     faq: [
-      { q: "Does Mizan need internet?", a: "No. Mizan runs entirely on your computer. Internet is only used to download and activate it." },
+      { q: "Does Mizan need internet?", a: "No. Mizan runs entirely on your computer. Internet is only for installing, updating and paying for the subscription." },
       { q: "Which computers does it run on?", a: "Windows and Mac. The same software, with the same screens." },
       { q: "Can my accountant work in it?", a: "Yes. Comptable mode opens the journals, general ledger, trial balance, balance sheet and income statement, fed by everything the company records." },
-      { q: "Can I run several companies?", a: "Yes. One computer can keep several companies, each with its own books." },
+      { q: "Can I run several companies?", a: "Yes. One computer can keep several companies, each with its own books and its own subscription." },
       { q: "Can I bring in my clients and items?", a: "Yes, from an Excel file. You can also export your lists and reports to Excel." },
-      { q: "Where is my data kept?", a: "On your computer and nowhere else. Mizan makes a backup copy you can keep on a USB stick." },
+      { q: "Where is my data kept?", a: "On your company's computers and nowhere else. When several computers share the books, they do it over your own office network, never through our servers. Mizan also makes a backup copy you can keep on a USB stick." },
     ],
     faqPrice: { q: "How much does Mizan cost?", a: "A {trial} free trial, then {monthly} a month, with no activation fee. One price for the whole company." },
     ctaHeading: "Your accounts, simple at last.",
@@ -1097,7 +1067,7 @@ export const en = {
       { title: "Sales and purchases", body: "Quote, order, delivery note, invoice and credit note, each one turned into the next with one click. The same chain on the supplier side." },
       { title: "Clients and suppliers", body: "Payment terms, credit limits, balances, overdue invoices and statements, with a reminder sent on WhatsApp." },
       { title: "Stock", body: "Goods and services, prices and VAT, minimum stock, movements and inventory. Delivery notes and receipts move the stock for you." },
-      { title: "Cash, bank and payment apps", body: "Cash, bank and each payment app as its own account: Bankily, Masrvi, Sedad and the others. One payment can settle several invoices." },
+      { title: "Cash, bank and payment apps", body: "Cash, bank and each payment app as its own account: Bankily, Masrvi, BimBank, SEDAD, Click and others. One payment can settle several invoices." },
       { title: "Accounting", body: "Journals, general ledger, trial balance, simplified balance sheet and income statement. Every invoice writes its entry, and an entry is never edited, only reversed." },
       { title: "Made for here", body: "MRU, the Mauritanian chart of accounts and SYSCOHADA for Senegal and Mali. French, Arabic and English, Excel import and export." },
       { title: "Users and roles", body: "Each person has an account: administrator, accountant, sales or cashier. Each sees what concerns them." },
@@ -1119,7 +1089,7 @@ export const en = {
     macApple: "Mac with Apple chip",
     macIntel: "Intel Mac",
     macAppleHint: "M1, M2, M3, M4, since late 2020",
-    macIntelHint: "Macs from before 2020",
+    macIntelHint: "Macs with an Intel processor",
     windowsHint: "Windows 10 and 11, 64-bit",
     forThisComputer: "For this computer",
     otherVersions: "Other versions",
@@ -1171,7 +1141,7 @@ export const en = {
       { title: "Services and firms", body: "Quotes then invoices for your services, no stock to manage, and what each client owes you." },
       { title: "Import and export", body: "Orders and receipts from suppliers, stock on arrival, sales and payments in their own accounts." },
       { title: "Industry and workshops", body: "Raw material purchases, stock movements and stocktakes, invoices and accounting with nothing typed twice." },
-      { title: "Several companies", body: "Several companies on the same computer, each with its own accounts, documents and users." },
+      { title: "Several companies", body: "Several companies on the same computer, each with its own accounts, documents, users and subscription." },
     ],
     flowEyebrow: "How it works",
     flowHeading: "From quote to balance sheet, with nothing typed twice.",
@@ -1188,7 +1158,7 @@ export const en = {
     flowAccountsBody: "The administrator, the accountant, the sales staff and the cashier each have their own access, on their own computer or on a shared one.",
     pricingEyebrow: "Pricing",
     pricingHeading: "One clear price for the whole company.",
-    pricingBody: "You try Mizan free first, then subscribe to keep going. One price whatever the size of the company, and nothing to install at your site: you download it and start.",
+    pricingBody: "You try Mizan free first, then subscribe to keep going. One price whatever the size of the company, and no installation visit needed: you download it, install it and start.",
     pricingLabel: "Subscription",
     pricingPerMonth: "per month",
     pricingActivation: "No activation fee",
@@ -1196,7 +1166,7 @@ export const en = {
     pricingAll: "Sales management and accounting, everything included",
     pricingDevices: "Up to {devices} computers, then {extra} a month for each extra computer",
     pricingUsers: "Each person with their own account and role",
-    pricingPayment: "Pay with Bankily, Masrvi, Sedad or another app",
+    pricingPayment: "Pay with Bankily, Masrvi, BimBank, SEDAD or Click",
     pricingLengths: "Pay for 1, 2, 3 or 6 months, or for a year",
     pricingCta: "See all prices",
     downloadEyebrow: "Download",

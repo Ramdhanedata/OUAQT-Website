@@ -6,7 +6,7 @@ export const ar: BuilderCopy = {
 
   /* The page's title and description, for a search engine and a shared link. The page itself opens on the first step. */
   landing: {
-    title: "أنشئ برنامج متجرك",
+    title: "تنزيل ديوان لمؤسستك",
     intro:
       "اختر نوع نشاطك ونزِل برنامجه. تنشئ حسابك داخل البرنامج عند تشغيله أول مرة.",
   },

@@ -68,8 +68,11 @@ export function BuilderPrices({
     };
   });
 
+  /*
+   * No perpetual licence here: it is only sold with an installed system, and
+   * is shown with those prices further down (website audit, 2026-12-01).
+   */
   const rows: { plan: Plan; label: string; cadence: string }[] = [
-    { plan: "perpetual", label: b.perpetual.label, cadence: b.perpetual.cadence },
     { plan: "extra_device", label: b.extraDevice.label, cadence: b.extraDevice.cadence },
     { plan: "setup_visit", label: b.setupVisit.label, cadence: b.setupVisit.cadence },
   ];
