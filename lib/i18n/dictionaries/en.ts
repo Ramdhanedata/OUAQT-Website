@@ -1000,7 +1000,7 @@ export const en = {
       { value: "Ready in minutes", label: "Download it, open it and start working the same day" },
       { value: "Works offline", label: "Sales keep going when the internet drops" },
       { value: "In your language", label: "Arabic, French and English, receipts included" },
-      { value: "Support on WhatsApp", label: "A real person answers, usually the same day" },
+      { value: "Technical support 24/7", label: "Day and night, seven days a week" },
     ],
     sectorsLabel: "Already in use in",
   },
