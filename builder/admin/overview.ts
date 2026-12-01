@@ -6,6 +6,7 @@ import { getPrivateSettings } from "@/builder/db/private-settings";
 import { getPublicSettings, installersFor } from "@/builder/db/settings";
 import { readWithAppVersion } from "@/builder/licence/app-version";
 import { signingKeyIsSet } from "@/builder/licence/sign";
+import { MIZAN_PACK } from "@/builder/payment/pricing";
 import { checkDownloads, type DownloadCheck } from "./downloads-check";
 import {
   endingWithin,
@@ -45,6 +46,8 @@ import {
  * that is one quick read each; past that it wants a view.
  */
 
+/* A download of a Diwan trade, or an older one counted before downloads named their product. */
+const NOT_MIZAN = `pack.is.null,pack.neq.${MIZAN_PACK}`;
 const MANY = 5_000; // not-a-rule: a ceiling on each read, far above today's shop count
 const DAY = 86_400_000;
 const WEEK = 7 * DAY; // not-a-rule: the overview's "last 7 days"
@@ -135,12 +138,12 @@ export async function loadOverview(supabase: SupabaseClient, now = new Date()): 
     privateSettings,
     { data: businesses },
     { data: licenceRows },
-    { data: devices },
+    { data: allDevices },
     { count: paymentsWaiting },
     { count: paymentsReview },
     { count: codesWaiting },
     { count: requestsNew },
-    { data: monthPayments },
+    { data: allMonthPayments },
     { data: builderEvents },
     { data: lastBuilder },
     { data: lastVisit },
@@ -154,7 +157,8 @@ export async function loadOverview(supabase: SupabaseClient, now = new Date()): 
   ] = await Promise.all([
     getPublicSettings(),
     getPrivateSettings(),
-    supabase.from("businesses").select("id, name_latin, created_at").limit(MANY),
+    /* Diwan only: Mizan has its own page (/admin/mizan). */
+    supabase.from("businesses").select("id, name_latin, created_at").neq("pack", MIZAN_PACK).limit(MANY),
     supabase
       .from("licences")
       .select("id, business_id, plan, status, starts_at, ends_at, created_at, grace_days, gift")
@@ -165,7 +169,7 @@ export async function loadOverview(supabase: SupabaseClient, now = new Date()): 
     supabase.from("payments").select("id", count).eq("status", "confirmed").eq("auto_confirmed", true).is("reviewed_at", null),
     supabase.from("configuration_code_requests").select("id", count).is("handled_at", null).eq("sent", false),
     supabase.from("feature_requests").select("id", count).eq("status", "new"),
-    supabase.from("payments").select("expected_amount").eq("status", "confirmed").gte("created_at", monthStart).limit(MANY),
+    supabase.from("payments").select("business_id, expected_amount").eq("status", "confirmed").gte("created_at", monthStart).limit(MANY),
     /* A day of a session's steps: enough for "here now" and "today". */
     supabase
       .from("builder_events")
@@ -190,14 +194,17 @@ export async function loadOverview(supabase: SupabaseClient, now = new Date()): 
       .gte("created_at", since(WEEK))
       .order("created_at", { ascending: false })
       .limit(50_000),
-    supabase.from("site_events").select("id", count).eq("kind", "download"),
-    supabase.from("site_events").select("id", count).eq("kind", "download").gte("created_at", todayStart),
-    supabase.from("site_events").select("id", count).eq("kind", "download").eq("platform", "windows"),
-    supabase.from("site_events").select("id", count).eq("kind", "download").eq("platform", "mac"),
+    supabase.from("site_events").select("id", count).eq("kind", "download").or(NOT_MIZAN),
+    supabase.from("site_events").select("id", count).eq("kind", "download").or(NOT_MIZAN).gte("created_at", todayStart),
+    supabase.from("site_events").select("id", count).eq("kind", "download").or(NOT_MIZAN).eq("platform", "windows"),
+    supabase.from("site_events").select("id", count).eq("kind", "download").or(NOT_MIZAN).eq("platform", "mac"),
   ]);
 
   const rules = { renewalGraceDays: publicSettings?.renewal_grace_days ?? 0 };
   const names = new Map((businesses ?? []).map((one) => [one.id as string, one.name_latin as string]));
+  /* Mizan's computers and payments are on its own page; these figures are Diwan's. */
+  const devices = (allDevices ?? []).filter((device) => names.has(device.business_id));
+  const monthPayments = (allMonthPayments ?? []).filter((payment) => names.has(payment.business_id as string));
   const licences = latestLicences((licenceRows ?? []) as LicenceRow[]);
 
   const clients = { total: names.size, none: 0, ...Object.fromEntries(statusGroups.map((group) => [group, 0])) } as Overview["clients"];

@@ -23,7 +23,8 @@ const body = z
     page: z.string().max(200).optional(),
     locale: z.enum(["fr", "ar", "en"]).optional(),
     platform: z.enum(["windows", "mac"]).optional(),
-    pack: z.enum(packs).optional(),
+    /* A Diwan trade, or "mizan" for Mizan's own download buttons (2026-12-01). */
+    pack: z.enum([...packs, "mizan"]).optional(),
     deviceClass: z.enum(["phone", "desktop"]).optional(),
   })
   .strict();

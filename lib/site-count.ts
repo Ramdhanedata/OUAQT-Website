@@ -50,6 +50,6 @@ export function countVisit(pathname: string, locale: string) {
   send({ kind: "visit", page: page.slice(0, 200), locale });
 }
 
-export function countDownload(platform: "windows" | "mac", pack?: Pack) {
+export function countDownload(platform: "windows" | "mac", pack?: Pack | "mizan") {
   send({ kind: "download", platform, pack });
 }
