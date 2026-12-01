@@ -1000,7 +1000,7 @@ export const en = {
       { value: "Ready in minutes", label: "Download it, open it and start working the same day" },
       { value: "Works offline", label: "Sales keep going when the internet drops" },
       { value: "In your language", label: "Arabic, French and English, receipts included" },
-      { value: "Local payments", label: "Bankily, Masrvi, BimBank, SEDAD and Click" },
+      { value: "Support on WhatsApp", label: "A real person answers, usually the same day" },
     ],
     sectorsLabel: "Already in use in",
   },

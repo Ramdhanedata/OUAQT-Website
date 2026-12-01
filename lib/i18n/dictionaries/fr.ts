@@ -991,7 +991,7 @@ export const fr: Dictionary = {
       { value: "Prêt en quelques minutes", label: "Vous le téléchargez, vous l'ouvrez et vous travaillez le jour même" },
       { value: "Sans internet", label: "Les ventes continuent quand la connexion coupe" },
       { value: "Dans votre langue", label: "Arabe, français et anglais, reçus compris" },
-      { value: "Paiements locaux", label: "Bankily, Masrvi, BimBank, SEDAD et Click" },
+      { value: "Assistance sur WhatsApp", label: "Une vraie personne répond, en général le jour même" },
     ],
     sectorsLabel: "Déjà en service dans",
   },
