@@ -11,7 +11,7 @@ export const fr: Dictionary = {
     aboutTitle: "À propos d'OUAQT : logiciels de gestion conçus à Nouakchott, Mauritanie",
     aboutDescription: "OUAQT conçoit des logiciels de gestion pour les entreprises en Mauritanie : Diwan, Mizan et des systèmes sur mesure qui marchent hors ligne. Mission, valeurs, fondateur.",
     contactTitle: "Contact : logiciel de gestion à Nouakchott | OUAQT",
-    contactDescription: "Une question sur Diwan ou Mizan, une démonstration ou un projet sur mesure : écrivez-nous. Réponse en général le jour même sur WhatsApp, et sous un jour ouvré par e-mail.",
+    contactDescription: "Une question sur Diwan ou Mizan, une démonstration ou un projet sur mesure : écrivez-nous. Réponse jour et nuit, 7 jours sur 7, sur WhatsApp, et sous un jour ouvré par e-mail.",
     termsTitle: "Licence et conditions d'utilisation | OUAQT",
     termsDescription:
       "À qui appartient un logiciel OUAQT, ce que couvre votre licence et comment elle se renouvelle.",
@@ -747,7 +747,7 @@ export const fr: Dictionary = {
       { title: "Sans internet", body: "Le logiciel travaille sur vos appareils. Internet ne sert qu'à l'installation, aux mises à jour et au paiement de la licence." },
       { title: "Vos données restent chez vous", body: "Vos ventes, votre stock et les comptes de vos clients sont gardés sur vos appareils, pas sur les nôtres. Quand Diwan les fait passer d'un appareil à l'autre, ils voyagent chiffrés et nous ne les lisons pas." },
       { title: "Un paiement d'ici", body: "Par Bankily, Masrvi, BimBank, SEDAD ou Click, pour un mois, deux mois, trois, six ou un an. Vous voyez le montant avant de payer." },
-      { title: "Une équipe qui répond", body: "Une question, un souci : écrivez-nous sur WhatsApp. Nous répondons en général le jour même, en arabe, en français ou en anglais." },
+      { title: "Une équipe qui répond", body: "Une question, un souci : écrivez-nous sur WhatsApp. Nous répondons jour et nuit, 7 jours sur 7, en arabe, en français ou en anglais." },
     ],
 
     pricingEyebrow: "Tarifs",
@@ -790,7 +790,7 @@ export const fr: Dictionary = {
     faq5: "Et si mon métier n'est pas dans la liste ?",
     faq5Body: "Dites-le-nous depuis la liste des métiers, avec votre numéro. D'autres métiers arrivent, et si votre besoin est particulier, nous pouvons le construire sur mesure.",
     faq6: "Et si j'ai besoin d'aide ?",
-    faq6Body: "Écrivez-nous sur WhatsApp. Nous répondons en général le jour même, en arabe, en français ou en anglais.",
+    faq6Body: "Écrivez-nous sur WhatsApp. Nous répondons jour et nuit, 7 jours sur 7, en arabe, en français ou en anglais.",
 
     ctaHeading: "Équipez votre entreprise dès aujourd'hui.",
     ctaBody: "Choisissez votre commerce, téléchargez Diwan, et vous vendez le jour même. Pour un projet sur mesure, parlons-en d'abord.",
@@ -802,7 +802,7 @@ export const fr: Dictionary = {
   contact: {
     eyebrow: "Contact",
     heading: "Parlons de votre entreprise.",
-    body: "Une question sur Diwan ou Mizan, besoin d'aide pour les installer, ou un projet sur mesure en tête : écrivez-nous avec vos mots. Nous répondons en général le jour même sur WhatsApp, et sous un jour ouvré par e-mail. Pour un projet sur mesure, la première visite est gratuite.",
+    body: "Une question sur Diwan ou Mizan, besoin d'aide pour les installer, ou un projet sur mesure en tête : écrivez-nous avec vos mots. Sur WhatsApp, nous répondons jour et nuit, 7 jours sur 7, et par e-mail sous un jour ouvré. Pour un projet sur mesure, la première visite est gratuite.",
     whatsapp: "WhatsApp",
     form: {
       name: "Nom",
@@ -991,7 +991,7 @@ export const fr: Dictionary = {
       { value: "Prêt en quelques minutes", label: "Vous le téléchargez, vous l'ouvrez et vous travaillez le jour même" },
       { value: "Sans internet", label: "Les ventes continuent quand la connexion coupe" },
       { value: "Dans votre langue", label: "Arabe, français et anglais, reçus compris" },
-      { value: "Paiements locaux", label: "Bankily, Masrvi, BimBank, SEDAD et Click" },
+      { value: "Support technique 24h/24, 7j/7", label: "Jour et nuit, sept jours sur sept" },
     ],
     sectorsLabel: "Déjà en service dans",
   },
