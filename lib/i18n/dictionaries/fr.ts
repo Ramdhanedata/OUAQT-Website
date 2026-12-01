@@ -563,14 +563,6 @@ export const fr: Dictionary = {
       "J'ai lancé OUAQT parce que je rencontrais sans cesse des équipes compétentes qui perdaient des heures chaque jour sur un travail que leurs logiciels auraient dû faire à leur place. Compter le stock, recopier des chiffres d'un fichier à l'autre, vérifier deux fois les mêmes nombres. Je voulais que les patrons d'ici aient des outils qui collent à leur façon de travailler, à un prix qu'une petite boutique peut payer.",
     founderContact: "Contacter le fondateur",
     credentials: {
-      analytics: {
-        title: "Analyse de données chez MyAiPathways",
-        detail: "Travail produit et données sur la façon dont les organisations collectent leurs données et s'en servent.",
-      },
-      snim: {
-        title: "Stage en analyse de données à la SNIM",
-        detail: "Un travail sur les données dans l'une des plus grandes entreprises industrielles de Mauritanie.",
-      },
       undp: {
         title: "Lauréat de la Knowledge Future Skills Academy du PNUD, 2025",
         detail: "Sélectionné dans la cohorte régionale, puis invité comme conférencier principal au Knowledge Summit de Dubaï la même année.",

@@ -39,12 +39,7 @@ export default async function AboutPage(props: Props) {
   const offer = [about.offer.builder, about.offer.mizan, about.offer.custom, about.offer.offline, about.offer.support];
   const values = [about.values.owner, about.values.data, about.values.simple, about.values.honest, about.values.local];
   const why = [about.why.proven, about.why.offline, about.why.languages, about.why.nearby, about.why.price];
-  const credentials = [
-    about.credentials.analytics,
-    about.credentials.snim,
-    about.credentials.undp,
-    about.credentials.mckinsey,
-  ];
+  const credentials = [about.credentials.undp, about.credentials.mckinsey];
   const marketStats = [
     { value: "~30%", label: about.stat1 },
     { value: "56%", label: about.stat2 },
