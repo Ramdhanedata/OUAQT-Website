@@ -489,4 +489,23 @@ export const en: AdminCopy = {
       no_fingerprint: "The software sent no machine fingerprint",
     },
   },
+
+  mizan: {
+    product: "Product",
+    products: { all: "All", diwan: "Diwan", mizan: "Mizan" } as Record<string, string>,
+    membersTitle: "Mizan users",
+    membersIntro: "The people who work in this company's books, with their role. They are invited from Mizan, in Settings, Users.",
+    noMembers: "No users yet.",
+    roles: { admin: "Administrator", comptable: "Accountant", commercial: "Sales", caissier: "Cashier" } as Record<string, string>,
+    invited: "invited, not signed in yet",
+    removed: "removed",
+    since: "since {date}",
+    devicesOf: "{count} of {max} computers",
+    pricesTitle: "Mizan",
+    pricesIntro: "One price per length, no launch price. An extra computer is paid by the month.",
+    ruleTrial: "Mizan trial",
+    ruleMonth: "Mizan, a month",
+    ruleDevices: "Mizan computers",
+    lengths: { monthly: "1 month", bimonthly: "2 months", quarterly: "3 months", semiannual: "6 months", annual: "1 year" } as Record<string, string>,
+  },
 };

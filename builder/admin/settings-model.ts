@@ -97,6 +97,16 @@ export function priceCell(key: string): { row: string; tier: PriceTier } | null 
   return { row: found[1], tier: found[2] as PriceTier }; // not-a-rule: the parts of the key's name, not amounts
 }
 
+/*
+ * Mizan's prices: one per length, no launch price, so they get their own
+ * small table. Its activation fee was dropped on 2026-11-30 and is no longer
+ * shown, though the setting is kept for the payments made with it.
+ */
+export const MIZAN_LENGTHS = ["monthly", "bimonthly", "quarterly", "semiannual", "annual"] as const;
+export const MIZAN_RETIRED = ["price_mizan_activation_mru"];
+export const mizanPriceKey = (length: string) => `price_mizan_${length}_mru`;
+export const isMizanPrice = (key: string) => key.startsWith("price_mizan_");
+
 /** The system and the trade an installer address is for. */
 export function installerOf(key: string): { platform: "windows" | "mac"; pack: string } | null {
   const found = INSTALLER.exec(key);

@@ -116,6 +116,9 @@ export type Overview = {
     monthly: number | null;
     maxDevices: number;
     graceDays: number;
+    mizanTrialDays: number;
+    mizanMonthly: number | null;
+    mizanMaxDevices: number;
   } | null;
   trail: TrailEntry[];
 };
@@ -300,6 +303,9 @@ export async function loadOverview(supabase: SupabaseClient, now = new Date()): 
           monthly: publicSettings.price_monthly_standard_mru,
           maxDevices: publicSettings.max_devices,
           graceDays: publicSettings.renewal_grace_days,
+          mizanTrialDays: publicSettings.mizan_trial_days,
+          mizanMonthly: publicSettings.price_mizan_monthly_mru ?? null,
+          mizanMaxDevices: publicSettings.mizan_max_devices,
         }
       : null,
     trail: await describeTrail(supabase, trail ?? [], names, licenceRows ?? []),

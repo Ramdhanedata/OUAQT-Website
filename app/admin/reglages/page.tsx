@@ -7,6 +7,10 @@ import { DownloadLinks, SettingField, type TradeLink } from "@/builder/admin/set
 import {
   byPlace,
   installerOf,
+  isMizanPrice,
+  MIZAN_LENGTHS,
+  MIZAN_RETIRED,
+  mizanPriceKey,
   PRICE_ROWS,
   PRICE_TIERS,
   priceCell,
@@ -69,7 +73,9 @@ export default async function SettingsPage() {
 
   const prices = inGroup("prices");
   const priced = prices.filter((row) => priceCell(row.key));
-  const pricedAlone = prices.filter((row) => !priceCell(row.key));
+  const pricedAlone = prices.filter((row) => !priceCell(row.key) && !isMizanPrice(row.key));
+  const mizanPrices = MIZAN_LENGTHS.map((length) => ({ length, row: byKey.get(mizanPriceKey(length)) })).filter((one) => one.row);
+  const mizanOther = prices.filter((row) => isMizanPrice(row.key) && !MIZAN_RETIRED.includes(row.key) && !MIZAN_LENGTHS.some((length) => mizanPriceKey(length) === row.key));
   const priceRows = PRICE_ROWS.filter((name) => priced.some((row) => priceCell(row.key)?.row === name));
 
   const downloads = inGroup("downloads");
@@ -136,6 +142,17 @@ export default async function SettingsPage() {
                 </table>
               </div>
               {pricedAlone.length ? <div className="mt-6 grid gap-x-8 gap-y-6 border-t border-border pt-6 sm:grid-cols-2">{pricedAlone.map((row) => field(row))}</div> : null}
+              {/* Mizan: one price per length, beside Diwan's table. */}
+              {mizanPrices.length ? (
+                <div className="mt-6 border-t border-border pt-6">
+                  <h3 className="text-base font-semibold text-foreground">{t.mizan.pricesTitle}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{t.mizan.pricesIntro}</p>
+                  <div className="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {mizanPrices.map(({ length, row }) => field(row!, { label: `${t.mizan.pricesTitle} · ${t.mizan.lengths[length]}` }))}
+                    {mizanOther.map((row) => field(row))}
+                  </div>
+                </div>
+              ) : null}
             </>
           ) : group === "downloads" ? (
             <div className="space-y-8">

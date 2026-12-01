@@ -23,6 +23,7 @@ import { isTesterDevice, type Fingerprint } from "@/builder/licence/trial";
 import { testerDevices } from "@/builder/licence/trial-claim";
 import { PHONE_DOMAIN } from "@/builder/ui/login-domain";
 import { getPublicSettings } from "@/builder/db/settings";
+import { MIZAN_PACK } from "@/builder/payment/pricing";
 import { fill } from "@/lib/utils";
 import { growthCopy } from "@/builder/admin/copy-growth";
 import { AssignRep } from "@/builder/admin/rep-forms";
@@ -76,7 +77,9 @@ export default async function ClientPage(props: { params: Promise<{ id: string }
     );
   }
 
-  const [settings, { data: licenceRows }, { data: devices }, { data: payments }, { data: draft }, { data: owner }, { data: reps }, secrets, testers] = await Promise.all([
+  const mizan = business.pack === MIZAN_PACK;
+
+  const [settings, { data: licenceRows }, { data: devices }, { data: payments }, { data: draft }, { data: owner }, { data: reps }, secrets, testers, { data: members }] = await Promise.all([
     getPublicSettings(),
     supabase
       .from("licences")
@@ -104,7 +107,16 @@ export default async function ClientPage(props: { params: Promise<{ id: string }
     supabase.from("representatives").select("id, name, code, active").order("name"),
     getPrivateSettings(),
     testerDevices(supabase),
+    /* A Mizan company's people and their roles. Diwan shops have none. */
+    mizan
+      ? supabase
+          .from("mizan_members")
+          .select("id, name, phone, role, status, user_id, created_at")
+          .eq("business_id", business.id)
+          .order("created_at", { ascending: true })
+      : Promise.resolve({ data: [] as { id: string; name: string; phone: string; role: string; status: string; user_id: string | null; created_at: string }[] }),
   ]);
+  const maxDevices = mizan ? settings?.mizan_max_devices ?? null : settings?.max_devices ?? null;
 
   const now = new Date();
   const rules = { renewalGraceDays: settings?.renewal_grace_days ?? 0 };
@@ -227,7 +239,7 @@ export default async function ClientPage(props: { params: Promise<{ id: string }
         <Figure label={c.plan} value={licence ? wordFor(t.plans, licence.plan) : "—"} sub={status ? wordFor(t.statuses, status) : ""} />
         <Figure
           label={c.devicesTitle}
-          value={number.format(activeDevices.length)}
+          value={maxDevices ? fill(t.mizan.devicesOf, { count: number.format(activeDevices.length), max: number.format(maxDevices) }) : number.format(activeDevices.length)}
           sub={lastSeen ? fill(t.clients.seen, { ago: ago(lastSeen, now, lang) }) : t.clients.neverSeen}
         />
         <Figure
@@ -310,6 +322,31 @@ export default async function ClientPage(props: { params: Promise<{ id: string }
           </div>
         </Card>
       </div>
+
+      {mizan ? (
+        <Card title={t.mizan.membersTitle} className="mt-4">
+          <p className="-mt-2 mb-4 text-sm text-muted-foreground">{t.mizan.membersIntro}</p>
+          {(members ?? []).length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t.mizan.noMembers}</p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {(members ?? []).map((member) => (
+                <li key={member.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                  <span className="text-[15px] text-foreground">
+                    <span className="font-semibold">{member.name}</span>
+                    <span className="text-muted-foreground"> · {wordFor(t.mizan.roles, member.role)}</span>
+                  </span>
+                  <span className="text-sm text-muted-foreground">
+                    <bdi dir="ltr">{member.phone}</bdi>
+                    {" · "}
+                    {member.status === "removed" ? t.mizan.removed : member.user_id ? fill(t.mizan.since, { date: date(member.created_at) ?? "" }) : t.mizan.invited}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      ) : null}
 
       <Card title={c.devicesTitle} className="mt-4">
         {/* The list brings its own top margin, which the card's title already gives. */}

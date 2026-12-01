@@ -206,6 +206,10 @@ export default async function OverviewPage() {
         { key: "month", label: r.month, value: data.rules.monthly === null ? r.notOffered : money(data.rules.monthly), href: "/admin/reglages#prices" },
         { key: "devices", label: r.devices, value: number.format(data.rules.maxDevices), href: "/admin/reglages#licence" },
         { key: "grace", label: r.grace, value: fill(r.graceValue, { days: number.format(data.rules.graceDays) }), href: "/admin/reglages#licence" },
+        /* Mizan, the second product, has its own trial, price and computer count. */
+        { key: "mizanTrial", label: t.mizan.ruleTrial, value: fill(r.trialValue, { days: number.format(data.rules.mizanTrialDays) }), href: "/admin/reglages#trial" },
+        { key: "mizanMonth", label: t.mizan.ruleMonth, value: data.rules.mizanMonthly === null ? r.notOffered : money(data.rules.mizanMonthly), href: "/admin/reglages#prices" },
+        { key: "mizanDevices", label: t.mizan.ruleDevices, value: number.format(data.rules.mizanMaxDevices), href: "/admin/reglages#licence" },
       ]
     : [];
 
