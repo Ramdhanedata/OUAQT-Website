@@ -1,4 +1,5 @@
 import "server-only";
+import { MIZAN_PACK } from "@/builder/payment/pricing";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getPublicSettings } from "@/builder/db/settings";
@@ -87,13 +88,13 @@ export async function loadStats(supabase: SupabaseClient, period: Period, now = 
   const [
     publicSettings,
     { data: visits },
-    { data: downloads },
+    { data: allDownloads },
     { data: builder },
     { data: drafts },
-    { data: businesses },
+    { data: allBusinesses },
     { data: licenceRows },
-    { data: devices },
-    { data: payments },
+    { data: allDevices },
+    { data: allPayments },
     { data: leads },
     { data: requests },
     { data: reps },
@@ -115,6 +116,12 @@ export async function loadStats(supabase: SupabaseClient, period: Period, now = 
   ]);
 
   const rules = { renewalGraceDays: publicSettings?.renewal_grace_days ?? 0 };
+  /* Diwan's statistics: Mizan's companies, computers, payments and downloads are on its own page (/admin/mizan). */
+  const businesses = (allBusinesses ?? []).filter((one) => one.pack !== MIZAN_PACK);
+  const diwanIds = new Set(businesses.map((one) => one.id as string));
+  const devices = (allDevices ?? []).filter((one) => diwanIds.has(one.business_id as string));
+  const payments = (allPayments ?? []).filter((one) => diwanIds.has(one.business_id as string));
+  const downloads = (allDownloads ?? []).filter((one) => one.pack !== MIZAN_PACK);
   const buckets = bucketsOf(now, period);
   const inPeriod = (date: string) => new Date(date).getTime() >= window.from.getTime();
 

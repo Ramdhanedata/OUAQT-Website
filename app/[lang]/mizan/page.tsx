@@ -126,7 +126,7 @@ export default async function MizanPage(props: Props) {
                     {m.trialNote.replace("{days}", String(settings?.mizan_trial_days ?? 3))}
                   </p>
                   <div className="mt-6">
-                    <MizanDownloadButtons files={files} copy={m} />
+                    <MizanDownloadButtons files={files} copy={m} countAs="mizan" />
                   </div>
                 </>
               ) : (

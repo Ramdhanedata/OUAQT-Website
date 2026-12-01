@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Download } from "lucide-react";
 import { macChip, machineOf } from "@/builder/ui/machine";
 import type { MizanDownloads } from "@/lib/data/products";
+import { countDownload } from "@/lib/site-count";
 import { cn } from "@/lib/utils";
 
 /*
@@ -37,12 +38,19 @@ export function MizanDownloadButtons({
   files,
   copy,
   onDownload,
+  countAs,
 }: {
   files: MizanDownloads;
   copy: DownloadsCopy;
   /* Called as a download starts, for the company's account to mark it (the software then opens by itself). */
   onDownload?: (platform: "windows" | "mac") => void;
+  /* Count each press as a download of this product in the admin's figures. Diwan's page counts its own. */
+  countAs?: "mizan";
 }) {
+  const pressed = (platform: "windows" | "mac") => {
+    if (countAs) countDownload(platform, countAs);
+    onDownload?.(platform);
+  };
   const [best, setBest] = useState<Kind | null>(null);
   const [phone, setPhone] = useState(false);
 
@@ -74,7 +82,7 @@ export function MizanDownloadButtons({
       {first ? (
         <a
           href={first.url!}
-          onClick={() => onDownload?.(first.kind === "windows" ? "windows" : "mac")}
+          onClick={() => pressed(first.kind === "windows" ? "windows" : "mac")}
           className="flex items-center gap-4 rounded-2xl bg-foreground px-6 py-4 text-background transition hover:opacity-90"
         >
           <Download className="h-5 w-5 shrink-0" />
@@ -94,7 +102,7 @@ export function MizanDownloadButtons({
               <a
                 key={item.kind}
                 href={item.url!}
-                onClick={() => onDownload?.(item.kind === "windows" ? "windows" : "mac")}
+                onClick={() => pressed(item.kind === "windows" ? "windows" : "mac")}
                 className="flex items-start gap-3 rounded-xl border border-border px-4 py-3 text-foreground transition hover:border-foreground"
               >
                 <Download className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />

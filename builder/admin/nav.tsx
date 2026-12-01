@@ -1,4 +1,4 @@
-import { ChartColumn, CreditCard, Handshake, Inbox, LayoutDashboard, Monitor, Settings, Users, type LucideIcon } from "lucide-react";
+import { Calculator, ChartColumn, CreditCard, Handshake, Inbox, LayoutDashboard, Monitor, Settings, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { adminClient } from "@/builder/db/server";
 import { adminLanguages, languageNames } from "./copy";
@@ -37,7 +37,8 @@ type Key =
   | "codes"
   | "settings"
   | "staff"
-  | "aiCost";
+  | "aiCost"
+  | "mizan";
 
 type Item = { href: string; key: Key; icon: LucideIcon };
 type Tab = { href: string; key: Key };
@@ -53,6 +54,8 @@ const menu: Item[][] = [
     { href: "/admin/demandes", key: "requests", icon: Inbox },
   ],
   [
+    /* Mizan, the second product, seen apart: its figures, prices and settings (2026-12-01). */
+    { href: "/admin/mizan", key: "mizan", icon: Calculator },
     { href: "/admin/statistiques", key: "stats", icon: ChartColumn },
     { href: "/admin/reglages", key: "settings", icon: Settings },
   ],
