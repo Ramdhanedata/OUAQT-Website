@@ -16,6 +16,18 @@ export const PHONE_DOMAIN =
   process.env.NEXT_PUBLIC_ACCOUNT_EMAIL_DOMAIN?.trim() || "ouaqtcom.vercel.app";
 
 /*
+ * A Diwan owner's password as Supabase keeps it. Since 2026-12-01 he may
+ * choose any password at all, even "12", and Supabase refuses fewer than six
+ * characters: a short one is padded the same way wherever it is checked
+ * (the app's sign-up, its sign-in and the website's account page), so the
+ * password he typed is always the one that works.
+ */
+const SUPABASE_SHORTEST = 6; // not-a-rule: Supabase's own floor
+export function diwanPassword(password: string): string {
+  return password.length >= SUPABASE_SHORTEST ? password : password.padEnd(SUPABASE_SHORTEST, "\u00b7");
+}
+
+/*
  * What staff type to sign in to the admin area: an email, or a username of
  * their own, written however they like: "Adel Ramdhane", "Adel_Ramdhane 1",
  * "عادل". Supabase signs people in with an address, so a username becomes
