@@ -572,14 +572,6 @@ export const en = {
       "I started OUAQT because I kept meeting capable teams who lost hours every day to work their software should have done for them. Counting stock, copying figures between files, checking the same numbers twice. I wanted business owners here to have tools that fit the way they actually work, at a price a small shop can pay.",
     founderContact: "Contact the founder",
     credentials: {
-      analytics: {
-        title: "Data analysis at MyAiPathways",
-        detail: "Product and data work on how organisations collect their data and put it to use.",
-      },
-      snim: {
-        title: "Data analysis internship at SNIM",
-        detail: "Data work at one of Mauritania's largest industrial companies.",
-      },
       undp: {
         title: "UNDP Knowledge Future Skills Academy winner, 2025",
         detail: "Chosen from the regional group, then invited to give the keynote at the Knowledge Summit in Dubai the same year.",
