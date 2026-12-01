@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { getAllCategories } from "@/lib/data/projects";
 import { Container } from "@/components/ui/container";
 import { FadeIn } from "@/components/motion/fade-in";
 import { DiwanMark, MizanMark } from "@/components/product-logo";
@@ -81,7 +82,8 @@ export function CompanyHero({ dict, lang }: { dict: Dictionary; lang: Locale }) 
  */
 function CompanyProof({ dict }: { dict: Dictionary }) {
   const c = dict.companyHome;
-  const sectors = Object.values(dict.sectors);
+  /* Only the sectors a case study on the site stands behind (website audit, 2026-12-01). */
+  const sectors = getAllCategories().map((sector) => dict.sectors[sector]);
 
   return (
     <Container className="pb-20 sm:pb-24">
@@ -99,7 +101,7 @@ function CompanyProof({ dict }: { dict: Dictionary }) {
             >
               <dt className="sr-only">{stat.label}</dt>
               <dd>
-                <span className="block text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                <span className="block text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                   <bdi>{stat.value}</bdi>
                 </span>
                 <span className="mt-2 block text-sm leading-snug text-muted-foreground">{stat.label}</span>
