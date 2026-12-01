@@ -13,7 +13,7 @@ export const en = {
     aboutTitle: "About OUAQT: business management software made in Nouakchott, Mauritania",
     aboutDescription: "OUAQT makes management software for businesses in Mauritania: Diwan, Mizan and custom systems that work offline. Our mission, values and founder.",
     contactTitle: "Contact: business software in Nouakchott | OUAQT",
-    contactDescription: "A question about Diwan or Mizan, a demo or a custom project: write to us. We usually answer the same day on WhatsApp, and within one business day by email.",
+    contactDescription: "A question about Diwan or Mizan, a demo or a custom project: write to us. On WhatsApp we answer day and night, 7 days a week, and by email within one business day.",
     termsTitle: "Licence and terms of use | OUAQT",
     termsDescription:
       "Who owns an OUAQT system, what your licence covers, and how it renews.",
@@ -752,7 +752,7 @@ export const en = {
       { title: "No internet needed", body: "The software works on your devices. Internet is only for installing, updating and paying for the licence." },
       { title: "Your data stays with you", body: "Your sales, your stock and your customers' accounts are kept on your devices, not on ours. When Diwan passes them from one device to another, they travel encrypted and we do not read them." },
       { title: "Local payment", body: "By Bankily, Masrvi, BimBank, SEDAD or Click, for one month, two months, three, six or a year. You see the amount before you pay." },
-      { title: "A team that answers", body: "A question or a problem: write to us on WhatsApp. We usually answer the same day, in Arabic, French or English." },
+      { title: "A team that answers", body: "A question or a problem: write to us on WhatsApp. We answer day and night, 7 days a week, in Arabic, French or English." },
     ],
 
     pricingEyebrow: "Prices",
@@ -795,7 +795,7 @@ export const en = {
     faq5: "What if my trade is not on the list?",
     faq5Body: "Tell us from the list of trades, with your number. More trades are on the way, and if your need is particular we can build it to order.",
     faq6: "What if I need help?",
-    faq6Body: "Write to us on WhatsApp. We usually answer the same day, in Arabic, French or English.",
+    faq6Body: "Write to us on WhatsApp. We answer day and night, 7 days a week, in Arabic, French or English.",
 
     ctaHeading: "Equip your business today.",
     ctaBody: "Choose your business, download Diwan and start selling the same day. For a custom project, let us talk first.",
@@ -807,7 +807,7 @@ export const en = {
   contact: {
     eyebrow: "Contact",
     heading: "Let us talk about your business.",
-    body: "A question about Diwan or Mizan, help installing them, or a custom project in mind: write to us in your own words. We usually answer the same day on WhatsApp, and within one business day by email. For a custom project, the first visit is free.",
+    body: "A question about Diwan or Mizan, help installing them, or a custom project in mind: write to us in your own words. On WhatsApp we answer day and night, 7 days a week, and by email within one business day. For a custom project, the first visit is free.",
     whatsapp: "WhatsApp",
     form: {
       name: "Name",
