@@ -991,7 +991,7 @@ export const fr: Dictionary = {
       { value: "Prêt en quelques minutes", label: "Vous le téléchargez, vous l'ouvrez et vous travaillez le jour même" },
       { value: "Sans internet", label: "Les ventes continuent quand la connexion coupe" },
       { value: "Dans votre langue", label: "Arabe, français et anglais, reçus compris" },
-      { value: "Support technique 24h/24, 7j/7", label: "Jour et nuit, sept jours sur sept" },
+      { value: "Support technique", label: "Jour et nuit, sept jours sur sept" },
     ],
     sectorsLabel: "Déjà en service dans",
   },
