@@ -205,6 +205,34 @@ describe("Diwan makes its shop from the app", () => {
     expect(tables.businesses.map((one) => one.pack).sort()).toEqual(["mizan", "pharmacy"]);
   });
 
+  it("opens a shop with every field left empty, on a login of its own", async () => {
+    const made = await call(shopRegister, { pack: "hotel", language: "ar", business: {}, account: { create: true } });
+    expect(made.status).toBe(200);
+    expect(typeof made.body.serial).toBe("string");
+    expect(tables.businesses).toEqual([expect.objectContaining({ pack: "hotel", name_latin: "محلي" })]);
+    expect(accounts).toHaveLength(1);
+    expect(accounts[0].email).toMatch(/^shop-/);
+  });
+
+  it("takes a short number and a short password, and the same ones sign him in again", async () => {
+    const made = await call(shopRegister, { ...shop, account: { phone: "365650", password: "12", create: true } });
+    expect(made.status).toBe(200);
+    expect(accounts[0].email).toMatch(/^365650@/);
+    const again = await call(shopRegister, { ...shop, account: { phone: "365650", password: "12", create: false } });
+    expect(again.body).toEqual({ serial: made.body.serial, created: false });
+  });
+
+  it("keeps a phone without a password for the receipts only", async () => {
+    const made = await call(shopRegister, { ...shop, account: { phone: "44987654", password: "", create: true } });
+    expect(made.status).toBe(200);
+    expect(accounts[0].email).toMatch(/^shop-/);
+    expect(tables.businesses).toEqual([expect.objectContaining({ name_latin: "Pharmacie El Amal" })]);
+  });
+
+  it("still needs the phone and the password to sign in to a shop he has", async () => {
+    expect((await call(shopRegister, { ...shop, account: { phone: "", password: "", create: false } })).status).toBe(400);
+  });
+
   it("signs in an owner who has no shop yet without making one", async () => {
     expect((await call(shopRegister, { ...shop, account: { phone: "44987654", password: "pharma-2026", create: false } })).body).toEqual({ error: "wrong_password" });
   });

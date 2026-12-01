@@ -17,7 +17,8 @@ import { licenceLine, owes } from "./licence-line";
 import { Pay, PaymentReceived, SendScreenshot, type Sent } from "./pay";
 import { InstallHelp } from "./install-help";
 import { PhoneApp } from "./phone-app";
-import { isPhone, loginFor, registerDownload } from "./step-account";
+import { loginFor, registerDownload } from "./step-account";
+import { diwanPassword } from "./login-domain";
 
 /*
  * Where an owner comes back to.
@@ -119,7 +120,8 @@ function SignIn({ copy }: { copy: BuilderCopy }) {
   const [error, setError] = useState(false);
 
   async function open() {
-    if (!isPhone(phone) || password === "") return setError(true);
+    /* Any number and any password since 2026-12-01: Diwan no longer asks for eight digits or eight characters. */
+    if (phone.replace(/\D/g, "") === "" || password === "") return setError(true);
     setBusy(true);
     setError(false);
 
@@ -131,7 +133,7 @@ function SignIn({ copy }: { copy: BuilderCopy }) {
 
     const { error: failed } = await supabase.auth.signInWithPassword({
       email: loginFor(phone),
-      password,
+      password: diwanPassword(password),
     });
 
     if (failed) {
