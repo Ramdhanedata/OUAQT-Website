@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 // How Next.js itself matches a header rule's source against a path.
 import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
 import sitemap from "@/app/sitemap";
+import { news, newsBySlug } from "@/lib/data/news";
+import { mizanSoftwareData, offeringsListData } from "@/lib/seo/products";
+import type { PublicSettings } from "@/builder/db/settings";
 import { packs } from "@/app-ui/packs";
 import { locales } from "@/lib/i18n/config";
 import { alternatesFor, localisedAlternatesFor, siteUrl } from "@/lib/i18n/metadata";
@@ -52,9 +55,11 @@ describe("sitemap", () => {
   it("lists each page once in each language", () => {
     expect(new Set(urls).size).toBe(urls.length);
     // Home, nine trades, the builder, the products, Diwan and Mizan, pricing,
-    // projects, about, contact, five case studies, terms and privacy:
-    // 25 pages, three languages each.
-    expect(urls).toHaveLength(3 * (1 + packs.length + 1 + 3 + 4 + 5 + 2));
+    // projects, about, contact, five case studies, terms and privacy, the
+    // news page and each news entry: three languages each.
+    expect(urls).toHaveLength(3 * (1 + packs.length + 1 + 3 + 4 + 5 + 2 + 1 + news.length));
+    expect(urls).toContain(`${base}/fr/news`);
+    expect(urls).toContain(`${base}/ar/news/${news[0].slug}`);
     expect(urls).toContain(`${base}/fr/products`);
     expect(urls).toContain(`${base}/ar/mizan`);
     expect(urls).toContain(`${base}/fr`);
@@ -132,5 +137,45 @@ describe("structured data", () => {
       const links = getPackPage(lang, "pharmacy").common.links;
       for (const pack of packs) expect(links[pack], `${lang} ${pack}`).toBeTruthy();
     }
+  });
+});
+
+describe("each program under its own name", () => {
+  const fr = getDictionary("fr");
+  const ar = getDictionary("ar");
+
+  it("lists Diwan, Mizan and the custom work, each pointing at its own page", () => {
+    const list = offeringsListData("fr", fr, null) as unknown as { itemListElement: { item: { name: string; url: string; "@type": string } }[] };
+    expect(list.itemListElement.map(({ item }) => item.name)).toEqual(["Diwan", "Mizan", fr.nav.custom]);
+    expect(list.itemListElement.map(({ item }) => item.url.replace(siteUrl(), ""))).toEqual(["/fr/diwan", "/fr/mizan", "/fr/projects"]);
+    expect(list.itemListElement[2].item["@type"]).toBe("Service");
+  });
+
+  it("names Mizan in Arabic on the Arabic page, and gives its month's price only when settings have one", () => {
+    expect(mizanSoftwareData("ar", ar, null)).toMatchObject({ name: "ميزان", alternateName: "Mizan" });
+    expect(mizanSoftwareData("fr", fr, null)).not.toHaveProperty("offers");
+    const priced = mizanSoftwareData("fr", fr, { price_mizan_monthly_mru: 150000 } as PublicSettings) as { offers: { price: number; priceCurrency: string } };
+    expect(priced.offers).toMatchObject({ price: 1500, priceCurrency: "MRU" });
+  });
+});
+
+describe("news", () => {
+  it("has unique addresses, real dates and every language filled in", () => {
+    expect(new Set(news.map((entry) => entry.slug)).size).toBe(news.length);
+    for (const entry of news) {
+      expect(newsBySlug(entry.slug)).toBe(entry);
+      expect(entry.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(Number.isNaN(new Date(entry.date).getTime())).toBe(false);
+      for (const lang of locales) {
+        expect(entry.title[lang].length).toBeGreaterThan(0);
+        expect(entry.summary[lang].length).toBeGreaterThan(0);
+        expect(entry.body[lang].length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("is listed newest first", () => {
+    const dates = news.map((entry) => entry.date);
+    expect([...dates].sort().reverse()).toEqual(dates);
   });
 });

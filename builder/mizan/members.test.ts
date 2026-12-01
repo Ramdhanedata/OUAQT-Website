@@ -51,6 +51,19 @@ function from(table: string) {
       filters.push((row) => (row[key] ?? null) === value);
       return builder;
     },
+    in(key: string, values: unknown[]) {
+      filters.push((row) => values.includes(row[key]));
+      return builder;
+    },
+    /* The wrong-password count (configuration_code_attempts), one row per key. */
+    upsert(value: Row) {
+      mode = "insert";
+      const rows = (tables[table] ??= []);
+      const kept = rows.find((row) => row.key === value.key);
+      if (kept) Object.assign(kept, value);
+      else rows.push({ ...value });
+      return builder;
+    },
     order() {
       return builder;
     },
@@ -157,6 +170,25 @@ describe("signing in to Mizan", () => {
 
   it("refuses a wrong password", async () => {
     expect((await call(signInRoute, { phone: "38087272", password: "nope", deviceId: "mizan-new-pc" })).body).toEqual({ error: "wrong_password" });
+  });
+
+  it("makes whoever keeps guessing one number's password wait, even with the right one, and only for that number", async () => {
+    tables.configuration_code_attempts = [];
+    for (let guess = 0; guess < 5; guess += 1) {
+      expect((await call(signInRoute, { phone: "38087272", password: `guess-${guess}`, deviceId: "mizan-new-pc" })).body).toEqual({ error: "wrong_password" });
+    }
+    const locked = await call(signInRoute, { phone: "+222 38 08 72 72", password: "owner-password", deviceId: "mizan-new-pc" });
+    expect(locked.status).toBe(429);
+    expect(locked.body).toMatchObject({ error: "slow_down", retryAfter: expect.any(Number) });
+
+    /* Another number is not held up by the guesses at this one. */
+    accounts.push({ id: "other", email: loginForMizan("22334455"), password: "other-password" });
+    expect((await call(signInRoute, { phone: "22334455", password: "wrong", deviceId: "mizan-new-pc" })).body).toEqual({ error: "wrong_password" });
+
+    /* Once the wait is over, the right password opens and the count for the number goes. */
+    for (const row of tables.configuration_code_attempts) row.locked_until = null;
+    expect((await call(signInRoute, { phone: "38087272", password: "owner-password", deviceId: "mizan-new-pc" })).status).toBe(200);
+    expect(tables.configuration_code_attempts.filter((row) => (row.failures as number) >= 5)).toHaveLength(0);
   });
 
   it("gives an activated computer who he is and a token, and only that computer", async () => {

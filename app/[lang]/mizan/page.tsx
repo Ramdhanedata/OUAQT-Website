@@ -2,6 +2,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { FadeIn } from "@/components/motion/fade-in";
 import { JsonLd } from "@/components/seo/json-ld";
+import { mizanSoftwareData } from "@/lib/seo/products";
 import { MizanDownloadButtons } from "@/components/mizan/downloads";
 import { Faq } from "@/components/home/faq";
 import { MizanAudience, MizanFeatures, MizanFlow, MizanPricing } from "@/components/mizan/mizan-more";
@@ -69,6 +70,7 @@ export default async function MizanPage(props: Props) {
           { name: dict.nav.mizan, path: localeHref(params.lang, "/mizan") },
         ])}
       />
+      <JsonLd data={mizanSoftwareData(params.lang, dict, settings)} />
       <MizanHero dict={dict} lang={params.lang} hasDemo={hasDemo} />
       <MizanImpact dict={dict} />
       <MizanAudience dict={dict} lang={params.lang} />
@@ -77,7 +79,7 @@ export default async function MizanPage(props: Props) {
       {hasDemo ? <MizanDemo dict={dict} lang={params.lang} /> : null}
 
       <MizanFeatures dict={dict} />
-      <Why dict={dict} />
+      <Why dict={dict} data={m.whyData} />
       <MizanPricing dict={dict} lang={params.lang} settings={settings} />
 
       {/*

@@ -1023,6 +1023,8 @@ export const en = {
   },
 
   mizanPage: {
+    /* The "your data" card of the shared Why block, said for Mizan: its computers share over the office network (2026-12-01). */
+    whyData: { title: "Your books stay with you", body: "Invoices, entries, clients and stock are kept on your company's computers. When several computers share the books, they do it over your own office network, never through our servers." },
     chip: "Accounting entries written for you",
     eyebrow: "Mizan, the software for companies",
     heading: "Run your sales and your books, without being an accountant.",

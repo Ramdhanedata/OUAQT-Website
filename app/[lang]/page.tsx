@@ -1,6 +1,9 @@
 import { CompanyCta, CompanyHero, CompanyProducts } from "@/components/company/company-home";
 import { CustomPath } from "@/components/home/custom-path";
 import { Why } from "@/components/home/why";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getPublicSettings } from "@/builder/db/settings";
+import { offeringsListData } from "@/lib/seo/products";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -18,9 +21,12 @@ import type { Locale } from "@/lib/i18n/config";
 export default async function Home(props: { params: Promise<{ lang: Locale }> }) {
   const params = await props.params;
   const dict = getDictionary(params.lang);
+  const settings = await getPublicSettings();
 
   return (
     <>
+      {/* The two programs and the custom work, each under its own name, for search engines. */}
+      <JsonLd data={offeringsListData(params.lang, dict, settings)} />
       <CompanyHero dict={dict} lang={params.lang} />
       <CompanyProducts dict={dict} lang={params.lang} />
       <Why dict={dict} />

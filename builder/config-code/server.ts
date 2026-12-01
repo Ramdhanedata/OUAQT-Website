@@ -293,6 +293,15 @@ export async function attemptKeys(request: Request, sessionId: string | null, pu
   return keys;
 }
 
+/*
+ * The account being tried, as a hash: for a password, where the guesses can
+ * come from many addresses at once but always aim at the same person. Kept in
+ * the same table as the address keys, so the same waits apply.
+ */
+export async function accountAttemptKey(purpose: string, account: string): Promise<string> {
+  return sha256(`${purpose}:account:${account}`);
+}
+
 /** Seconds still to wait before another try, or 0. */
 export async function waitingFor(admin: SupabaseClient, keys: string[], now = new Date()): Promise<number> {
   if (keys.length === 0) return 0;

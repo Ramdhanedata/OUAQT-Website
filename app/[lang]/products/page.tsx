@@ -4,6 +4,8 @@ import { FadeIn } from "@/components/motion/fade-in";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ProductCards } from "@/components/products/product-card";
 import { breadcrumbData } from "@/lib/seo/breadcrumbs";
+import { offeringsListData } from "@/lib/seo/products";
+import { getPublicSettings } from "@/builder/db/settings";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { CompanyCta } from "@/components/company/company-home";
 import { Why } from "@/components/home/why";
@@ -32,10 +34,12 @@ export default async function ProductsPage(props: Props) {
   const params = await props.params;
   const dict = getDictionary(params.lang);
   const p = dict.productsPage;
+  const settings = await getPublicSettings();
 
   return (
     <>
       <JsonLd data={breadcrumbData(params.lang, dict, [{ name: dict.nav.products, path: localeHref(params.lang, "/products") }])} />
+      <JsonLd data={offeringsListData(params.lang, dict, settings)} />
       <Section className="page-top pb-10 sm:pb-14">
         <Container>
           <FadeIn>
