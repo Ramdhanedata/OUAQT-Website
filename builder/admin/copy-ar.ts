@@ -486,4 +486,23 @@ export const ar: AdminCopy = {
       no_fingerprint: "لم يرسل البرنامج أي بصمة للجهاز",
     },
   },
+
+  mizan: {
+    product: "المنتج",
+    products: { all: "الكل", diwan: "ديوان", mizan: "ميزان" } as Record<string, string>,
+    membersTitle: "مستخدمو ميزان",
+    membersIntro: "الأشخاص الذين يعملون في حسابات هذه المؤسسة، مع دور كل منهم. تتم دعوتهم من ميزان، في الإعدادات، المستخدمون.",
+    noMembers: "لا مستخدمين بعد.",
+    roles: { admin: "مدير", comptable: "محاسب", commercial: "مسؤول مبيعات", caissier: "أمين صندوق" } as Record<string, string>,
+    invited: "مدعو، لم يسجل الدخول بعد",
+    removed: "محذوف",
+    since: "منذ {date}",
+    devicesOf: "{count} من {max} حواسيب",
+    pricesTitle: "ميزان",
+    pricesIntro: "سعر واحد لكل مدة، دون سعر إطلاق. والحاسوب الإضافي يُدفع شهريا.",
+    ruleTrial: "تجربة ميزان",
+    ruleMonth: "ميزان، الشهر",
+    ruleDevices: "حواسيب ميزان",
+    lengths: { monthly: "شهر", bimonthly: "شهران", quarterly: "3 أشهر", semiannual: "6 أشهر", annual: "سنة" } as Record<string, string>,
+  },
 };

@@ -13,6 +13,7 @@ import { findShops } from "@/builder/admin/search";
 import { AdminSignIn } from "@/builder/admin/sign-in";
 import { StatusBadge } from "@/builder/admin/status-badge";
 import { adminClient } from "@/builder/db/server";
+import { MIZAN_PACK } from "@/builder/payment/pricing";
 import { fill } from "@/lib/utils";
 
 /*
@@ -37,7 +38,12 @@ import { fill } from "@/lib/utils";
 
 const SHOWN = 200; // not-a-rule: cards drawn at once; a search or a filter narrows the rest
 
-type Props = { searchParams: Promise<{ q?: string; f?: string; statut?: string }> };
+type Props = { searchParams: Promise<{ q?: string; f?: string; statut?: string; p?: string }> };
+
+/* Which product a shop runs: a Mizan company is a business whose pack is "mizan". */
+type Product = "diwan" | "mizan";
+const PRODUCTS: Product[] = ["diwan", "mizan"];
+const productOf = (pack: string | null | undefined): Product => (pack === MIZAN_PACK ? "mizan" : "diwan");
 
 export default async function ClientsPage(props: Props) {
   const gate = await adminGate();
@@ -52,20 +58,25 @@ export default async function ClientsPage(props: Props) {
   const query = (params.q ?? "").trim().slice(0, 80);
   const state: ControlGroup | null = isControlGroup(params.f) ? params.f : null;
   const coarse: StatusGroup | null = !state && isStatusGroup(params.statut) ? params.statut : null;
+  const product: Product | null = PRODUCTS.includes(params.p as Product) ? (params.p as Product) : null;
   const now = new Date();
 
   const [{ rows: every }, found] = await Promise.all([loadControl(supabase, now), query ? findShops(supabase, query) : null]);
   const matchedBy = found ? new Map(found.map((one) => [one.shop.id, one.matched])) : null;
-  const rows = matchedBy ? every.filter((row) => matchedBy.has(row.id)) : every;
+  const searched = matchedBy ? every.filter((row) => matchedBy.has(row.id)) : every;
+  const productCounts = Object.fromEntries(PRODUCTS.map((one) => [one, searched.filter((row) => productOf(row.pack) === one).length])) as Record<Product, number>;
+  const rows = product ? searched.filter((row) => productOf(row.pack) === product) : searched;
   const counts = Object.fromEntries(CONTROL_GROUPS.map((group) => [group, rows.filter((row) => row.group === group).length])) as Record<ControlGroup, number>;
   const matching = rows.filter((row) => (!state || row.group === state) && (!coarse || groupOf(row.status) === coarse));
   const shown = matching.slice(0, SHOWN);
 
   const date = (value: string) => new Date(value).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
-  const href = (next: { f?: ControlGroup | null; q?: string }) => {
+  const href = (next: { f?: ControlGroup | null; q?: string; p?: Product | null }) => {
     const search = new URLSearchParams();
     const q = next.q ?? query;
+    const p = next.p === undefined ? product : next.p;
     if (q) search.set("q", q);
+    if (p) search.set("p", p);
     if (next.f) search.set("f", next.f);
     const text = search.toString();
     return `/admin/clients${text ? `?${text}` : ""}`;
@@ -75,6 +86,7 @@ export default async function ClientsPage(props: Props) {
     if (query) search.set("q", query);
     if (state) search.set("f", state);
     if (coarse) search.set("statut", coarse);
+    if (product) search.set("p", product);
     const text = search.toString();
     return `/admin/clients${text ? `?${text}` : ""}`;
   })();
@@ -112,7 +124,15 @@ export default async function ClientsPage(props: Props) {
         </p>
       ) : null}
 
-      <nav aria-label={t.clients.title} className="mt-4 flex flex-wrap gap-2">
+      {/* Diwan shops and Mizan companies, together or apart. */}
+      <nav aria-label={t.mizan.product} className="mt-4 flex flex-wrap gap-2">
+        <Chip href={href({ p: null })} on={!product} label={t.mizan.products.all} count={searched.length} />
+        {PRODUCTS.map((one) => (
+          <Chip key={one} href={href({ p: product === one ? null : one })} on={product === one} label={t.mizan.products[one]} count={productCounts[one]} />
+        ))}
+      </nav>
+
+      <nav aria-label={t.clients.title} className="mt-3 flex flex-wrap gap-2">
         <Chip href={href({ f: null })} on={!state && !coarse} label={c.groups.all} count={rows.length} />
         {/* A figure on the overview that brought the reader here: its own words, and one press to drop it. */}
         {coarse ? <Chip href={href({ f: null })} on label={t.overview.tiles[coarse]} count={matching.length} /> : null}

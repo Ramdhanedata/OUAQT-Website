@@ -505,6 +505,26 @@ export const fr = {
       no_fingerprint: "Le logiciel n'a envoyé aucune empreinte de machine",
     } as Record<string, string>,
   },
+
+  /* Mizan, OUAQT's second product, wherever the admin shows a business. */
+  mizan: {
+    product: "Produit",
+    products: { all: "Tous", diwan: "Diwan", mizan: "Mizan" } as Record<string, string>,
+    membersTitle: "Utilisateurs Mizan",
+    membersIntro: "Les personnes qui travaillent dans les comptes de cette société, avec leur rôle. Elles sont invitées depuis Mizan, dans Réglages, Utilisateurs.",
+    noMembers: "Aucun utilisateur pour l'instant.",
+    roles: { admin: "Administrateur", comptable: "Comptable", commercial: "Commercial", caissier: "Caissier" } as Record<string, string>,
+    invited: "invité, pas encore connecté",
+    removed: "retiré",
+    since: "depuis le {date}",
+    devicesOf: "{count} sur {max} ordinateurs",
+    pricesTitle: "Mizan",
+    pricesIntro: "Un seul prix par durée, sans prix de lancement. L'ordinateur en plus se paie par mois.",
+    ruleTrial: "Essai Mizan",
+    ruleMonth: "Mizan, le mois",
+    ruleDevices: "Ordinateurs Mizan",
+    lengths: { monthly: "1 mois", bimonthly: "2 mois", quarterly: "3 mois", semiannual: "6 mois", annual: "1 an" } as Record<string, string>,
+  },
 };
 
 export type AdminCopy = typeof fr;
