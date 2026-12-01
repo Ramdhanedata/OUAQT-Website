@@ -125,7 +125,7 @@ export const packPagesEn: PackPagesCopy = {
       {
         question: "Do my sales go anywhere?",
         answer:
-          "No. Your sales, your stock and your customers' accounts stay on your own devices. We never receive them.",
+          "Only to your own devices. Your sales, your stock and your customers' accounts are kept on them. When you use two, what one enters reaches the other encrypted through our servers, which cannot read it and delete it once delivered.",
       },
       {
         question: "I have no time to type in all my products",
@@ -135,7 +135,7 @@ export const packPagesEn: PackPagesCopy = {
       {
         question: "My assistant reads Arabic better",
         answer:
-          "The sale screen can be in Arabic or in French. The software's language is chosen separately from yours.",
+          "The sale screen can be in Arabic, French or English. The software's language is chosen separately from yours.",
       },
     ],
   },
@@ -182,7 +182,7 @@ export const packPagesEn: PackPagesCopy = {
       },
       {
         question: "Do my figures go anywhere?",
-        answer: "No. They stay on your device. We never receive them.",
+        answer: "Only to your own devices. They are kept on them, and when you use two, they reach the other encrypted through our servers, which cannot read them and delete them once delivered.",
       },
       {
         question: "How many tables can it hold?",
@@ -191,7 +191,7 @@ export const packPagesEn: PackPagesCopy = {
       },
       {
         question: "My waiters do not read French",
-        answer: "The screen can be in Arabic or in French, as you prefer.",
+        answer: "The screen can be in Arabic, French or English, as you prefer.",
       },
     ],
   },
@@ -238,7 +238,7 @@ export const packPagesEn: PackPagesCopy = {
       },
       {
         question: "Do my figures go anywhere?",
-        answer: "No. They stay on your device. We never receive them.",
+        answer: "Only to your own devices. They are kept on them, and when you use two, they reach the other encrypted through our servers, which cannot read them and delete them once delivered.",
       },
       {
         question: "My prices change often",
@@ -247,7 +247,7 @@ export const packPagesEn: PackPagesCopy = {
       },
       {
         question: "My counter staff read Arabic better",
-        answer: "The screen can be in Arabic or in French, as you prefer.",
+        answer: "The screen can be in Arabic, French or English, as you prefer.",
       },
     ],
   },
@@ -294,7 +294,7 @@ export const packPagesEn: PackPagesCopy = {
       },
       {
         question: "Do my figures go anywhere?",
-        answer: "No. They stay on your device. We never receive them.",
+        answer: "Only to your own devices. They are kept on them, and when you use two, they reach the other encrypted through our servers, which cannot read them and delete them once delivered.",
       },
       {
         question: "How many products can it hold?",
@@ -303,7 +303,7 @@ export const packPagesEn: PackPagesCopy = {
       },
       {
         question: "My storekeeper reads Arabic better",
-        answer: "The screen can be in Arabic or in French, as you prefer.",
+        answer: "The screen can be in Arabic, French or English, as you prefer.",
       },
     ],
   },
@@ -348,7 +348,7 @@ export const packPagesEn: PackPagesCopy = {
       },
       {
         question: "Do my figures go anywhere?",
-        answer: "No. They stay on your device. We never receive them.",
+        answer: "Only to your own devices. They are kept on them, and when you use two, they reach the other encrypted through our servers, which cannot read them and delete them once delivered.",
       },
       {
         question: "My item list is already in Excel",
@@ -396,11 +396,11 @@ export const packPagesEn: PackPagesCopy = {
       },
       {
         question: "Does my guests' data go anywhere?",
-        answer: "No. It stays on your device. We never receive it.",
+        answer: "Only to your own devices. It is kept on them, and when you use two, it reaches the other encrypted through our servers, which cannot read it and delete it once delivered.",
       },
       {
         question: "My receptionist reads Arabic",
-        answer: "The screen can be in Arabic or in French, as you prefer.",
+        answer: "The screen can be in Arabic, French or English, as you prefer.",
       },
     ],
   },
@@ -444,7 +444,7 @@ export const packPagesEn: PackPagesCopy = {
       },
       {
         question: "Do my figures go anywhere?",
-        answer: "No. They stay on your device. We never receive them.",
+        answer: "Only to your own devices. They are kept on them, and when you use two, they reach the other encrypted through our servers, which cannot read them and delete them once delivered.",
       },
       {
         question: "A passenger cancels",
@@ -491,7 +491,7 @@ export const packPagesEn: PackPagesCopy = {
       },
       {
         question: "Do my figures go anywhere?",
-        answer: "No. They stay on your device. We never receive them.",
+        answer: "Only to your own devices. They are kept on them, and when you use two, they reach the other encrypted through our servers, which cannot read them and delete them once delivered.",
       },
       {
         question: "A customer does not come back for a carpet",
@@ -539,7 +539,7 @@ export const packPagesEn: PackPagesCopy = {
       },
       {
         question: "Do my figures go anywhere?",
-        answer: "No. They stay on your device. We never receive them.",
+        answer: "Only to your own devices. They are kept on them, and when you use two, they reach the other encrypted through our servers, which cannot read them and delete them once delivered.",
       },
       {
         question: "What if the power cuts?",

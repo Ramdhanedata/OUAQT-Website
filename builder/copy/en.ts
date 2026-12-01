@@ -6,7 +6,7 @@ export const en: BuilderCopy = {
 
   /* The page's title and description, for a search engine and a shared link. The page itself opens on the first step. */
   landing: {
-    title: "Build the software for your shop",
+    title: "Download Diwan for your business",
     intro:
       "Choose your business and download its software. You create your account inside it, the first time it opens.",
   },

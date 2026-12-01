@@ -10,7 +10,7 @@ export const fr = {
 
   /* The page's title and description, for a search engine and a shared link. The page itself opens on the first step. */
   landing: {
-    title: "Créez le logiciel de votre commerce",
+    title: "Téléchargez Diwan pour votre commerce",
     intro:
       "Choisissez votre commerce et téléchargez son logiciel. Vous créez votre compte dans le logiciel, au premier lancement.",
   },

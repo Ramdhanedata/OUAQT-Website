@@ -83,7 +83,7 @@ export const packPagesFr: PackPagesCopy = {
       {
         question: "Est-ce que mes ventes partent quelque part ?",
         answer:
-          "Non. Vos ventes, votre stock et les comptes de vos clients restent sur vos appareils. Nous ne les recevons jamais.",
+          "Seulement vers vos propres appareils. Vos ventes, votre stock et les comptes de vos clients y sont gardés. Si vous en utilisez deux, ce que l'un saisit arrive sur l'autre chiffré, par nos serveurs, qui ne peuvent pas le lire et l'effacent après livraison.",
       },
       {
         question: "Je n'ai pas le temps de saisir tous mes produits",
@@ -93,7 +93,7 @@ export const packPagesFr: PackPagesCopy = {
       {
         question: "Mon vendeur lit mieux l'arabe",
         answer:
-          "L'écran de vente se met en arabe ou en français. La langue du logiciel se choisit séparément de la vôtre.",
+          "L'écran de vente se met en arabe, en français ou en anglais. La langue du logiciel se choisit séparément de la vôtre.",
       },
     ],
   },
@@ -141,7 +141,7 @@ export const packPagesFr: PackPagesCopy = {
       {
         question: "Est-ce que mes chiffres partent quelque part ?",
         answer:
-          "Non. Ils restent sur votre appareil. Nous ne les recevons jamais.",
+          "Seulement vers vos propres appareils. Ils y sont gardés, et si vous en utilisez deux, ils arrivent sur l'autre chiffrés, par nos serveurs, qui ne peuvent pas les lire et les effacent après livraison.",
       },
       {
         question: "Combien de tables peut-il tenir ?",
@@ -150,7 +150,7 @@ export const packPagesFr: PackPagesCopy = {
       },
       {
         question: "Mes serveurs ne lisent pas le français",
-        answer: "L'écran se met en arabe ou en français, au choix.",
+        answer: "L'écran se met en arabe, en français ou en anglais, au choix.",
       },
     ],
   },
@@ -198,7 +198,7 @@ export const packPagesFr: PackPagesCopy = {
       {
         question: "Est-ce que mes chiffres partent quelque part ?",
         answer:
-          "Non. Ils restent sur votre appareil. Nous ne les recevons jamais.",
+          "Seulement vers vos propres appareils. Ils y sont gardés, et si vous en utilisez deux, ils arrivent sur l'autre chiffrés, par nos serveurs, qui ne peuvent pas les lire et les effacent après livraison.",
       },
       {
         question: "Mes prix changent souvent",
@@ -207,7 +207,7 @@ export const packPagesFr: PackPagesCopy = {
       },
       {
         question: "Mes vendeuses lisent mieux l'arabe",
-        answer: "L'écran se met en arabe ou en français, au choix.",
+        answer: "L'écran se met en arabe, en français ou en anglais, au choix.",
       },
     ],
   },
@@ -255,7 +255,7 @@ export const packPagesFr: PackPagesCopy = {
       {
         question: "Est-ce que mes chiffres partent quelque part ?",
         answer:
-          "Non. Ils restent sur votre appareil. Nous ne les recevons jamais.",
+          "Seulement vers vos propres appareils. Ils y sont gardés, et si vous en utilisez deux, ils arrivent sur l'autre chiffrés, par nos serveurs, qui ne peuvent pas les lire et les effacent après livraison.",
       },
       {
         question: "Combien de produits peut-il tenir ?",
@@ -264,7 +264,7 @@ export const packPagesFr: PackPagesCopy = {
       },
       {
         question: "Mon magasinier lit mieux l'arabe",
-        answer: "L'écran se met en arabe ou en français, au choix.",
+        answer: "L'écran se met en arabe, en français ou en anglais, au choix.",
       },
     ],
   },
@@ -309,7 +309,7 @@ export const packPagesFr: PackPagesCopy = {
       },
       {
         question: "Est-ce que mes chiffres partent quelque part ?",
-        answer: "Non. Ils restent sur votre appareil. Nous ne les recevons jamais.",
+        answer: "Seulement vers vos propres appareils. Ils y sont gardés, et si vous en utilisez deux, ils arrivent sur l'autre chiffrés, par nos serveurs, qui ne peuvent pas les lire et les effacent après livraison.",
       },
       {
         question: "J'ai déjà ma liste d'articles dans Excel",
@@ -357,11 +357,11 @@ export const packPagesFr: PackPagesCopy = {
       },
       {
         question: "Est-ce que les données de mes clients partent quelque part ?",
-        answer: "Non. Elles restent sur votre appareil. Nous ne les recevons jamais.",
+        answer: "Seulement vers vos propres appareils. Elles y sont gardées, et si vous en utilisez deux, elles arrivent sur l'autre chiffrées, par nos serveurs, qui ne peuvent pas les lire et les effacent après livraison.",
       },
       {
         question: "Mon réceptionniste lit l'arabe",
-        answer: "L'écran se met en arabe ou en français, au choix.",
+        answer: "L'écran se met en arabe, en français ou en anglais, au choix.",
       },
     ],
   },
@@ -405,7 +405,7 @@ export const packPagesFr: PackPagesCopy = {
       },
       {
         question: "Est-ce que mes chiffres partent quelque part ?",
-        answer: "Non. Ils restent sur votre appareil. Nous ne les recevons jamais.",
+        answer: "Seulement vers vos propres appareils. Ils y sont gardés, et si vous en utilisez deux, ils arrivent sur l'autre chiffrés, par nos serveurs, qui ne peuvent pas les lire et les effacent après livraison.",
       },
       {
         question: "Un voyageur annule",
@@ -452,7 +452,7 @@ export const packPagesFr: PackPagesCopy = {
       },
       {
         question: "Est-ce que mes chiffres partent quelque part ?",
-        answer: "Non. Ils restent sur votre appareil. Nous ne les recevons jamais.",
+        answer: "Seulement vers vos propres appareils. Ils y sont gardés, et si vous en utilisez deux, ils arrivent sur l'autre chiffrés, par nos serveurs, qui ne peuvent pas les lire et les effacent après livraison.",
       },
       {
         question: "Un client ne revient pas chercher son tapis",
@@ -500,7 +500,7 @@ export const packPagesFr: PackPagesCopy = {
       },
       {
         question: "Est-ce que mes chiffres partent quelque part ?",
-        answer: "Non. Ils restent sur votre appareil. Nous ne les recevons jamais.",
+        answer: "Seulement vers vos propres appareils. Ils y sont gardés, et si vous en utilisez deux, ils arrivent sur l'autre chiffrés, par nos serveurs, qui ne peuvent pas les lire et les effacent après livraison.",
       },
       {
         question: "Et si le courant saute ?",
