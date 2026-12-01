@@ -101,7 +101,7 @@ function CompanyProof({ dict }: { dict: Dictionary }) {
             >
               <dt className="sr-only">{stat.label}</dt>
               <dd>
-                <span className="block text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                <span className="block text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                   <bdi>{stat.value}</bdi>
                 </span>
                 <span className="mt-2 block text-sm leading-snug text-muted-foreground">{stat.label}</span>
