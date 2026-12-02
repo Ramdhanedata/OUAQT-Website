@@ -458,7 +458,7 @@ export async function POST(request: Request) {
   if (startsTrial && current) {
     const now = new Date();
     const starts = now.toISOString();
-    /* Mizan has its own trial length (0046), a few days where a shop gets a month. */
+    /* Diwan and Mizan each have their own trial length (trial_days, mizan_trial_days), both 3 days since 2026-12-02 (0049). */
     const ends = trialEnd(now, business.pack === MIZAN_PACK ? settings.mizan_trial_days : settings.trial_days).toISOString();
 
     await supabase
