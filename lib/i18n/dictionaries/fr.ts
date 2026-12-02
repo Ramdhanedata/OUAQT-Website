@@ -1006,6 +1006,8 @@ export const fr: Dictionary = {
   },
 
   mizanPage: {
+    /* The "your data" card of the shared Why block, said for Mizan: its computers share over the office network (2026-12-01). */
+    whyData: { title: "Vos comptes restent chez vous", body: "Factures, écritures, clients et stock sont gardés sur les ordinateurs de votre entreprise. Quand plusieurs ordinateurs partagent les comptes, ils le font par le réseau de votre bureau, jamais par nos serveurs." },
     chip: "Écritures comptables automatiques",
     eyebrow: "Mizan, le logiciel des entreprises",
     heading: "Gérez vos ventes et vos comptes, sans être comptable.",

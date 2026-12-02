@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { news } from "@/lib/data/news";
 import { projects } from "@/lib/data/projects";
 import { locales } from "@/lib/i18n/config";
 import { alternatesFor, localisedAlternatesFor, siteUrl } from "@/lib/i18n/metadata";
@@ -54,6 +55,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...page("/about", 0.6),
     ...page("/contact", 0.6),
     ...projects.flatMap((p) => page(`/projects/${p.slug}`, 0.5)),
+    ...page("/news", 0.6),
+    ...news.flatMap((entry) => page(`/news/${entry.slug}`, 0.5)),
     ...page("/terms", 0.3),
     ...page("/privacy", 0.3),
   ];

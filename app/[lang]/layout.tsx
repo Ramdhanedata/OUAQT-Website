@@ -150,6 +150,12 @@ export default async function RootLayout(props: Props) {
     areaServed: { "@type": "Country", name: "Mauritania" },
     knowsLanguage: ["fr", "ar", "en"],
     knowsAbout: [
+      "Business management software",
+      "Point of sale software",
+      "Stock and inventory management",
+      "Invoicing and accounting software",
+      "Offline business software",
+      "Mobile money payments (Bankily, Masrvi, SEDAD)",
       "Business process bottlenecks",
       "Custom business software",
       "Pharmacy point of sale and records",
@@ -159,7 +165,12 @@ export default async function RootLayout(props: Props) {
       "Workshop and warehouse management",
     ],
     founder: { "@type": "Person", "@id": `${base}/#founder`, name: founder.name, sameAs: [founder.linkedin] },
-    sameAs: [organization.linkedin],
+    /* The programs OUAQT makes, each described on its own page (lib/seo/products.ts). */
+    brand: [
+      { "@type": "Brand", name: "Diwan", url: `${base}/${lang}/diwan` },
+      { "@type": "Brand", name: "Mizan", url: `${base}/${lang}/mizan` },
+    ],
+    sameAs: [organization.linkedin, organization.facebook],
   };
 
   /*

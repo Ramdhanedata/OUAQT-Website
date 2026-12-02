@@ -10,8 +10,13 @@ import { CreditCard, MessageCircle, ShieldCheck, WifiOff, type LucideIcon } from
  */
 const ICONS: LucideIcon[] = [WifiOff, ShieldCheck, CreditCard, MessageCircle];
 
-export function Why({ dict }: { dict: Dictionary }) {
+/*
+ * `data` replaces the second card, the one about where the figures live, on
+ * a page whose program keeps them differently (Mizan's office network).
+ */
+export function Why({ dict, data }: { dict: Dictionary; data?: { title: string; body: string } }) {
   const home = dict.builderHome;
+  const items = data ? home.why.map((item, index) => (index === 1 ? data : item)) : home.why;
 
   return (
     <section className="border-t border-border py-20 sm:py-28">
@@ -24,7 +29,7 @@ export function Why({ dict }: { dict: Dictionary }) {
         </FadeIn>
 
         <dl className="grid gap-4 sm:grid-cols-2">
-          {home.why.map((item, index) => {
+          {items.map((item, index) => {
             const Icon = ICONS[index] ?? ShieldCheck;
             return (
               <FadeIn key={item.title} delay={(index % 2) * 0.06} className="h-full rounded-3xl border border-border bg-surface p-6 sm:p-7">

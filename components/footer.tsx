@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/container";
+import { newsCopy } from "@/lib/data/news";
 import { Logo } from "@/components/logo";
 import Link from "next/link";
 
@@ -24,6 +25,7 @@ export function Footer({ dict, lang }: { dict: Dictionary; lang: Locale }) {
     { href: localeHref(lang, "/#sur-mesure"), label: dict.nav.custom },
     { href: localeHref(lang, "/projects"), label: dict.nav.projects },
     { href: localeHref(lang, "/about"), label: dict.nav.about },
+    { href: localeHref(lang, "/news"), label: newsCopy[lang].nav },
     { href: localeHref(lang, "/contact"), label: dict.nav.contact },
   ];
 

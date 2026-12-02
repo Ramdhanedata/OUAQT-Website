@@ -1005,6 +1005,8 @@ export const ar: Dictionary = {
   },
 
   mizanPage: {
+    /* The "your data" card of the shared Why block, said for Mizan: its computers share over the office network (2026-12-01). */
+    whyData: { title: "حساباتك تبقى عندك", body: "الفواتير والقيود والزبائن والمخزون محفوظة على حواسيب مؤسستك. وحين تتشارك عدة حواسيب الحسابات، يتم ذلك عبر شبكة مكتبك، لا عبر خوادمنا أبدا." },
     chip: "قيود محاسبية تلقائية",
     eyebrow: "ميزان، برنامج المؤسسات",
     heading: "أدر مبيعاتك وحساباتك، دون أن تكون محاسبا.",
